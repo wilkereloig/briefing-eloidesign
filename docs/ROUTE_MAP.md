@@ -9,6 +9,7 @@ Repositório único do **site completo** (GitHub: `wilkereloig/briefing-eloidesi
 | Rota | Arquivo | Descrição |
 |------|---------|-----------|
 | `/` | `index.html` | **Site do estúdio** — apresentação, serviços (catálogo real: identidade, web, social, motion, campanha), processo (briefing → orçamento → produção → entrega) e contato. Sem portfólio até haver projeto autorizado para divulgação; acesso ao portal só no rodapé (2026-10-09) |
+| `/em-breve/` | `em-breve/index.html` | **Aviso "Novo site em breve"** (2026-11-19). Enquanto o `vercel.json` tiver o redirect temporário (307) `/` → `/em-breve/`, quem abre o domínio cai aqui; `/admin`, briefings, portal e orçamentos seguem normais. `noindex`. **Voltar ao site normal:** apagar essa linha do `vercel.json` e publicar — o `index.html` continua intacto |
 | `/robots.txt` | `robots.txt` | Vitrine liberada; painéis, portal e entregas bloqueados |
 | `/sitemap.xml` | `sitemap.xml` | Só as três páginas de vitrine |
 | `/briefing/` | `briefing/index.html` | Formulário de briefing de identidade visual (cliente preenche). Edge `briefing-submit`: com `?t=` → `{token, raw}` em `briefing_links`; sem token → `{formulario:'briefing', raw}` em `briefings` (desde 2026-10-09; antes era REST anônimo). Backup Formspree sempre |

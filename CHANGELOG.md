@@ -2,6 +2,12 @@
 
 Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente primeiro.
 
+## 2026-11-19 — Site em breve
+
+- Nova página `/em-breve/` ("Novo site em breve", briefing, WhatsApp e e-mail). O `/`
+  redireciona para ela (307, temporário) pelo `vercel.json`. Painel, briefings, portal e
+  orçamentos não mudam. Para voltar: apagar o redirect `/` do `vercel.json`.
+
 ## 2026-10-28 — Serviço dispensado de nota
 
 - `eloi_servicos.dispensa_nf` (boolean, default false): serviço que o dono decidiu não
