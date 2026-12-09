@@ -10,6 +10,11 @@ Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente 
 - `vercel.json`: `/admin*` e os redirects antigos (`/painel*`, `/gestao`,
   `/orcamento-inteligente`) apontam para gestao.eloidesign.com.br.
 
+## 2026-12-09 — Página de marca do cliente mais curta
+
+- `portal/index.html`: logo num quadro só (escolhe versão e cor; baixa PNG transparente e SVG), botão copiar em cada cor, fontes enxutas.
+- `me` e `marca.manifest` em paralelo depois do login (~1,5 s a menos).
+
 ## 2026-12-09 — Área do cliente com login e senha
 
 - Portal pede **login e senha**; o login acha o cliente e o prefixo da senha tem que bater (`portal-cliente`, action `login`).
