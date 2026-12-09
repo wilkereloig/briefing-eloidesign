@@ -2,6 +2,15 @@
 
 Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente primeiro.
 
+## 2026-12-09 — Área do cliente no site e "Ver meu projeto"
+
+- Menu do site ganha "Área do cliente" (no celular, "Cliente"), que abre `/portal/`.
+- `eloi_clientes.projeto_link` (migração `cliente-projeto-link.sql`): o portal mostra
+  "Ver meu projeto" quando o link é do eloidesign.com.br. Cazzabela, Santa Beatriz e HOP
+  cadastrados com senha de portal.
+- Bucket privado `eloi-entregas` recriado no projeto novo e a entrega da Georgia Andrade
+  subida de novo (107 arquivos).
+
 ## 2026-12-09 — Links de projeto para o cliente
 
 - `ver.html?p=<id>` abre com a abertura da ELOI e mostra o projeto: o que foi feito e links

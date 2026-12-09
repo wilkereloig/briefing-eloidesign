@@ -148,7 +148,7 @@ Deno.serve(async (req: Request) => {
 
   if (action === "me") {
     const { data, error } = await supabase.from("eloi_clientes")
-      .select("nome,marca_slug,marca_publicada").eq("id", clienteId).single();
+      .select("nome,marca_slug,marca_publicada,projeto_link").eq("id", clienteId).single();
     if (error) return json({ error: error.message }, 500);
     return json({ cliente: data });
   }

@@ -146,3 +146,8 @@ a{color:inherit}
 .kv-telas{padding-top:0}
 .mac-tela:has(iframe),.iphone-tela:has(iframe){overflow:hidden;position:relative}
 .mac-tela iframe,.iphone-tela iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;transform:scale(var(--s,1))}
+
+/* menu: "Área do cliente" vira "Cliente" no celular, para caber numa linha */
+.nav-c{display:none}
+@media (max-width:760px){.nav-l{display:none}.nav-c{display:inline}}
+@media (max-width:760px){.topo nav{gap:12px}.topo nav a{white-space:nowrap}}

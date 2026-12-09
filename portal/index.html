@@ -36,7 +36,8 @@
       font-variation-settings:'wght' 620;letter-spacing:-.01em;line-height:1.25}
     .topbar .sub{font-size:.8rem;color:var(--muted);overflow:hidden;
       text-overflow:ellipsis;white-space:nowrap}
-    .topbar .actions{flex:none}
+    .topbar .actions{flex:none;display:flex;gap:8px;align-items:center}
+    .topbar .actions a.btn-ghost{text-decoration:none;display:inline-flex;align-items:center}
 
     .preview-banner{background:var(--warn-soft);border:1px solid var(--linha-forte);color:var(--texto-2);border-radius:var(--raio-card);padding:12px 18px;margin:0 0 4px;font-size:.86rem;line-height:1.45}
     .preview-banner strong{color:var(--coral);font-variation-settings:'wght' 700}
@@ -253,7 +254,7 @@
         <h1>Portal do cliente</h1>
         <div class="sub" id="clienteNome"></div>
       </div>
-      <div class="actions"><button class="btn-ghost" onclick="sair()">Sair</button></div>
+      <div class="actions"><a class="btn-ghost hidden" id="verProjeto" target="_blank" rel="noopener">Ver meu projeto</a><button class="btn-ghost" onclick="sair()">Sair</button></div>
     </div>
   </header>
 
@@ -371,6 +372,8 @@ async function carregarDados(){
     ORCAMENTOS = oc.orcamentos || [];
     BRIEFINGS = br.briefings || [];
     document.getElementById('clienteNome').textContent = CLIENTE.nome || '';
+    const vp = document.getElementById('verProjeto');
+    if (/^https:\/\/www\.eloidesign\.com\.br\//.test(CLIENTE.projeto_link || '')) { vp.href = CLIENTE.projeto_link; vp.classList.remove('hidden'); }
     renderNF(); renderOrc(); renderBriefing(); renderPendencias();
     renderMarca(); renderArquivos();
   } catch (e) { /* 401 já trocou pra tela de login dentro de callPortal */ }

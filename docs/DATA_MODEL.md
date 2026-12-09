@@ -209,7 +209,7 @@ porque um arquivo que documenta algo apagado não documenta mais nada.
 
 ### `eloi_clientes` *(2 linhas)*
 Dono de projetos, do acesso ao portal e de sub-clientes.
-`portal_senha_hash` (PBKDF2), `marca_slug`, `marca_publicada`, `cor`.
+`portal_senha_hash` (PBKDF2), `marca_slug`, `marca_publicada`, `cor`, `projeto_link` (link da apresentação `ver.html?p=`, botão "Ver meu projeto" no portal).
 `documento` / `razao_social` (2026-10-14): CNPJ/CPF e nome com que o cliente é faturado
 (tomador da NFS-e); só no banco.
 `arquivado_em` (2026-09-03): nulo = ativo. Arquivar tira da carteira sem
