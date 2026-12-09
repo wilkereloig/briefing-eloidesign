@@ -1,4 +1,4 @@
-const FN_ADMIN_AUTH = "https://nlamznxoocmygfvnqcns.supabase.co/functions/v1/admin-auth";
+const FN_ADMIN_AUTH = "https://hisechdcsmekbjctiijl.supabase.co/functions/v1/admin-auth";
 const EA_KEY = "eloi_admin_token";
 
 window.EloiAdminAuth = {

@@ -25,7 +25,7 @@ a versão anterior do painel.
 
 - Node 20+ (só para `app/` e para os scripts; as páginas estáticas não precisam)
 - Deno 2.x (só para checar/testar as edge functions)
-- Conta Supabase com acesso ao projeto `nlamznxoocmygfvnqcns` (para deploy de edges)
+- Conta Supabase com acesso ao projeto `hisechdcsmekbjctiijl` (para deploy de edges)
 
 ## Instalação
 

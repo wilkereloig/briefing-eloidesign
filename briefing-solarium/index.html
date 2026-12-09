@@ -555,7 +555,7 @@
     fd.forEach((v, k) => { if (v === '') return; obj[k] = (obj[k] !== undefined && obj[k] !== '') ? obj[k] + ', ' + v : v; });
     const empresa = obj.ec_empresa || obj.nome || 'Solarium';
     fd.append('_subject', '[E-COMMERCE] Briefing — ' + empresa);
-    const SUPA_URL = 'https://nlamznxoocmygfvnqcns.supabase.co';
+    const SUPA_URL = 'https://hisechdcsmekbjctiijl.supabase.co';
     const supaPayload = { nome: obj.nome || null, email: obj.email || null, whatsapp: obj.whatsapp || null, empresa: empresa, raw: obj };
     const TOKEN = new URLSearchParams(location.search).get('t');
     // Sempre pela edge (limite por IP); o REST direto saiu em 2026-10-09.

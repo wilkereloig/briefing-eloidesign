@@ -6,7 +6,7 @@
 import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { execSync } from 'node:child_process'
 
-const PROJECT = 'nlamznxoocmygfvnqcns'
+const PROJECT = 'hisechdcsmekbjctiijl'
 const args = process.argv.slice(2)
 const dry = args.includes('--dry-run')
 const fns = args.filter(a => a !== '--dry-run')

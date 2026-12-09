@@ -2,6 +2,15 @@
 
 Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente primeiro.
 
+## 2026-12-09 — Banco migrado para outro projeto Supabase
+
+- O banco do painel saiu do projeto `nlamznxoocmygfvnqcns` (pausado; org com a cota grátis
+  estourada) para `hisechdcsmekbjctiijl` (org eloi-studio). Restauradas as 31 tabelas do
+  ELOI a partir do backup de 14/11, com RLS e permissões iguais; dados depois disso e
+  Storage não vieram. As 9 edge functions foram republicadas pelo repo. Endereço trocado
+  em painel, portal, briefings, orçamento e marca. Falta definir o secret `ADMIN_PASSWORD`
+  no projeto novo (Edge Functions → Secrets) para o login do `/admin` voltar.
+
 ## 2026-11-19 — Site em breve
 
 - Nova página `/em-breve/` ("Novo site em breve", briefing, WhatsApp e e-mail). O `/`

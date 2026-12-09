@@ -1,6 +1,6 @@
 # Modelo de Dados — ELOI Studio
 
-Projeto Supabase `nlamznxoocmygfvnqcns`, schema `public`.
+Projeto Supabase `hisechdcsmekbjctiijl`, schema `public`.
 Vocabulário do domínio em [GLOSSARY.md](GLOSSARY.md). Migrações em
 `database/migrations/`, em ordem cronológica.
 

@@ -17,7 +17,7 @@
    ============================================================ */
 (function () {
   var KEY = 'eloi_portal_token';
-  var FN  = 'https://nlamznxoocmygfvnqcns.supabase.co/functions/v1/portal-cliente';
+  var FN  = 'https://hisechdcsmekbjctiijl.supabase.co/functions/v1/portal-cliente';
   var t   = sessionStorage.getItem(KEY);
 
   function toLogin() {

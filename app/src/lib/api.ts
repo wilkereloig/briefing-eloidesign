@@ -1,4 +1,4 @@
-const PRODUCAO = 'https://nlamznxoocmygfvnqcns.supabase.co/functions/v1/'
+const PRODUCAO = 'https://hisechdcsmekbjctiijl.supabase.co/functions/v1/'
 /** Homologação: `VITE_FUNCTIONS_URL` aponta para outro backend (Supabase de
  *  homologação ou local). Sem ela, o painel fala com produção. */
 const BASE = (import.meta.env.VITE_FUNCTIONS_URL as string | undefined) || PRODUCAO

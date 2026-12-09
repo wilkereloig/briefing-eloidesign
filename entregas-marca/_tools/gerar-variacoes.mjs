@@ -94,7 +94,7 @@ const uploadFlag = process.argv.includes("--upload");
 if (uploadFlag) {
   const clienteIdArg = process.argv.find((a) => a.startsWith("--cliente-id="));
   const clienteId = clienteIdArg ? clienteIdArg.split("=")[1] : null;
-  const SUPA_URL = process.env.SUPABASE_URL || "https://nlamznxoocmygfvnqcns.supabase.co";
+  const SUPA_URL = process.env.SUPABASE_URL || "https://hisechdcsmekbjctiijl.supabase.co";
   const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const BUCKET = "eloi-entregas";
 
