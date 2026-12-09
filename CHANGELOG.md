@@ -2,6 +2,10 @@
 
 Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente primeiro.
 
+## 2026-12-09 — Portal: PNG com fundo e prévia do manual
+
+- `portal/index.html`: escolha de fundo na logo e botão "PNG com fundo" (gerado no navegador); seção Manual com prévia do PDF, "Ver manual" e "Baixar PDF".
+
 ## 2026-12-09 — Favicon da marca e salvar acesso
 
 - Favicon novo: sol laranja sobre ultramar (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`), ligado em todas as páginas.

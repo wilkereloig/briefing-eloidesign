@@ -72,6 +72,14 @@ body.tema #painel{max-width:1240px;padding:0 var(--m) 56px}
 .tons button{width:44px;height:44px;border-radius:50%;border:4px solid var(--t-fundo);box-shadow:0 0 0 1px color-mix(in srgb,var(--t-texto) 25%,transparent);cursor:pointer;padding:0}
 .tons button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--t-texto)}
 .logo .baixa{display:flex;flex-wrap:wrap;gap:8px}
+.fundos{display:flex;flex-wrap:wrap;gap:6px}
+.fundos button{width:44px;height:44px;border-radius:12px;border:4px solid var(--t-fundo);box-shadow:0 0 0 1px color-mix(in srgb,var(--t-texto) 25%,transparent);cursor:pointer;padding:0}
+.fundos button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--t-texto)}
+.fundos .nenhum{background:conic-gradient(#d9d4c8 25%,#fff 0 50%,#d9d4c8 0 75%,#fff 0) 0 0/12px 12px}
+.man{display:grid;grid-template-columns:minmax(0,7fr) minmax(220px,5fr);border:var(--lin)}
+.man iframe{width:100%;height:clamp(320px,46vw,560px);border:0;background:#fff;display:block}
+.man .ctl{padding:24px;display:grid;gap:18px;align-content:start;border-left:var(--lin)}
+.man .ctl p{margin:0;font-size:15px;line-height:1.5;color:var(--t-apoio)}
 /* cores: faixa compacta, cada cor com o botão copiar à vista */
 .paleta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));list-style:none;padding:0;margin:0;border:var(--lin)}
 .paleta li{min-height:150px;display:flex}
@@ -92,6 +100,7 @@ body.tema #painel{max-width:1240px;padding:0 var(--m) 56px}
 .aviso.on{opacity:1}
 @media (max-width:760px){.links svg{width:26px;height:26px}
   .tm-abre{grid-template-columns:1fr}
+  .man{grid-template-columns:1fr}.man .ctl{border-left:0;border-top:var(--lin);padding:20px}
   .logo{grid-template-columns:1fr}.logo .ctl{border-left:0;border-top:var(--lin);padding:20px}
   .paleta{grid-template-columns:1fr 1fr}.paleta li{min-height:108px}
   .fx li{grid-template-columns:1fr}}
@@ -193,15 +202,20 @@ function paginaMarca(nome){
     <h1>Olá, ${esc(nome.split(' ')[0])}</h1>
     <p>Os arquivos da sua marca, prontos para usar.</p></div>
     <div class="acoes">${zip?`<a class="bt-t cheio" href="${esc(zip)}&download=">Baixar tudo${BAIXA}</a>`:''}
-      ${pdf?`<a class="bt-t" href="${esc(pdf)}" target="_blank" rel="noopener">Manual em PDF${BAIXA}</a>`:''}</div>
+      ${pdf?`<a class="bt-t" href="#manual">Ver manual</a>`:''}</div>
   </section>
   <section class="tm-sec" aria-labelledby="h-logo"><h2 id="h-logo">Logo</h2>
   <div class="logo"><div class="prev"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
     <div class="ctl">
       <div><p class="rot">Versão</p><div class="versoes" role="group" aria-label="Versão">${M.variacoes.map((v,i)=>`<button type="button" data-v="${i}">${esc(v.nome)}</button>`).join('')}</div><p class="dica"></p></div>
       <div><p class="rot">Cor</p><div class="tons" role="group" aria-label="Cor"></div></div>
-      <div class="baixa"><a class="bt-t cheio" data-f="png" download>PNG transparente${BAIXA}</a><a class="bt-t" data-f="svg" download>SVG${BAIXA}</a></div>
+      <div><p class="rot">Fundo</p><div class="fundos" role="group" aria-label="Fundo"><button type="button" class="nenhum" data-fd="" aria-label="Transparente"></button>${P0.map(c=>`<button type="button" data-fd="${esc(c.hex)}" style="background:${esc(c.hex)}" aria-label="${esc(c.nome)}"></button>`).join('')}</div></div>
+      <div class="baixa"><a class="bt-t cheio" data-f="png" download>PNG transparente${BAIXA}</a><button type="button" class="bt-t" id="png-fundo" hidden>PNG com fundo${BAIXA}</button><a class="bt-t" data-f="svg" download>SVG${BAIXA}</a></div>
     </div></div></section>
+  ${pdf?`<section class="tm-sec" id="manual" aria-labelledby="h-man"><h2 id="h-man">Manual da marca</h2>
+  <div class="man"><iframe src="${esc(pdf)}#page=1&view=FitH&toolbar=0" title="Prévia do manual da marca" loading="lazy"></iframe>
+    <div class="ctl"><p>Todas as regras de uso da sua marca: versões, cores, fontes e o que evitar.</p>
+      <div class="acoes"><a class="bt-t cheio" href="${esc(pdf)}" target="_blank" rel="noopener">Ver manual</a><a class="bt-t" href="${esc(pdf)}&download=" download>Baixar PDF${BAIXA}</a></div></div></div></section>`:''}
   <section class="tm-sec" aria-labelledby="h-cor"><h2 id="h-cor">Cores</h2>
   <ul class="paleta">${P0.map(c=>`<li style="background:${esc(c.hex)};color:${claro(c.hex)?esc(esc0):esc(cla0)}"><button type="button" data-copia="${esc(c.hex)}" aria-label="Copiar ${esc(c.nome)}, ${esc(c.hex)}"><b>${esc(c.nome)}</b>${esc(c.hex)}<span class="cp">${COPIA}Copiar</span></button></li>`).join('')}</ul></section>
   ${(M.tipografia||[]).length?`<section class="tm-sec" aria-labelledby="h-fon"><h2 id="h-fon">Fontes</h2><ul class="fx">
@@ -213,10 +227,12 @@ function paginaMarca(nome){
 function ligaMarca(){
   if(!M)return;
   const box=document.querySelector('.logo'),vs=box.querySelectorAll('.versoes button'),img=box.querySelector('.prev img');
-  let vi=0,hx;
+  let vi=0,hx,fd=null;
   const mostra=()=>{const v=M.variacoes[vi],a=v.arquivos[hx],c=M.paleta.find(x=>x.hex===hx);
-    const fundo=c&&c.claro?(M.paleta.find(x=>!x.claro)||{}).hex:(M.paleta.find(x=>x.claro)||{hex:'#fff'}).hex;
-    box.querySelector('.prev').style.background=fundo;img.src=U[a.preview]||U[a.png]||'';img.alt=`${v.nome} em ${c?c.nome:hx}`;
+    const auto=c&&c.claro?(M.paleta.find(x=>!x.claro)||{}).hex:(M.paleta.find(x=>x.claro)||{hex:'#fff'}).hex;
+    box.querySelector('.prev').style.background=fd||auto;
+    box.querySelectorAll('[data-fd]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.fd||null)===fd));
+    box.querySelector('#png-fundo').hidden=!fd;img.src=U[a.preview]||U[a.png]||'';img.alt=`${v.nome} em ${c?c.nome:hx}`;
     box.querySelectorAll('.tons button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hex===hx));
     box.querySelectorAll('[data-f]').forEach(l=>{const u=U[a[l.dataset.f]];if(u)l.href=u+'&download=';else l.removeAttribute('href')})};
   const versao=i=>{vi=i;const v=M.variacoes[i],hexes=Object.keys(v.arquivos);
@@ -225,7 +241,15 @@ function ligaMarca(){
     box.querySelector('.tons').innerHTML=hexes.map(h=>{const c=M.paleta.find(x=>x.hex===h);return `<button type="button" data-hex="${esc(h)}" style="background:${esc(h)}" aria-label="${esc(c?c.nome:h)}"></button>`}).join('');
     box.querySelectorAll('.tons button').forEach(b=>b.onclick=()=>{hx=b.dataset.hex;mostra()});
     if(!hexes.includes(hx))hx=hexes[0];mostra()};
-  vs.forEach(b=>b.onclick=()=>versao(+b.dataset.v));versao(0);
+  vs.forEach(b=>b.onclick=()=>versao(+b.dataset.v));
+  box.querySelectorAll('[data-fd]').forEach(b=>b.onclick=()=>{fd=b.dataset.fd||null;mostra()});
+  box.querySelector('#png-fundo').onclick=async e=>{const bt=e.currentTarget,a=M.variacoes[vi].arquivos[hx];bt.disabled=true;
+    try{const bm=await createImageBitmap(await (await fetch(U[a.png])).blob()),m=Math.round(Math.max(bm.width,bm.height)*.12);
+      const cv=document.createElement('canvas');cv.width=bm.width+2*m;cv.height=bm.height+2*m;const g=cv.getContext('2d');
+      g.fillStyle=fd;g.fillRect(0,0,cv.width,cv.height);g.drawImage(bm,m,m);
+      cv.toBlob(b=>{const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=`${M.slug}-${M.variacoes[vi].id}-fundo.png`;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),4000)},'image/png')}
+    catch(_){aviso('Não deu para gerar agora. Tente de novo.')}finally{bt.disabled=false}};
+  versao(0);
   document.querySelectorAll('[data-copia]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copia).then(()=>aviso(b.dataset.copia+' copiado'),()=>aviso('Não deu para copiar')))}
 
 if(sessionStorage.getItem(CHAVE))abrePainel().catch(()=>{});
