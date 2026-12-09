@@ -2,6 +2,11 @@
 
 Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente primeiro.
 
+## 2026-12-09 — Favicon da marca e salvar acesso
+
+- Favicon novo: sol laranja sobre ultramar (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`), ligado em todas as páginas.
+- `/portal/`: campos de login e senha com `name` e `autocomplete` para o navegador oferecer salvar o acesso.
+
 ## 2026-12-09 — Gestão separada do site
 
 - O painel `/admin`, as edge functions, o banco (`database/`) e os documentos do

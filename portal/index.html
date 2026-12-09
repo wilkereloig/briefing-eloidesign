@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Área do cliente — eloi studio</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../manual-eloi/marca.css">
 <link rel="stylesheet" href="../site.css">
@@ -103,9 +106,9 @@ body.tema #painel{max-width:1240px;padding:0 var(--m) 56px}
 
 <main class="pt" id="entrar">
   <h1>Área do cliente</h1>
-  <form id="form" class="campo" novalidate>
-    <label>Login<input id="login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
-    <label>Senha<input id="senha" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required></label>
+  <form id="form" class="campo" method="post" action="#" novalidate>
+    <label>Login<input id="login" name="login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Senha<input id="senha" name="senha" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required></label>
     <button class="bt" type="submit">Entrar<svg class="bt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12H14M9.6 6.6 15 12 9.6 17.4"/><circle cx="20.2" cy="12" r="3" fill="var(--sol)" stroke="none"/></svg></button>
   </form>
   <p class="erro" id="erro" role="alert"></p>
