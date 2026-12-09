@@ -1,0 +1,148 @@
+/* Site ELOI Studio (protótipo). Base: manual-eloi/marca.css. Aqui só o que é do site. */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:inherit}
+.topo{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px var(--m);background:var(--areia)}
+.topo .assina{--w:132px;--tinta:var(--ultramar);text-decoration:none}
+.topo nav{display:flex;gap:32px;font-size:16px}
+.topo nav a{text-decoration:none;position:relative}
+.topo nav a:hover{color:var(--ultramar)}
+.topo nav a:focus-visible,.proj a:focus-visible,.volta:focus-visible{outline:3px solid var(--sol);outline-offset:4px;border-radius:4px}
+
+/* Abertura */
+.abre{padding:min(12vh,120px) var(--m) 96px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.abre .t{grid-column:1/10;font-size:clamp(52px,8.6vw,140px);color:var(--ultramar)}
+.abre .lado{grid-column:10/13;display:flex;flex-direction:column;gap:28px;align-items:flex-start}
+.abre .lado p{margin:0;max-width:30ch}
+
+/* Projetos: nomes grandes à esquerda, a imagem do projeto ativo à direita */
+.projetos{padding-top:96px;border-top:3px solid var(--ultramar)}
+.projetos h2,.faco h2,.como h2{margin:0 0 48px;font-size:clamp(40px,5vw,72px);color:var(--ultramar)}
+.lista{display:grid;grid-template-columns:5fr 7fr;gap:5vw;align-items:start}
+.proj{list-style:none;margin:0;padding:0}
+.proj li{border-bottom:1px solid #06072722}
+.proj a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 16px;padding:22px 0;text-decoration:none}
+.proj .nome{font-variation-settings:"wdth" 72,"wght" 700;font-weight:700;font-size:clamp(32px,3.6vw,56px);line-height:1;color:var(--ultramar);display:flex;align-items:center;gap:14px}
+.proj .nome i{width:.26em;height:.26em;border-radius:50%;background:var(--sol);flex:none;transform:scale(0);transition:transform .45s var(--mola)}
+.proj .tipo{font-size:15px;color:#060727b3;text-align:right}
+.proj li.on .nome i{transform:scale(1)}
+.proj .mini{display:none}
+.vitrine{position:sticky;top:110px;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:var(--ceu)}
+.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .5s}
+.vitrine img.on{opacity:1}
+
+/* O que faço */
+.faco ul{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;list-style:none;margin:0;padding:0}
+.faco li{border-top:3px solid var(--ultramar);padding-top:20px}
+.faco b{display:block;font-variation-settings:"wdth" 72,"wght" 700;font-size:clamp(36px,3.4vw,52px);line-height:1;color:var(--ultramar);margin-bottom:12px}
+.faco p{margin:0;max-width:34ch}
+
+/* Como trabalho: é sequência de verdade, por isso numerada */
+.como{background:var(--noite);color:var(--areia)}
+.como h2{color:var(--areia)}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none;margin:0;padding:0;counter-reset:p}
+.passos li{counter-increment:p}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--areia);color:var(--noite);font-weight:700;margin-bottom:20px}
+.passos b{display:block;font-size:24px;margin-bottom:8px}
+.passos p{margin:0;color:#f3efe6cc}
+
+/* Página de projeto */
+.volta{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-size:16px;color:var(--ultramar)}
+.cab{padding:64px var(--m) 72px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.cab .t{grid-column:1/9;font-size:clamp(56px,9vw,148px);color:var(--ultramar);margin-top:32px}
+.cab dl{grid-column:9/13;margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:16px}
+.cab dt{color:#060727b3}.cab dd{margin:0}
+.cab .resumo{grid-column:1/9;font-size:clamp(20px,1.8vw,26px);max-width:40ch;margin:0}
+.lado-proj{padding-top:96px}
+.lado-proj h2{margin:0;font-size:clamp(40px,5vw,72px);color:var(--ultramar)}
+.lado-proj .sub{margin:12px 0 48px;max-width:46ch}
+.fundo-proj{background:var(--ultramar);color:var(--areia)}
+.fundo-proj h2{color:var(--areia)}
+.telas{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
+.telas figure{margin:0;border-radius:16px;overflow:hidden;background:var(--ceu)}
+.telas img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.telas .g{grid-column:1/-1;aspect-ratio:16/10}
+.telas .m{grid-column:span 3;aspect-ratio:390/844}
+.telas .d{grid-column:span 6;aspect-ratio:16/10}
+.telas .p{grid-column:span 3;aspect-ratio:4/5}
+@media (min-width:861px){.telas .d,.telas .p,.telas .m{aspect-ratio:auto;height:clamp(320px,36vw,560px)}}
+.prox{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;text-decoration:none;padding:96px var(--m);border-top:3px solid var(--ultramar)}
+.prox small{display:block;font-size:16px;margin-bottom:12px}
+.prox .t{font-size:clamp(44px,7vw,104px);color:var(--ultramar);display:flex;align-items:center;gap:.25em}
+.prox .t i{width:.22em;height:.22em;border-radius:50%;background:var(--sol);transition:transform .45s var(--mola)}
+.prox:hover .t i{transform:scale(1.5)}
+
+@media (max-width:860px){
+  .topo nav{gap:16px;font-size:15px}.topo .assina{--w:96px}
+  .abre,.cab{grid-template-columns:1fr}.abre>*,.cab>*{grid-column:1/-1!important}
+  .lista{grid-template-columns:1fr}.vitrine{display:none}
+  .proj a{grid-template-columns:1fr}.proj .tipo{text-align:left}
+  .proj .mini{display:block;grid-column:1/-1;margin-top:14px;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:var(--ceu)}
+  .proj .mini img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .faco ul,.passos{grid-template-columns:1fr}
+  .telas .m,.telas .p{grid-column:span 6}.telas .d{grid-column:1/-1}
+}
+
+/* Página do cliente: veste o KV do cliente (variáveis --kv-* vindas de projetos.js); topo e rodapé seguem ELOI */
+.pagina-proj{background:var(--kv-fundo,var(--areia));color:var(--kv-tinta,var(--noite))}
+.kv{background:var(--kv-fundo);color:var(--kv-tinta)}
+.kv .t,.kv h2{font-family:var(--kv-fonte),Archivo,sans-serif;font-variation-settings:normal;font-weight:700;color:var(--kv-tinta);letter-spacing:-.01em}
+.cab.kv .t{font-size:clamp(52px,8.4vw,136px);line-height:.95}
+.cab.kv .volta{color:var(--kv-tinta)}
+.cab.kv dt{color:inherit;opacity:.7}
+.cab .abre-site{grid-column:1/-1;margin:8px 0 0}
+.kv .bt{--fundo:var(--kv-cor);--borda:var(--kv-cor);--cor:var(--kv-cor-tx)}
+.kv h2{margin:0 0 40px;font-size:clamp(40px,5vw,72px);line-height:1}
+.kv-fiz{padding-top:72px;border-top:3px solid var(--kv-tinta)}
+.fiz{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px 40px}
+.fiz li{display:flex;align-items:center;gap:14px;font-size:clamp(18px,1.5vw,22px);font-weight:600;line-height:1.25}
+.fiz svg{width:36px;height:36px;flex:none;color:var(--kv-tinta)}
+.fiz circle{fill:var(--kv-apoio)}
+
+/* Aparelhos: o site inteiro rola dentro da tela do notebook e do iPhone */
+.aparelhos{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,20vw,290px);gap:clamp(24px,4vw,64px);align-items:end}
+.aparelhos figure{margin:0}
+.mac-tela,.iphone-tela{overflow-y:auto;overscroll-behavior:contain;background:#fff;scrollbar-width:none}
+.mac-tela::-webkit-scrollbar,.iphone-tela::-webkit-scrollbar{display:none}
+.mac-tela img,.iphone-tela img{display:block;width:100%;height:auto}
+.mac-tela{aspect-ratio:16/10;border:clamp(8px,1.1vw,16px) solid #18181b;border-bottom-width:clamp(14px,1.8vw,26px);border-radius:clamp(12px,1.4vw,20px) clamp(12px,1.4vw,20px) 0 0}
+.mac-base{display:block;height:clamp(10px,1.2vw,16px);margin:0 -7%;background:#c8c8cd;border-radius:0 0 14px 14px;position:relative}
+.mac-base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:40%;margin-left:-8%;background:#a7a7ad;border-radius:0 0 8px 8px}
+.iphone{position:relative}
+.iphone-tela{aspect-ratio:390/844;border:clamp(7px,.8vw,11px) solid #18181b;border-radius:clamp(30px,3.2vw,46px)}
+.iphone::before{content:"";position:absolute;z-index:1;top:clamp(14px,1.5vw,22px);left:50%;width:30%;height:clamp(14px,1.4vw,22px);margin-left:-15%;background:#18181b;border-radius:20px}
+.mac-tela:focus-visible,.iphone-tela:focus-visible{outline:3px solid var(--sol);outline-offset:4px}
+
+/* Guia Viver Bem: bloco de destaque, na cor escura do KV */
+.kv-guia{background:var(--kv-cor);color:var(--kv-cor-tx)}
+.kv-guia h2{color:var(--kv-cor-tx);font-size:clamp(56px,9vw,148px)}
+.kv-guia .sub{max-width:46ch;font-size:clamp(19px,1.6vw,24px);margin:0 0 28px}
+.kv-guia .bt{--fundo:var(--kv-apoio);--borda:var(--kv-apoio);--cor:var(--kv-tinta)}
+.kv-guia .aparelhos{margin-top:64px}
+
+/* Sweet & Coffee Week: as edições */
+.edicoes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:32px 24px}
+.edicoes img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;border-radius:14px;background:#F4EBDA;margin-bottom:12px}
+.edicoes b{display:block;font-family:var(--kv-fonte),Archivo,sans-serif;font-weight:700;font-size:24px;line-height:1.1}
+.edicoes span{opacity:.7;font-size:15px}
+.pagina-proj .prox{border-top-color:var(--kv-tinta);color:var(--kv-tinta)}
+.pagina-proj .prox .t{color:var(--kv-tinta);font-family:var(--kv-fonte),Archivo,sans-serif;font-variation-settings:normal;font-weight:700}
+
+/* Clientes da página inicial viram link para a página de cada um */
+.logos a{display:block;color:inherit}
+.logos a:focus-visible{outline:3px solid var(--sol);outline-offset:8px;border-radius:4px}
+
+@media (max-width:860px){
+  .aparelhos{grid-template-columns:1fr;justify-items:center}
+  .aparelhos .mac{width:100%}.aparelhos .iphone{width:min(260px,70%)}
+  .edicoes{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+  .edicoes b{font-size:19px}
+}
+.kv-logo{grid-column:1/-1;display:block;margin-top:40px;--hh:clamp(56px,6vw,96px);width:min(100%,420px,calc(var(--hh) * var(--a)));min-width:0;aspect-ratio:var(--a);background:var(--kv-tinta);-webkit-mask:var(--src) left center/contain no-repeat;mask:var(--src) left center/contain no-repeat}
+.cab.kv .t{margin-top:24px}
+@media (max-width:860px){.mac-base{margin:0 -4%}.aparelhos .mac{width:92%}}
+.cab.kv .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cab.kv .kv-logo{margin-bottom:8px}
+.kv-telas{padding-top:0}
+.mac-tela:has(iframe),.iphone-tela:has(iframe){overflow:hidden;position:relative}
+.mac-tela iframe,.iphone-tela iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;transform:scale(var(--s,1))}

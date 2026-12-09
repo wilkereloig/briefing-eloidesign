@@ -1,361 +1,93 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ELOI Studio — identidade visual, sites e campanhas</title>
-<meta name="description" content="ELOI Studio: identidade visual, sites, social, motion e campanhas. Comece pelo briefing guiado — contato@eloidesign.com.br · (84) 99115-0600.">
-<link rel="canonical" href="https://briefing-eloidesign.vercel.app/">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="ELOI Studio">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="ELOI Studio — identidade visual, sites e campanhas">
-<meta property="og:description" content="Identidade, web, social, motion e campanha. Do briefing à entrega pelo portal do cliente.">
-<meta property="og:url" content="https://briefing-eloidesign.vercel.app/">
-<meta property="og:image" content="https://briefing-eloidesign.vercel.app/assets/og-eloi.png">
-<meta name="twitter:card" content="summary_large_image">
-
-<link rel="manifest" href="/manifest.json">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#08011A">
-<meta name="apple-mobile-web-app-title" content="ELOI">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Manrope:wght@300..800&display=swap">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "ELOI Studio",
-  "description": "Estúdio de design: identidade visual, sites e campanhas.",
-  "url": "https://briefing-eloidesign.vercel.app/",
-  "email": "contato@eloidesign.com.br",
-  "telephone": "+5584991150600",
-  "foundingDate": "2019",
-  "areaServed": "BR",
-  "founder": { "@type": "Person", "name": "Wilke Eloi" }
-}
-</script>
-
-<style>
-/* Tokens do KV aprovado (eloi-handoff/design-tokens/variables.css). Só o
-   subconjunto que esta página usa — o site não carrega o CSS do painel. */
-:root{
-  --pagina:#08011A; --chao:#0D0225; --chao-2:#170B33; --chao-3:#20114A;
-  --roxo:#7D2AE8; --roxo-hover:#6A1FD0; --roxo-press:#5A17B0; --lima:#DFF806; --coral:#FD4400;
-  --lilas:#EEB4E7; --azul:#5B7CFD; --tinta:#1B0647;
-  --texto:#FDD5D3; --texto-2:rgba(253,213,211,.68); --texto-3:rgba(253,213,211,.45);
-  --texto-sobre-acento:#FFFFFF; /* unico branco puro: texto sobre Roxo */
-  --linha:rgba(253,213,211,.16); --linha-forte:rgba(253,213,211,.28);
-  --fonte-titulo:'Archivo',system-ui,sans-serif;
-  --fonte-corpo:'Manrope',system-ui,sans-serif;
-  --acento:var(--lima);
-  --largura:1240px;
-  --alvo:44px; /* alvo de toque mínimo — regra do sistema */
-}
-
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
-body{
-  background:var(--pagina); color:var(--texto);
-  font-family:var(--fonte-corpo); font-size:16px; line-height:1.6;
-  overflow-x:hidden; -webkit-font-smoothing:antialiased;
-}
-img,svg{display:block;max-width:100%}
-a{color:var(--acento);text-decoration:none}
-:focus-visible{outline:3px solid var(--acento);outline-offset:3px;border-radius:4px}
-
-.faixa{max-width:var(--largura);margin:0 auto;padding-inline:40px}
-.pular{position:absolute;left:-9999px;top:0;z-index:100;background:var(--acento);
-  color:var(--tinta);padding:12px 20px;font-weight:700;border-radius:0 0 10px 0}
-.pular:focus{left:0}
-
-/* marca ─ nunca centralizada, sempre à esquerda (regra do sistema visual) */
-.marca{display:inline-flex;align-items:baseline;font-family:var(--fonte-titulo);
-  line-height:1.24;white-space:nowrap;font-size:21px}
-/* a marca do topo é link: precisa do alvo de 44px como qualquer outro */
-.topo .marca{min-height:var(--alvo);align-items:center;padding-right:8px}
-.marca b{font-variation-settings:'wdth' 72,'wght' 700;letter-spacing:-.02em;
-  color:var(--texto);font-weight:400}
-.marca i{font-variation-settings:'wdth' 72,'wght' 700;color:var(--acento);font-style:normal}
-
-/* topo */
-.topo{position:sticky;top:0;z-index:20;background:rgba(8,1,26,.92);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
-.topo .faixa{height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-/* o botao do topo nao tem icone: o gap do .btn somava com o espaco do rotulo
-   e abria um vao no meio de "Portal do cliente". */
-.topo .btn{gap:0}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  min-height:var(--alvo);padding:15px 26px;border-radius:10px;font-size:15px;
-  font-weight:600;font-family:var(--fonte-corpo);border:1px solid transparent;
-  transition:background .2s,border-color .2s,color .2s,opacity .2s;cursor:pointer}
-.btn-roxo{background:var(--roxo);color:var(--texto-sobre-acento)}
-.btn-roxo:hover{background:var(--roxo-hover);color:var(--texto-sobre-acento)}
-.btn-roxo:active{background:var(--roxo-press)}
-.btn-linha{border-color:var(--linha-forte);color:var(--texto)}
-.btn-linha:hover{border-color:var(--acento);color:var(--acento)}
-.btn-compacto{padding:11px 20px;font-size:14px}
-
-/* capa */
-.capa{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:center;
-  padding-block:72px 88px}
-.capa-texto{display:flex;flex-direction:column;gap:26px;min-width:0}
-.etiqueta{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--acento)}
-.etiqueta-fraca{color:var(--texto-3)}
-h1{font-family:var(--fonte-titulo);font-variation-settings:'wdth' 100,'wght' 700;
-  font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-.03em;
-  font-weight:400;text-wrap:pretty}
-h2{font-family:var(--fonte-titulo);font-variation-settings:'wdth' 100,'wght' 600;
-  font-size:clamp(26px,4vw,38px);line-height:1.08;letter-spacing:-.02em;
-  font-weight:400;text-wrap:pretty}
-h3{font-family:var(--fonte-titulo);font-variation-settings:'wdth' 100,'wght' 600;
-  font-weight:400;letter-spacing:-.01em}
-.chamada{font-size:17px;line-height:1.6;max-width:46ch;color:var(--texto-2);text-wrap:pretty}
-.acoes{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:6px}
-
-/* grafismo do KV: barras de cor — o mesmo gesto da tela de acesso do painel */
-.barras{display:flex;gap:4px;padding-top:14px;max-width:420px}
-.barras span{height:6px}
-
-/* bloco do KV no lugar da foto que ainda não existe */
-.quadro{position:relative;border-radius:18px;overflow:hidden;background:var(--chao-2);
-  display:grid;place-items:center;isolation:isolate;aspect-ratio:4/5}
-.quadro::before{content:'';position:absolute;inset:0;z-index:-1;
-  /* sistema proibe degrade: manchas solidas com parada dura, so tom */
-  background:
-    radial-gradient(circle at 22% 18%,rgba(125,42,232,.32) 0 34%,transparent 34%),
-    radial-gradient(circle at 82% 78%,rgba(91,124,253,.22) 0 30%,transparent 30%)}
-/* as barras do KV em alturas desiguais, inclinadas. Não é gráfico nem barra de
-   progresso — não promete número nenhum. */
-.obra{display:flex;align-items:flex-end;gap:8px;height:54%;transform:rotate(-8deg)}
-.obra i{display:block;width:26px;border-radius:3px}
-
-/* seções */
-/* o topo e sticky: sem isto o link #contato para com o titulo atras da barra */
-section[id]{scroll-margin-top:90px}
-.secao{padding-top:88px;display:flex;flex-direction:column;gap:32px}
-.secao-topo{display:flex;align-items:flex-end;justify-content:space-between;
-  gap:32px;flex-wrap:wrap;border-bottom:1px solid var(--linha);padding-bottom:18px}
-.secao-topo p{font-size:14px;color:var(--texto-3);max-width:40ch}
-
-/* serviços — catálogo ativo, sem preço */
-.servicos{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.servico{border-radius:16px;background:var(--chao-2);padding:28px;display:flex;flex-direction:column;gap:12px}
-.servico h3{font-size:22px}
-.servico p{font-size:14px;line-height:1.55;color:var(--texto-2)}
-.servico-cor{display:block;width:28px;height:6px}
-
-/* processo */
-.passos{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:none}
-.passos li{border-top:2px solid var(--linha-forte);padding-top:20px;display:flex;flex-direction:column;gap:10px}
-.passo-n{font-family:var(--fonte-titulo);font-variation-settings:'wdth' 100,'wght' 700;
-  font-size:14px;color:var(--acento);letter-spacing:.1em}
-.passos h3{font-size:22px}
-.passos p{font-size:14px;line-height:1.55;color:var(--texto-2);max-width:32ch}
-
-/* contato */
-.contato{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
-.contato-principal{border-radius:18px;background:var(--chao-2);padding:48px;
-  display:flex;flex-direction:column;gap:22px}
-.contato-principal h2{max-width:22ch;font-variation-settings:'wdth' 100,'wght' 700}
-.contato-lado{border-radius:18px;background:var(--chao);border:1px solid var(--linha);
-  padding:40px;display:flex;flex-direction:column;gap:26px}
-.canais{display:flex;flex-direction:column;gap:6px;list-style:none}
-.canais a,.canais span{display:flex;align-items:center;gap:14px;min-height:var(--alvo);
-  font-size:15px;font-weight:600;color:var(--texto);padding:6px 0;border-radius:8px}
-.canais a:hover{color:var(--acento)}
-.canais svg{width:24px;height:24px;flex:none}
-.nota-portal{margin-top:auto;font-size:13px;line-height:1.55;color:var(--texto-3)}
-.nota-portal a{font-weight:700}
-
-/* rodapé */
-footer{margin-top:88px;border-top:1px solid var(--linha)}
-footer .faixa{padding-block:44px;display:flex;align-items:flex-end;
-  justify-content:space-between;gap:32px;flex-wrap:wrap}
-.rodape-marca{display:flex;flex-direction:column;gap:14px}
-.rodape-marca .marca{font-size:30px}
-.rodape-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.rodape-links a{font-size:13px;font-weight:600;color:rgba(253,213,211,.6);
-  min-height:var(--alvo);display:inline-flex;align-items:center;padding:0 10px;border-radius:8px}
-.rodape-links a:hover{color:var(--texto)}
-.copy{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
-  color:rgba(253,213,211,.4);padding-left:10px}
-
-/* toque */
-@media (max-width:900px){
-  .capa{grid-template-columns:1fr;gap:36px;padding-block:48px 64px}
-  .quadro{aspect-ratio:16/10}
-  .obra{height:62%}
-  .contato{grid-template-columns:1fr}
-  .servicos{grid-template-columns:1fr 1fr}
-  .passos{grid-template-columns:1fr 1fr;row-gap:28px}
-}
-@media (max-width:720px){
-  .faixa{padding-inline:20px}
-  .topo .faixa{height:66px;gap:12px}
-  /* o rótulo longo espremia o botão contra a marca; no toque a palavra que
-     importa é a ação, e a página repete o caminho mais abaixo */
-  .topo .btn{padding:11px 16px}
-  .topo .btn .longo{display:none}
-  .secao{padding-top:56px}
-  .servicos,.passos{grid-template-columns:1fr}
-  .servico,.contato-principal,.contato-lado{padding:28px}
-  footer{margin-top:56px}
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wilker Eloi · site, sistema e marca em Natal (RN) — eloi studio</title>
+<meta name="description" content="Faço site, sistema, marca, ativação, apresentação e motion para empresas de Natal, do Rio Grande do Norte, do Brasil e de fora. Desenho e programo.">
+<link rel="canonical" href="https://www.eloidesign.com.br/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.eloidesign.com.br/"><link rel="alternate" hreflang="x-default" href="https://www.eloidesign.com.br/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="eloi studio">
+<meta property="og:title" content="Wilker Eloi · site, sistema e marca em Natal (RN)">
+<meta property="og:description" content="Site, sistema, marca, ativação, apresentação e motion. Desenho e programo.">
+<meta property="og:url" content="https://www.eloidesign.com.br/"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://www.eloidesign.com.br/#estudio", "name": "ELOI Studio", "alternateName": "eloi studio", "url": "https://www.eloidesign.com.br/", "email": "contato@eloidesign.com.br", "description": "Estúdio de design de Wilker Eloi em Natal (RN): site, sistema, marca, ativação, apresentação, motion, conteúdo e identidade de evento.", "founder": {"@type": "Person", "name": "Wilker Eloi", "jobTitle": "Designer e desenvolvedor"}, "address": {"@type": "PostalAddress", "addressLocality": "Natal", "addressRegion": "RN", "addressCountry": "BR"}, "areaServed": [{"@type": "City", "name": "Natal"}, {"@type": "AdministrativeArea", "name": "Rio Grande do Norte"}, {"@type": "Country", "name": "Brasil"}, "Mundo"], "knowsLanguage": ["pt-BR", "en"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Serviços", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Criação de site", "description": "Site institucional, landing page, loja virtual e portal, rápido no celular."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sistema sob medida", "description": "Painel, orçamento, agenda e área do cliente."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ativação interativa", "description": "Roleta, quiz, cadastro com prêmio e totem para estande, loja e evento."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Identidade visual", "description": "Logo, paleta, ícones e manual de marca."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Apresentação de venda", "description": "Apresentação comercial, book e proposta."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Motion design", "description": "Vídeo, animação e logo animada."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Conteúdo para redes", "description": "Posts, carrosséis e stories no padrão da marca."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Identidade de evento", "description": "Convite, credencial, estande e brinde."}}]}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="manual-eloi/marca.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="inicio.css">
 </head>
-<body>
-<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<body class="inicio">
+<i class="guia" aria-hidden="true"><b class="guia-rot"></b></i>
+<div class="grade" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-<header class="topo">
-  <div class="faixa">
-    <a href="/" class="marca" aria-label="ELOI Studio — início"><b>ELOI</b><i>Studio</i></a>
-    <a href="/portal/" class="btn btn-linha btn-compacto">Portal<span class="longo">&nbsp;do cliente</span></a>
-  </div>
+<header class="topo tem-eloi" data-bloco="Topo">
+  <a class="assina" href="index.html" aria-label="eloi studio, início" data-guia-logo><span class="eloi"></span><span class="studio">studio</span></a>
+  <nav aria-label="Principal"><a href="projetos.html" data-abrir>Projetos<i data-guia-alvo></i></a><a href="#faco">O que faço<i data-guia-alvo></i></a><a href="#contato">Contato<i data-guia-alvo></i></a></nav>
 </header>
 
-<main id="conteudo">
+<main>
+<section class="nasce" data-bloco="Abertura">
+  <i class="sol-grande" aria-hidden="true"></i>
+  <img class="wilker" src="img/wilker.svg" alt="Ilustração do Wilker Eloi" data-bloco="Ilustração">
+  <span class="eloi" data-bloco="Logo"></span>
+</section>
 
-  <section class="faixa capa">
-    <div class="capa-texto">
-      <span class="etiqueta">Estúdio de design</span>
-      <h1>Identidade visual, sites e campanhas.</h1>
-      <p class="chamada">Marca, presença digital e peças de campanha desenhadas sob
-        medida — do briefing à entrega, com arquivos e orçamentos acompanhados pelo
-        portal do cliente.</p>
-      <div class="acoes">
-        <a href="/briefing/" class="btn btn-roxo">Começar um projeto</a>
-        <a href="https://wa.me/5584991150600" class="btn btn-linha"
-          target="_blank" rel="noopener">Falar no WhatsApp</a>
-      </div>
-      <div class="barras" aria-hidden="true">
-        <span style="background:var(--roxo);flex:3"></span>
-        <span style="background:var(--coral);flex:1"></span>
-        <span style="background:var(--lima);flex:2"></span>
-        <span style="background:var(--azul);flex:1"></span>
-        <span style="background:var(--lilas);flex:1"></span>
-      </div>
-    </div>
-    <div class="quadro">
-      <div class="obra" aria-hidden="true">
-        <i style="background:var(--lima);height:64%"></i>
-        <i style="background:var(--coral);height:92%"></i>
-        <i style="background:var(--lilas);height:46%"></i>
-        <i style="background:var(--azul);height:78%"></i>
-      </div>
-    </div>
-  </section>
+<section class="frase" data-bloco="Frase">
+  <h1 class="t" data-bloco="Título">Faço site, sistema e marca para empresas</h1>
+  <p>Desenho e programo, em Natal. Role: o sol vai na frente.</p>
+</section>
 
-  <!-- Serviços = catálogo ativo do estúdio (tabela catalogo_servicos). Mudou o
-       catálogo, muda aqui. Sem preço: o valor sai do orçamento. -->
-  <section class="faixa secao" id="servicos">
-    <div class="secao-topo">
-      <h2>Serviços</h2>
-      <p>Cada projeto começa pelo briefing; o escopo e o valor saem no orçamento.</p>
-    </div>
-    <ul class="servicos">
-      <li class="servico">
-        <span class="servico-cor" style="background:var(--roxo)" aria-hidden="true"></span>
-        <h3>Identidade</h3>
-        <p>Logo e marca essencial, identidade visual completa e naming.</p>
-      </li>
-      <li class="servico">
-        <span class="servico-cor" style="background:var(--azul)" aria-hidden="true"></span>
-        <h3>Web</h3>
-        <p>Landing page e site institucional.</p>
-      </li>
-      <li class="servico">
-        <span class="servico-cor" style="background:var(--lima)" aria-hidden="true"></span>
-        <h3>Social</h3>
-        <p>Gestão mensal e kit de templates para redes sociais.</p>
-      </li>
-      <li class="servico">
-        <span class="servico-cor" style="background:var(--lilas)" aria-hidden="true"></span>
-        <h3>Motion</h3>
-        <p>Motion, animação e edição de vídeo.</p>
-      </li>
-      <li class="servico">
-        <span class="servico-cor" style="background:var(--coral)" aria-hidden="true"></span>
-        <h3>Campanha</h3>
-        <p>Branding pré-campanha e acompanhamento mensal de campanha.</p>
-      </li>
-    </ul>
-  </section>
+<section class="tela-i oque" id="faco" data-secao data-bloco="O que faço">
+  <h2 class="t" data-bloco="Título">O que faço<i class="ponto-g" data-guia></i></h2>
+  <ol class="frentes">
+    <li data-bloco="Item" data-frente="site"><div><b>Site<i class="ponto-g" data-guia></i></b><p>Vitrine que vende, rápida no celular, que você mesmo atualiza.</p></div>
+      <div class="demo d-site" aria-hidden="true"><div class="pag"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i><i class="b b5"></i><i class="b b6"></i></div></div></li>
+    <li data-bloco="Item" data-frente="sistemas"><div><b>Sistemas<i class="ponto-g" data-guia></i></b><p>Painel, orçamento, agenda, área do cliente: o que hoje está em planilha e no WhatsApp.</p></div>
+      <div class="demo d-sis" aria-hidden="true"><span class="lado"><i></i><i></i><i></i></span><span class="sis-topo"><i class="b"></i><i class="medidor"><i></i></i></span><span class="linhas"><span class="fila"><i class="ln"><i></i><i></i><b></b></i><i class="ln"><i></i><i></i><b></b></i><i class="ln"><i></i><i></i><b></b></i><i class="ln"><i></i><i></i><b></b></i><i class="ln"><i></i><i></i><b></b></i></span></span></div></li>
+    <li data-bloco="Item" data-frente="ativacao"><div><b>Ativação<i class="ponto-g" data-guia></i></b><p>Jogo e tela interativa para estande, loja e evento: roleta, quiz, cadastro com prêmio.</p></div>
+      <div class="demo d-ati" aria-hidden="true"><span class="roda"><i class="giro"></i><i class="seta"></i></span><span class="lado-a"><i class="bt-a"></i><i class="premio"></i></span></div></li>
+    <li data-bloco="Item" data-frente="marca"><div><b>Marca<i class="ponto-g" data-guia></i></b><p>Logo, cores, ícones e o manual para usar tudo isso.</p></div>
+      <div class="demo d-mar" aria-hidden="true"><svg class="simb" viewBox="0 0 100 100"><path class="tr" pathLength="1" d="M50 8a42 42 0 1 1 0 84a42 42 0 1 1 0-84"/><path class="tr" pathLength="1" d="M50 8V92M8 50H92"/><circle class="ch" cx="50" cy="50" r="42"/></svg><span class="nome"><i></i><i></i></span><span class="pe"><span class="chips"><i></i><i></i><i></i><i></i></span><span class="pecas"><i class="cartao"><i></i></i><i class="cel"><i></i></i></span></span></div></li>
+    <li data-bloco="Item" data-frente="apresentacao"><div><b>Apresentação<i class="ponto-g" data-guia></i></b><p>Apresentação de vendas, book e proposta, que o cliente entende de primeira.</p></div>
+      <div class="demo d-apr" aria-hidden="true"><span class="slides"><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i></span><span class="pontos"><i></i><i></i><i></i></span></div></li>
+    <li data-bloco="Item" data-frente="motion"><div><b>Motion<i class="ponto-g" data-guia></i></b><p>Vídeo e animação para a marca, o post e a apresentação.</p></div>
+      <div class="demo d-mot" aria-hidden="true"><span class="cena"><i class="bola"></i></span><span class="linha-t"><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="cab"></i></span></div></li>
+    <li data-bloco="Item" data-frente="conteudo"><div><b>Conteúdo<i class="ponto-g" data-guia></i></b><p>Posts, carrosséis e peças para as redes, no padrão da marca.</p></div>
+      <div class="demo d-con" aria-hidden="true"><span class="fone"><span class="feed"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></div></li>
+    <li data-bloco="Item" data-frente="evento"><div><b>Evento<i class="ponto-g" data-guia></i></b><p>Identidade do evento, convite, credencial, estande e brinde.</p></div>
+      <div class="demo d-eve" aria-hidden="true"><span class="painel"><i></i><i></i><i></i></span><span class="cred"><i class="fio"></i><i class="cartao"><i></i><i></i></i></span></div></li>
+  </ol>
+</section>
 
-  <section class="faixa secao" id="processo">
-    <div class="secao-topo">
-      <h2>Como funciona</h2>
-      <p>Quatro passos. Tudo o que é seu fica no portal do cliente.</p>
-    </div>
-    <ol class="passos">
-      <li><span class="passo-n">1</span><h3>Briefing</h3>
-        <p>Um formulário guiado conta o que você precisa: escopo, prazo e referências.</p></li>
-      <li><span class="passo-n">2</span><h3>Orçamento</h3>
-        <p>A proposta chega por link próprio. Você aprova ou recusa ali mesmo.</p></li>
-      <li><span class="passo-n">3</span><h3>Produção</h3>
-        <p>O projeto anda com você acompanhando serviços, prazos e notas fiscais no portal.</p></li>
-      <li><span class="passo-n">4</span><h3>Entrega</h3>
-        <p>Arquivos finais, manual de marca e fontes ficam no portal para baixar quando quiser.</p></li>
-    </ol>
-  </section>
+<section class="tela-i fundo-i" data-secao data-bloco="Frente e fundo">
+  <h2 class="t" data-bloco="Título">Todo site tem um fundo<i class="ponto-g" data-guia></i></h2>
+  <p data-bloco="Texto">O que você vê é a frente. Por baixo tem grade, blocos e dados, e é isso que faz o negócio andar. Eu faço os dois.</p>
+  <button class="bt segura" type="button" data-segura data-bloco="Botão">Segure para ver o fundo<svg class="bt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.8 8.2 12 3.8l8.2 4.4L12 12.6 3.8 8.2ZM3.8 15.8l8.2 4.4 8.2-4.4"/></svg></button>
+  <p class="atalho">No teclado: segure a tecla F.</p>
+</section>
 
-  <section class="faixa secao" id="contato">
-    <div class="contato">
-      <div class="contato-principal">
-        <span class="etiqueta">Começar</span>
-        <h2>Conte o que precisa. Respondo em um dia útil.</h2>
-        <p class="chamada">O briefing é um formulário guiado: dez minutos e eu já sei o
-          escopo, o prazo e o orçamento do seu projeto.</p>
-        <div class="acoes">
-          <a href="/briefing/" class="btn btn-roxo">Preencher o briefing</a>
-          <a href="https://wa.me/5584991150600" class="btn btn-linha"
-            target="_blank" rel="noopener">Falar no WhatsApp</a>
-        </div>
-      </div>
-      <div class="contato-lado">
-        <span class="etiqueta etiqueta-fraca">Contato direto</span>
-        <ul class="canais">
-          <li><a href="mailto:contato@eloidesign.com.br">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--lima)" stroke-width="2" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 5l9 7 9-7"/></svg>
-            contato@eloidesign.com.br</a></li>
-          <li><a href="https://wa.me/5584991150600" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--lima)" stroke-width="2" stroke-linejoin="miter" aria-hidden="true"><rect x="6" y="2" width="12" height="20"/><path d="M6 6h12M6 18h12"/><circle cx="12" cy="20" r="1.4" fill="var(--lima)" stroke="none"/></svg>
-            (84) 99115-0600</a></li>
-          <li><span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--lima)" stroke-width="2" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M12 13v8"/><path d="M7 21h10"/><circle cx="12" cy="8" r="1.8" fill="var(--lima)" stroke="none"/></svg>
-            Atendimento remoto, Brasil</span></li>
-        </ul>
-        <p class="nota-portal">Já é cliente? O <a href="/portal/">portal</a> tem seus
-          arquivos, orçamentos e entregas.</p>
-      </div>
-    </div>
-  </section>
+<section class="tela-i clientes" data-secao data-bloco="Clientes">
+  <h2 class="t" data-bloco="Título">Para quem já fiz<i class="ponto-g" data-guia></i></h2>
+  <ul class="logos" data-bloco="Logos">
+    <li><a href="https://cazzabela.vercel.app/" target="_blank" rel="noopener"><img src="img/clientes/cazzabela-cor.svg" alt="Cazzabela" style="--a:9.45;--h:34px"></a></li>
+    <li><a href="https://www.guiaviverbem.com.br/" target="_blank" rel="noopener"><img src="img/clientes/viver-bem-cor.svg" alt="Guia Viver Bem" style="--a:2.21;--h:84px"></a></li>
+    <li><a href="https://www.sweetcoffeeweek.com.br/" target="_blank" rel="noopener"><img src="img/clientes/scw-cor.svg" alt="Sweet &amp; Coffee Week" style="--a:1.29;--h:110px"></a></li>
+    <li><a href="https://www.f2experience.com.br/" target="_blank" rel="noopener"><img src="img/clientes/f2-cor.svg" alt="F2 Experience" style="--a:7.8;--h:38px"></a></li>
+  </ul>
+</section>
 
+<section class="tela-i contato" id="contato" data-secao data-bloco="Contato">
+  <h2 class="t" data-bloco="Título">Tem um projeto? Me chama<i class="ponto-g" data-guia></i></h2>
+  <div class="acoes" data-bloco="Ações">
+    <a class="bt" href="#" data-bloco="Botão">Começar um projeto<svg class="bt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12H14M9.6 6.6 15 12 9.6 17.4"/><circle cx="20.2" cy="12" r="3" fill="var(--sol)" fill-opacity="0" stroke="none" data-guia-alvo/></svg></a>
+    <p>contato@eloidesign.com.br</p>
+  </div>
+</section>
 </main>
 
-<footer>
-  <div class="faixa">
-    <div class="rodape-marca">
-      <span class="marca"><b>ELOI</b><i>Studio</i></span>
-      <span style="font-size:13px;color:var(--texto-3)">Identidade, sites e campanhas · eloidesign.com.br</span>
-    </div>
-    <nav class="rodape-links" aria-label="Rodapé">
-      <a href="#servicos">Serviços</a>
-      <a href="#processo">Como funciona</a>
-      <a href="/briefing/">Briefing</a>
-      <a href="#contato">Contato</a>
-      <a href="/portal/">Portal do cliente</a>
-      <a href="/admin/" aria-label="Área administrativa do estúdio">Estúdio</a>
-      <span class="copy">© 2026</span>
-    </nav>
-  </div>
-</footer>
+<script src="manual-eloi/marca.js"></script>
+<script src="frentes-icones.js"></script>
+<script src="inicio.js"></script>
 </body>
 </html>

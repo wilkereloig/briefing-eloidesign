@@ -1,6 +1,8 @@
 # ELOI Studio — o site é a vitrine; o resto é ferramenta de trabalho.
 User-agent: *
 Allow: /$
+Allow: /projetos.html
+Allow: /projeto.html
 Allow: /briefing/
 Allow: /briefing-ecommerce/
 
@@ -16,6 +18,7 @@ Disallow: /marca/
 # Briefings feitos sob medida para um cliente — o link é dele, não do buscador.
 Disallow: /briefing-solarium/
 Disallow: /briefing-guia-viver-bem/
+Disallow: /briefing-hop/
 
 # `vercel.json` publica o repositório inteiro (outputDirectory "."), então o
 # código-fonte, as migrações e a documentação também são servidos. Não são
@@ -27,4 +30,4 @@ Disallow: /scripts/
 Disallow: /eloi-handoff/
 Disallow: /app/
 
-Sitemap: https://briefing-eloidesign.vercel.app/sitemap.xml
+Sitemap: https://www.eloidesign.com.br/sitemap.xml

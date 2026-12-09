@@ -2,6 +2,14 @@
 
 Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente primeiro.
 
+## 2026-12-09 — Site novo no ar
+
+- `/` deixa de redirecionar para `/em-breve/` e abre o site novo (home, `projetos.html`,
+  `projeto.html?c=<cliente>`), com o kit da marca em `manual-eloi/`. Fonte e protótipo:
+  `eloi/identidade-2026/site/`. A página antiga de briefing (`index.html` anterior) saiu da
+  raiz (histórico no git). `/em-breve/` continua existindo. Para voltar ao aviso: recolocar
+  o redirect `/` → `/em-breve/` no `vercel.json`.
+
 ## 2026-12-09 — Banco migrado para outro projeto Supabase
 
 - O banco do painel saiu do projeto `nlamznxoocmygfvnqcns` (pausado; org com a cota grátis

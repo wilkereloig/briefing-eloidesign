@@ -5,7 +5,6 @@
   "buildCommand": "echo 'sem build no deploy: app/dist ja vem commitado'",
   "outputDirectory": ".",
   "redirects": [
-    { "source": "/", "destination": "/em-breve/", "permanent": false },
     { "source": "/admin-app", "destination": "/admin", "permanent": true },
     { "source": "/admin-app/:path*", "destination": "/admin", "permanent": true },
     { "source": "/painel-orcamentos", "destination": "/admin/orcamentos", "permanent": true },
