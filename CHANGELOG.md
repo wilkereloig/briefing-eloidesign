@@ -2,6 +2,13 @@
 
 Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente primeiro.
 
+## 2026-12-09 — Página de marca na marca do cliente
+
+- `/portal/`: cliente com marca publicada vê a página vestida com a marca dele (cores e fontes do manifest), em vez do visual ELOI.
+- Login na marca do cliente por `/portal/?m=<slug>` (tema público em `portal/marcas/<slug>.json` + `.svg`); o aparelho lembra a marca depois do primeiro login.
+- Fontes Adobe das marcas de cliente: `FONTES_MARCA` em `projetos-cliente.js`.
+- Contato com cliente no portal: WhatsApp, não e-mail.
+
 ## 2026-12-09 — Área do cliente refeita na marca nova
 
 - `/portal/` refeito do zero com o kit `manual-eloi/`. Depois da senha: "Olá, <cliente>" e,

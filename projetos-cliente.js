@@ -10,3 +10,6 @@ const P={
   fez:['Logo refeita, em no máximo três cores.','Paleta em azul-marinho e fonte própria.','Prévia do site com a estrutura nova de páginas.'],
   links:[['Prévia do site','O projeto navegável.','https://santa-beatriz-previa.vercel.app']]}
 };
+
+// Fontes pagas (Adobe Fonts) das marcas de cliente: o kit web de cada uma, pelo nome da fonte no manifest.
+window.FONTES_MARCA={"Meno Banner Condensed":"https://use.typekit.net/ngx4uek.css"};

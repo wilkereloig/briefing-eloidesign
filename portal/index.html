@@ -34,33 +34,79 @@ button.bt-lk{background:none;border:0;padding:0;font:inherit;font-weight:600;cur
 .links svg{grid-row:1/3;grid-column:2;width:32px;height:32px;color:var(--ultramar);transition:transform .35s var(--mola)}
 .links a:hover svg,.links a:focus-visible svg{transform:translateX(6px)}
 .links a:focus-visible{outline:3px solid var(--sol);outline-offset:4px;border-radius:4px}
-/* marca */
-.vitrine-marca{border-radius:20px;display:grid;place-items:center;padding:clamp(48px,9vw,120px) 8%;margin:0 0 32px}
-.vitrine-marca img{width:min(560px,100%);height:auto}
-.baixar{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 112px}
-.var{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 5vw;padding:40px 0;border-top:3px solid var(--noite);align-items:center}
-.var:last-child{border-bottom:3px solid var(--noite);margin-bottom:112px}
-.var h3{font-variation-settings:"wdth" 72,"wght" 700;font-size:32px;line-height:1;margin:0 0 20px}
-.var .prev{border-radius:16px;aspect-ratio:16/9;display:grid;place-items:center;padding:8%;transition:background-color .3s}
-.var .prev img{max-width:100%;max-height:100%;object-fit:contain}
-.tons{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
-.tons button{width:44px;height:44px;border-radius:50%;border:3px solid var(--areia);box-shadow:0 0 0 1px #06072733;cursor:pointer;padding:0}
-.tons button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--noite)}
-.tons button:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
-.baixa{display:flex;gap:24px}
-.paleta{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px 20px;list-style:none;padding:0;margin:0 0 112px}
-.paleta button{all:unset;cursor:pointer;display:grid;gap:10px;font-size:16px}
-.paleta i{display:block;aspect-ratio:1;border-radius:50%}
-.paleta b{font-weight:700}
-.paleta button:focus-visible{outline:3px solid var(--sol);outline-offset:4px;border-radius:8px}
-.fontes{list-style:none;padding:0;margin:0}
-.fontes li{padding:28px 0;border-top:3px solid var(--noite);display:grid;gap:6px}
-.fontes b{font-variation-settings:"wdth" 72,"wght" 700;font-size:32px;line-height:1}
-.fontes .lic{font-size:15px;max-width:60ch}
 .rodape{margin-top:112px;font-size:16px}
+/* página de marca: vestida com a marca do cliente (cores e fontes vêm do manifest) */
+body.tema{--m:clamp(20px,5vw,72px);background:var(--t-fundo);color:var(--t-texto);font-family:var(--t-corpo)}
+body.tema .topo{background:var(--t-fundo)}
+body.tema .topo .assina{color:var(--t-texto)}
+body.tema #sair{color:var(--t-texto)}
+body.tema #painel{max-width:none;padding:0 0 0}
+.tm{--lin:1px solid color-mix(in srgb,var(--t-texto) 22%,transparent)}
+.tm h1,.tm h2,.tm .fx b{font-family:var(--t-titulo);font-weight:400;text-transform:uppercase;letter-spacing:.01em;color:var(--t-texto);font-variation-settings:normal}
+.tm .rot{font-size:13px;letter-spacing:.24em;text-transform:uppercase;margin:0 0 20px;color:var(--t-apoio)}
+.tm-abre{position:relative;overflow:hidden;min-height:min(86vh,820px);display:grid;align-content:end;padding:120px var(--m) clamp(56px,9vh,104px)}
+.tm-abre .g{position:absolute;right:-8%;top:-6%;height:118%;width:auto;opacity:.9;pointer-events:none}
+.tm-abre>div{position:relative;max-width:620px}
+.tm h1{font-size:clamp(56px,10vw,148px);line-height:.9;margin:0 0 28px}
+.tm-abre p{font-size:clamp(18px,1.8vw,22px);line-height:1.5;max-width:36ch;margin:0 0 40px}
+.tm .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.tm .bt-t{display:inline-flex;align-items:center;gap:14px;height:56px;padding:0 28px;border:1.5px solid var(--t-texto);border-radius:999px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;text-decoration:none;color:var(--t-texto);transition:background-color .25s,color .25s}
+.tm .bt-t.cheio{background:var(--t-texto);color:var(--t-fundo)}
+.tm .bt-t:hover{background:var(--t-acento);border-color:var(--t-acento);color:var(--t-fundo)}
+.tm .bt-t svg{width:20px;height:20px;flex:none}
+.tm a:focus-visible,.tm button:focus-visible{outline:2px solid var(--t-acento);outline-offset:4px}
+.tm-sec{padding:clamp(72px,12vh,140px) var(--m) 0}
+.tm h2{font-size:clamp(40px,5.6vw,80px);line-height:.95;margin:0 0 clamp(32px,5vh,56px)}
+/* versões: uma linha por versão, prévia grande */
+.tm .var{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px 6vw;padding:40px 0;border-top:var(--lin);align-items:center}
+.tm .var:last-child{border-bottom:var(--lin)}
+.tm .var h3{font-family:var(--t-corpo);font-weight:500;font-size:22px;margin:0 0 6px}
+.tm .var .qual{margin:0 0 22px;font-size:15px;color:var(--t-apoio)}
+.tm .prev{aspect-ratio:16/9;display:grid;place-items:center;padding:9%;transition:background-color .35s}
+.tm .prev img{max-width:100%;max-height:100%;object-fit:contain}
+.tm .tons{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+.tm .tons button{width:44px;height:44px;border-radius:50%;border:4px solid var(--t-fundo);box-shadow:0 0 0 1px color-mix(in srgb,var(--t-texto) 25%,transparent);cursor:pointer;padding:0}
+.tm .tons button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--t-texto)}
+.tm .baixa{display:flex;gap:28px}
+.tm .baixa a{font-size:13px;letter-spacing:.2em;font-weight:600;color:var(--t-texto);text-underline-offset:6px}
+/* paleta: faixa de cor de ponta a ponta, clique copia */
+.tm .paleta{display:flex;list-style:none;padding:0;margin:0 calc(var(--m)*-1);min-height:min(56vh,520px)}
+.tm .paleta li{flex:1 1 0;display:flex;transition:flex-grow .45s var(--mola,ease)}
+.tm .paleta li:hover,.tm .paleta li:focus-within{flex-grow:1.8}
+.tm .paleta button{all:unset;cursor:pointer;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:24px 18px;font-size:14px;line-height:1.3}
+.tm .paleta b{font-weight:600;font-size:15px}
+.tm .paleta button:focus-visible{outline:2px solid var(--t-acento);outline-offset:-6px}
+/* fontes: cada uma escrita nela mesma */
+.tm .fx{list-style:none;padding:0;margin:0}
+.tm .fx li{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px 6vw;padding:44px 0;border-top:var(--lin);align-items:end}
+.tm .fx li:last-child{border-bottom:var(--lin)}
+.tm .fx b{display:block;font-size:clamp(34px,4.6vw,64px);line-height:1}
+.tm .fx .am{display:block;margin-top:14px;font-size:clamp(18px,1.8vw,22px)}
+.tm .fx p{margin:0 0 14px;font-size:15px;line-height:1.5;color:var(--t-apoio)}
+.tm .fx a{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--t-texto);text-underline-offset:6px}
+.tm-pe{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:clamp(72px,12vh,140px) var(--m) 48px;font-size:15px;color:var(--t-apoio)}
+.tm-pe a{color:var(--t-texto)}
+/* login na marca do cliente (portal/?m=<slug>) */
+.tema-login #entrar{position:relative;overflow:hidden;max-width:none;min-height:calc(100vh - 96px);display:grid;align-content:center;padding-right:var(--m)}
+.tema-login #entrar>*:not(.g){position:relative;max-width:560px}
+.tema-login #entrar .g{position:absolute;right:-6%;top:50%;transform:translateY(-50%);height:min(110%,900px);color:var(--t-linha);pointer-events:none}
+.tema-login #entrar .g svg{height:100%;width:auto}
+.tema-login #entrar .rot{font-size:13px;letter-spacing:.24em;text-transform:uppercase;margin:0 0 20px;color:var(--t-apoio)}
+.tema-login #entrar h1{font-family:var(--t-titulo);font-weight:400;font-variation-settings:normal;text-transform:uppercase;color:var(--t-texto);font-size:clamp(48px,8vw,112px);line-height:.92}
+.tema-login .campo label{font-weight:500}
+.tema-login .campo input{border:1.5px solid var(--t-texto);border-radius:999px;background:transparent;color:var(--t-texto);padding:0 24px}
+.tema-login .campo input:focus{outline:2px solid var(--t-acento)}
+.tema-login #form .bt{background:var(--t-texto);color:var(--t-fundo);border:0;border-radius:999px;height:56px;padding:0 28px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.tema-login #form .bt circle{display:none}
+.tema-login .ajuda,.tema-login .ajuda a{color:var(--t-apoio)}
+@media (max-width:760px){.tema-login #entrar .g{top:2%;transform:none;right:-30%;height:34%}.tema-login #entrar{align-content:end;padding-bottom:64px}}
 .aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--noite);color:var(--areia);padding:14px 22px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
 .aviso.on{opacity:1}
-@media (max-width:760px){.var{grid-template-columns:1fr}.links svg{width:26px;height:26px}}
+@media (max-width:760px){.links svg{width:26px;height:26px}
+  .tm .var,.tm .fx li{grid-template-columns:1fr}
+  .tm-abre{min-height:88vh}.tm-abre .g{right:-22%;top:-3%;height:42%}
+  .tm .paleta{flex-direction:column;min-height:0}.tm .paleta li{min-height:84px}.tm .paleta li:hover{flex-grow:1}
+  .tm .paleta button{flex-direction:row;justify-content:space-between;align-items:flex-end}}
 </style>
 </head>
 <body>
@@ -77,7 +123,7 @@ button.bt-lk{background:none;border:0;padding:0;font:inherit;font-weight:600;cur
     <button class="bt" type="submit">Entrar<svg class="bt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12H14M9.6 6.6 15 12 9.6 17.4"/><circle cx="20.2" cy="12" r="3" fill="var(--sol)" stroke="none"/></svg></button>
   </form>
   <p class="erro" id="erro" role="alert"></p>
-  <p class="ajuda">Sem senha? Peça pelo <a href="https://wa.me/5584991150600">WhatsApp</a> ou em <a href="mailto:contato@eloidesign.com.br">contato@eloidesign.com.br</a>.</p>
+  <p class="ajuda">Sem senha? <a href="https://wa.me/5584991150600" target="_blank" rel="noopener">fale comigo no WhatsApp, (84) 99115-0600</a>.</p>
 </main>
 
 <main class="pt" id="painel" hidden></main>
@@ -97,6 +143,7 @@ async function chama(action,extra={}){
   if(!r.ok)throw new Error(d.error||'erro');return d}
 function aviso(t){const a=$('aviso');a.textContent=t;a.classList.add('on');clearTimeout(a._t);a._t=setTimeout(()=>a.classList.remove('on'),2200)}
 function sair(){const t=sessionStorage.getItem(CHAVE);sessionStorage.removeItem(CHAVE);if(t)fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout',token:t})}).catch(()=>{});
+  if(!document.body.classList.contains('tema-login')){document.body.classList.remove('tema');document.body.removeAttribute('style')}M=null;
   $('painel').hidden=true;$('painel').innerHTML='';$('sair').hidden=true;$('entrar').hidden=false;$('senha').value=''}
 $('sair').onclick=sair;
 
@@ -112,12 +159,12 @@ async function abrePainel(){
   const chave=(()=>{try{return new URL(c.projeto_link).searchParams.get('p')}catch(_){return null}})();
   const proj=chave&&P[chave];
   const nome=proj?proj.nome:c.nome;
-  let corpo='';
-  if(c.marca_slug&&c.marca_publicada)corpo=await blocoMarca();
-  else if(proj)corpo=blocoProjeto(proj);
-  else corpo='<p class="intro">Quando o seu projeto tiver material para ver ou baixar, ele aparece aqui.</p>';
-  $('painel').innerHTML=`<h1>Olá, ${esc(nome.split(" ").slice(0,-1).join(" "))} <span style="white-space:nowrap">${esc(nome.split(" ").pop())}<span class="ponto"></span></span></h1>${corpo}
-    <p class="rodape">Dúvidas ou ajustes: <a href="mailto:contato@eloidesign.com.br">contato@eloidesign.com.br</a></p>`;
+  if(c.marca_slug)localStorage.setItem('eloi-portal-marca',c.marca_slug);
+  if(c.marca_slug&&c.marca_publicada&&await carregaMarca())$('painel').innerHTML=paginaMarca(c.nome);
+  else{
+    const corpo=proj?blocoProjeto(proj):'<p class="intro">Quando o seu projeto tiver material para ver ou baixar, ele aparece aqui.</p>';
+    $('painel').innerHTML=`<h1>Olá, ${esc(nome.split(" ").slice(0,-1).join(" "))} <span style="white-space:nowrap">${esc(nome.split(" ").pop())}<span class="ponto"></span></span></h1>${corpo}
+    <p class="rodape">Dúvidas ou ajustes: <a href="https://wa.me/5584991150600" target="_blank" rel="noopener">fale comigo no WhatsApp, (84) 99115-0600</a></p>`}
   ligaMarca();
   $('entrar').hidden=true;$('painel').hidden=false;$('sair').hidden=false;scrollTo(0,0)}
 
@@ -126,36 +173,79 @@ function blocoProjeto(p){
   <h2>O que fiz</h2><ul class="fez">${p.fez.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
   <h2>Veja o projeto</h2><ul class="links">${p.links.map(l=>`<li><a href="${esc(l[2])}" target="_blank" rel="noopener"><b>${esc(l[0])}</b><span>${esc(l[1])}</span>${SETA}</a></li>`).join('')}</ul>`}
 
+// Para que serve cada versão (texto curto ao lado da prévia). Versão sem texto aqui fica só com o nome.
+const USO={completa:'Para a maioria dos usos: fachada, papelaria, documentos.',
+  'lockup-horizontal':'Para espaços largos e baixos: assinatura de e-mail, topo de site.',
+  'lockup-empilhado':'Para espaços quadrados ou altos: cartaz, capa, adesivo.',
+  simbolo:'Para espaços pequenos: perfil do Instagram, ícone, carimbo, detalhe.',
+  wordmark:'Quando o símbolo já aparece por perto, ou não cabe.'};
 let M,U;
-async function blocoMarca(){
+const claro=hex=>{const n=parseInt(hex.slice(1),16);return((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>150};
+// Carrega o manifest e veste a página com as cores e as fontes da marca do cliente.
+async function carregaMarca(){
   const d=await chama('marca.manifest');M=d.manifest;U=d.urls||{};
-  if(!M)return '<p class="intro">Seus arquivos de marca ainda estão sendo preparados.</p>';
-  const esc1=M.paleta.find(x=>!x.claro)||M.paleta[0],clara=M.paleta.find(x=>x.claro)||M.paleta[0];
-  const comp=M.variacoes.find(v=>v.id==='completa')||M.variacoes[0],capa=U[comp.arquivos[clara.hex]?.svg];
+  if(!M)return false;
+  aplicaTema(M);return true}
+// Veste a página com paleta e fontes de uma marca (manifest privado ou o tema público de portal/marcas/).
+function aplicaTema(T){
+  const P0=T.paleta,cl=P0.filter(x=>x.claro),es=P0.filter(x=>!x.claro);
+  const tit=T.tipografia?.[0],cor=T.tipografia?.[1]||tit,s=document.body.style;
+  s.setProperty('--t-fundo',cl[0]?.hex||'#fff');s.setProperty('--t-texto',es[0]?.hex||'#111');
+  s.setProperty('--t-acento',es[1]?.hex||es[0]?.hex);s.setProperty('--t-apoio',(es.at(-1)||es[0]).hex);
+  s.setProperty('--t-linha',(cl[2]||cl[0]||{hex:'#ccc'}).hex);
+  s.setProperty('--t-titulo',tit?.cssFamily||'serif');s.setProperty('--t-corpo',cor?.cssFamily||'sans-serif');
+  for(const t of T.tipografia||[]){const h=t.css||(t.origem==='Google Fonts'?`https://fonts.googleapis.com/css2?family=${encodeURIComponent(t.nome)}:wght@400;500;600;700&display=swap`:(window.FONTES_MARCA||{})[t.nome]);
+    if(h&&!document.querySelector(`link[href="${h}"]`))document.head.insertAdjacentHTML('beforeend',`<link rel="stylesheet" href="${esc(h)}">`)}
+  document.body.classList.add('tema')}
+// Entrada própria do cliente: portal/?m=<slug> abre o login já na marca dele.
+// Lembra a marca neste aparelho depois do primeiro login: da próxima vez, /portal/ já abre na marca do cliente.
+const SLUG=(new URLSearchParams(location.search).get('m')||localStorage.getItem('eloi-portal-marca')||'').toLowerCase();
+async function loginDaMarca(){
+  if(!/^[a-z0-9-]{2,60}$/.test(SLUG))return;
+  try{const [T,svg]=await Promise.all([fetch(`marcas/${SLUG}.json`).then(r=>r.ok?r.json():Promise.reject()),fetch(`marcas/${SLUG}.svg`).then(r=>r.ok?r.text():'')]);
+    aplicaTema(T);document.body.classList.add('tema-login');
+    const [nm,...sb]=String(T.marca).split(/\s+[—-]\s+/);
+    $('entrar').insertAdjacentHTML('afterbegin',`${svg?`<div class="g" aria-hidden="true">${svg.replace(/<\?xml[^>]*>/,'')}</div>`:''}<p class="rot">${esc(sb.join(' '))}</p>`);
+    $('entrar').querySelector('h1').textContent=nm;document.title=`${nm} — área do cliente`}catch(_){}}
+function arq(id,hex){const v=M.variacoes.find(x=>x.id===id);return v&&U[v.arquivos[hex]?.svg]}
+function paginaMarca(nome){
+  const P0=M.paleta,fundoClaro=P0.find(x=>x.claro).hex,linha=(P0.filter(x=>x.claro)[2]||P0.find(x=>x.claro)).hex;
+  const g=arq('simbolo',linha);
   const zip=U[`${M.slug}-marca-completa.zip`],pdf=M.apresentacao&&U[M.apresentacao.arquivo];
-  return `<p class="intro">Sua marca está pronta. Baixe tudo de uma vez ou escolha a versão e a cor de cada arquivo.</p>
-  <div class="vitrine-marca" style="background:${esc(esc1.hex)}">${capa?`<img src="${esc(capa)}" alt="${esc(M.marca)}">`:''}</div>
-  <div class="baixar">${zip?`<a class="bt" href="${esc(zip)}&download=">Baixar a marca completa${BAIXA.replace('</svg>','<circle cx="20.2" cy="4" r="3" fill="var(--sol)" stroke="none"/></svg>')}</a>`:''}
-    ${pdf?`<a class="bt bt-contorno" href="${esc(pdf)}" target="_blank" rel="noopener">Apresentação da marca (PDF)${BAIXA}</a>`:''}</div>
-  <h2>Versões da logo</h2><div class="vars">
+  const [nm,...sb]=String(M.marca||nome).split(/\s+[—-]\s+/);
+  return `<div class="tm">
+  <section class="tm-abre">${g?`<img class="g" src="${esc(g)}" alt="">`:''}<div>
+    <p class="rot">${esc(sb.join(' ')||'Marca')}</p>
+    <h1>Olá, ${esc(nome.split(' ')[0])}</h1>
+    <p>Sua marca está pronta para usar. Aqui ficam todos os arquivos: baixe tudo de uma vez ou escolha a versão e a cor de cada um.</p>
+    <div class="acoes">${zip?`<a class="bt-t cheio" href="${esc(zip)}&download=">Baixar a marca completa${BAIXA}</a>`:''}
+      ${pdf?`<a class="bt-t" href="${esc(pdf)}" target="_blank" rel="noopener">Apresentação em PDF${BAIXA}</a>`:''}</div>
+  </div></section>
+  <section class="tm-sec" aria-labelledby="h-ver"><h2 id="h-ver">Versões da logo</h2><div>
   ${M.variacoes.map((v,i)=>`<div class="var" data-v="${i}" role="group" aria-label="${esc(v.nome)}"><div>
-    <h3>${esc(v.nome)}</h3>
-    <div class="tons" role="group" aria-label="Cor">${Object.keys(v.arquivos).map(hex=>{const c=M.paleta.find(x=>x.hex===hex);return `<button type="button" data-hex="${esc(hex)}" style="background:${esc(hex)}" aria-label="${esc(c?c.nome:hex)}"></button>`}).join('')}</div>
-    <div class="baixa"><a class="bt-lk" data-f="svg" download><span>SVG</span></a><a class="bt-lk" data-f="png" download><span>PNG</span></a></div>
-  </div><div class="prev"><img alt=""></div></div>`).join('')}</div>
-  <h2>Paleta</h2><ul class="paleta">${M.paleta.map(c=>`<li><button type="button" data-copia="${esc(c.hex)}"><i style="background:${esc(c.hex)}"></i><b>${esc(c.nome)}</b>${esc(c.hex)}</button></li>`).join('')}</ul>
-  <h2>Fontes</h2><ul class="fontes">${(M.tipografia||[]).map(t=>`<li><b>${esc(t.nome)}</b><span>${esc(t.papel)}</span><span class="lic">${esc(t.licenca)}</span>${t.link?`<a class="bt-lk" href="${esc(t.link)}" target="_blank" rel="noopener"><span>${esc(t.acao||'Ver a fonte')}</span></a>`:''}</li>`).join('')}</ul>`}
+    <h3>${esc(v.nome)}</h3>${USO[v.id]?`<p class="qual">${esc(USO[v.id])}</p>`:''}
+    <div class="tons" role="group" aria-label="Cor">${Object.keys(v.arquivos).map(hex=>{const c=P0.find(x=>x.hex===hex);return `<button type="button" data-hex="${esc(hex)}" style="background:${esc(hex)}" aria-label="${esc(c?c.nome:hex)}"></button>`}).join('')}</div>
+    <div class="baixa"><a data-f="svg" download>SVG</a><a data-f="png" download>PNG</a></div>
+  </div><div class="prev"><img alt="${esc(v.nome)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div></div>`).join('')}</div></section>
+  <section class="tm-sec" aria-labelledby="h-cor"><h2 id="h-cor">Cores</h2>
+  <ul class="paleta">${P0.map(c=>`<li style="background:${esc(c.hex)};color:${claro(c.hex)?esc(P0.find(x=>!x.claro).hex):esc(fundoClaro)}"><button type="button" data-copia="${esc(c.hex)}" aria-label="Copiar ${esc(c.nome)}, ${esc(c.hex)}"><b>${esc(c.nome)}</b>${esc(c.hex)}</button></li>`).join('')}</ul></section>
+  <section class="tm-sec" aria-labelledby="h-fon"><h2 id="h-fon">Fontes</h2><ul class="fx">
+  ${(M.tipografia||[]).map(t=>`<li><div><b style="font-family:${esc(t.cssFamily)}">${esc(t.nome)}</b>${t.amostra?`<span class="am" style="font-family:${esc(t.cssFamily)}">${esc(t.amostra)}</span>`:''}</div>
+    <div><p>${esc(t.papel)}. ${esc(t.licenca)}</p>${t.link?`<a href="${esc(t.link)}" target="_blank" rel="noopener">${esc(t.acao||'Ver a fonte')}</a>`:''}</div></li>`).join('')}</ul></section>
+  <footer class="tm-pe"><span>Marca criada pelo ELOI Studio</span><span>Dúvidas ou ajustes: <a href="https://wa.me/5584991150600" target="_blank" rel="noopener">fale comigo no WhatsApp, (84) 99115-0600</a></span></footer>
+  </div>`}
 
 function ligaMarca(){
   if(!M)return;
   document.querySelectorAll('.var').forEach(sec=>{const v=M.variacoes[sec.dataset.v],bts=sec.querySelectorAll('.tons button');
-    const pega=hex=>{const a=v.arquivos[hex],c=M.paleta.find(x=>x.hex===hex),fundo=c&&c.claro?(M.paleta.find(x=>!x.claro)||{}).hex:'#fff';
+    const pega=hex=>{const a=v.arquivos[hex],c=M.paleta.find(x=>x.hex===hex),fundo=c&&c.claro?(M.paleta.find(x=>!x.claro)||{}).hex:(M.paleta.filter(x=>x.claro)[1]||{hex:'#fff'}).hex;
       bts.forEach(b=>b.setAttribute('aria-pressed',b.dataset.hex===hex));
       sec.querySelector('.prev').style.background=fundo;sec.querySelector('.prev img').src=U[a.preview]||U[a.png]||'';sec.querySelector('.prev img').alt=`${v.nome} em ${c?c.nome:hex}`;
       sec.querySelectorAll('[data-f]').forEach(l=>{const u=U[a[l.dataset.f]];if(u)l.href=u+'&download=';else l.removeAttribute('href')})};
     bts.forEach(b=>b.onclick=()=>pega(b.dataset.hex));pega(bts[0].dataset.hex)});
   document.querySelectorAll('[data-copia]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copia).then(()=>aviso(b.dataset.copia+' copiado')))}
 
+loginDaMarca();
 if(sessionStorage.getItem(CHAVE))abrePainel().catch(()=>{});
 </script>
 <script src="../manual-eloi/marca.js"></script>
