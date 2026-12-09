@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Studio Cazza: preto e branco. Letras não mudam de cor no movimento. */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #111111; }
+      #root { width: 100%; height: 100%; background: #111111; }
+      #palco { width: 1920px; height: 1080px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.5" data-width="1920" data-height="1080">
+      <svg id="palco" class="clip" data-start="0" data-duration="4.5" data-track-index="0" viewBox="0 0 1920 1080">
+        <g id="logo"><path fill="#111111" d="M244.52 551.38H250.54C257.77 572.26 276.65 583.5 309.31 583.5C338.49 583.5 357.76 574.8 357.76 559.95C357.76 523.27 245.46 563.83 245.46 520.73C245.46 505.06 263.8 491.41 298.2 491.41C332.73 491.41 357.09 505.6 364.32 528.36H358.57C351.47 508.54 330.05 496.5 298.2 496.5C269.68 496.5 251.21 506.54 251.21 520.46C251.21 557 363.52 516.44 363.52 559.68C363.52 576.28 345.05 588.59 309.17 588.59C273.97 588.59 251.75 575.74 244.52 551.38Z"/><path fill="#111111" d="M413.44 498.1H352.14V493.15H480.51V498.1H419.2V586.85H413.44V498.1Z"/><path fill="#111111" d="M487.86 533.44V493.15H493.62V533.04C493.62 565.57 517.18 583.24 549.03 583.24C580.76 583.24 604.45 565.57 604.45 533.04V493.15H609.94V533.44C609.94 567.71 584.51 588.59 548.9 588.59C513.29 588.59 487.86 567.71 487.86 533.44Z"/><path fill="#111111" d="M626.4 498.24V581.76H676.19C711.93 581.76 736.43 564.09 736.43 540C736.43 515.91 711.93 498.24 676.19 498.24H626.4ZM620.64 493.15H676.59C714.74 493.15 742.32 512.83 742.32 540C742.32 567.17 714.74 586.85 676.59 586.85H620.64V493.15Z"/><path fill="#111111" d="M751.15 493.15H756.91V586.85H751.15ZZ"/><path fill="#111111" d="M900.4 540C900.4 516.58 873.63 496.23 836.01 496.23C798.4 496.23 771.63 516.58 771.63 540C771.63 563.42 798.4 583.77 836.01 583.77C873.63 583.77 900.4 563.42 900.4 540ZM765.74 540C765.74 512.83 796.66 491.14 836.01 491.14C875.37 491.14 906.29 512.83 906.29 540C906.29 567.44 875.5 588.86 836.01 588.86C796.53 588.86 765.74 567.44 765.74 540Z"/><path fill="#111111" d="M1046.12 534.02C1041.87 516.77 1020.23 503.75 992.22 503.75C960.22 503.75 937.52 520.08 937.52 540C937.52 560.18 960.09 576.24 991.95 576.24C1020.76 576.24 1042.14 562.7 1046.12 545.44H1063.65C1058.87 570.54 1029.53 588.86 991.69 588.86C950.66 588.86 920.13 568.15 920.13 540C920.13 512.12 950.93 491.14 991.82 491.14C1029.39 491.14 1059.27 509.2 1063.78 534.02H1046.12Z"/><path fill="#111111" d="M1095.77 550.49H1157.38L1154.46 546.24L1126.58 505.75L1098.7 546.24L1095.77 550.49ZM1117.81 493.53H1136.27L1202.25 586.47H1182.34L1165.48 562.17H1087.67L1070.81 586.47H1051.7L1117.81 493.53Z"/><path fill="#111111" d="M1203.84 575.85 1299.43 505.48 1205.17 505.88V493.53H1325.32V504.15L1229.86 574.52L1324.53 574.12V586.47H1203.84V575.85Z"/><path fill="#111111" d="M1316.72 575.85 1412.31 505.48 1318.05 505.88V493.53H1438.2V504.15L1342.74 574.52L1437.4 574.12V586.47H1316.72V575.85Z"/><path fill="#111111" d="M1483.47 550.49H1545.07L1542.15 546.24L1514.27 505.75L1486.39 546.24L1483.47 550.49ZM1505.51 493.53H1523.96L1589.95 586.47H1570.03L1553.17 562.17H1475.37L1458.51 586.47H1439.39L1505.51 493.53Z"/></g>
+      </svg>
+    </div>
+    <script>
+      // Vetor do Wilker (logo/*.svg, gerado de STUDIO CAZZA.ai). Paths 0-5 = STUDIO, 6 C, 7 A, 8-9 os dois Z, 10 A.
+      const W = 1920, H = 1080, LARG = 1500;
+      const [vx, vy, vw, vh] = [244.52, 491.14, 1345.43, 97.72];
+      const k = LARG / vw;
+      document.getElementById("logo").setAttribute("transform", `translate(${(W - LARG) / 2} ${(H - vh * k) / 2}) scale(${k}) translate(${-vx} ${-vy})`);
+      const P = [...document.querySelectorAll("#logo path")];
+      if (P.length !== 11) throw new Error("logo mudou: " + P.length + " paths");
+      P.forEach(p => p.setAttribute("fill", "#FFFFFF"));
+      const caixa = p => { const b = p.getBBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, b }; };
+      const z1 = caixa(P[8]).b, z2 = caixa(P[9]).b;
+      const par = { x: (z1.x + z2.x + z2.width) / 2, y: (z1.y + z1.y + z1.height) / 2 };      // centro dos dois Z
+      const meio = { x: vx + vw / 2, y: vy + vh / 2 };                                          // centro do logo = centro do quadro
+      // estado animado; desenhar() aplica
+      const Z = { x: meio.x - par.x, y: meio.y - par.y, s: 3.2, a: -300, b: 300 }; // par começa no centro, grande, aberto
+      const L = P.map((el, i) => ({ el, c: caixa(el), st: { y: 0, o: 1 } }));
+      const desenhar = () => {
+        P[8].setAttribute("transform", `translate(${par.x + Z.x} ${par.y + Z.y}) scale(${Z.s}) translate(${-par.x + Z.a} ${-par.y})`);
+        P[9].setAttribute("transform", `translate(${par.x + Z.x} ${par.y + Z.y}) scale(${Z.s}) translate(${-par.x + Z.b} ${-par.y})`);
+        L.forEach((l, i) => { if (i === 8 || i === 9) return; l.el.setAttribute("transform", `translate(0 ${l.st.y})`); l.el.setAttribute("opacity", l.st.o); });
+      };
+      const studio = L.slice(0, 6).map(l => l.st), resto = [6, 7, 10].map(i => L[i].st);
+      [...studio, ...resto].forEach(s => { s.o = 0; });
+      studio.forEach(s => { s.y = -18 / k; }); resto.forEach(s => { s.y = 28 / k; });
+      const tl = gsap.timeline({ paused: true, onUpdate: desenhar });
+      // 1. encaixe: os dois Z entram pelos lados e se juntam no centro (o móvel)
+      tl.to(Z, { a: 0, b: 0, duration: 1.1, ease: "power3.inOut" }, 0.2);
+      // 2. o par desce ao lugar dele em CAZZA enquanto C, A, A sobem
+      tl.to(Z, { x: 0, y: 0, s: 1, duration: 1.0, ease: "power3.inOut" }, 1.75);
+      tl.to(resto, { y: 0, o: 1, duration: 0.7, ease: "power3.out", stagger: 0.07 }, 2.2);
+      // 3. STUDIO, leve, letra por letra
+      tl.to(studio, { y: 0, o: 1, duration: 0.6, ease: "power2.out", stagger: 0.05 }, 2.75);
+      tl.set({}, {}, 4.5);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+      desenhar();
+    </script>
+  </body>
+</html>

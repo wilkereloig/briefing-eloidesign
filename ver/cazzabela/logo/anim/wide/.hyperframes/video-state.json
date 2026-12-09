@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "historyId": "3ba0c03d-9fab-4181-b920-8678b0b34ff1",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\wilke\\.cache\\hyperframes\\history\\3ba0c03d-9fab-4181-b920-8678b0b34ff1\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "0ee3829ecce6ea6198c0b6c0bb3bf9101c34d8dbb797879e090f4d14288f2064",
+      "content": "C:\\Users\\wilke\\.cache\\hyperframes\\history\\3ba0c03d-9fab-4181-b920-8678b0b34ff1\\blobs\\0e\\0ee3829ecce6ea6198c0b6c0bb3bf9101c34d8dbb797879e090f4d14288f2064"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "a8763796-9b27-4e51-b12c-716b8ce96224",
+      "completedAt": 1796316973144,
+      "output": "F:\\F2 Experience Dropbox\\Criação ELOI Design\\eloi-workspace\\clientes\\cazzabela\\studio-cazza\\logo\\anim\\studio-cazza-encaixe-1920x1080.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

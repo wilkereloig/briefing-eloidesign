@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__W__, height=__H__" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Studio Cazza: preto e branco. Letras não mudam de cor no movimento. */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: __W__px; height: __H__px; overflow: hidden; background: #111111; }
+      #root { width: 100%; height: 100%; background: #111111; }
+      #palco { width: __W__px; height: __H__px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__DUR__" data-width="__W__" data-height="__H__">
+      <svg id="palco" class="clip" data-start="0" data-duration="__DUR__" data-track-index="0" viewBox="0 0 __W__ __H__">
+        <g id="logo">__LOGO__</g>
+      </svg>
+    </div>
+    <script>
+      // Vetor do Wilker (logo/*.svg, gerado de STUDIO CAZZA.ai). Paths 0-5 = STUDIO, 6 C, 7 A, 8-9 os dois Z, 10 A.
+      const W = __W__, H = __H__, LARG = __LARG__;
+      const [vx, vy, vw, vh] = [__VB__];
+      const k = LARG / vw;
+      document.getElementById("logo").setAttribute("transform", `translate(${(W - LARG) / 2} ${(H - vh * k) / 2}) scale(${k}) translate(${-vx} ${-vy})`);
+      const P = [...document.querySelectorAll("#logo path")];
+      if (P.length !== 11) throw new Error("logo mudou: " + P.length + " paths");
+      P.forEach(p => p.setAttribute("fill", "#FFFFFF"));
+      const caixa = p => { const b = p.getBBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, b }; };
+      const z1 = caixa(P[8]).b, z2 = caixa(P[9]).b;
+      const par = { x: (z1.x + z2.x + z2.width) / 2, y: (z1.y + z1.y + z1.height) / 2 };      // centro dos dois Z
+      const meio = { x: vx + vw / 2, y: vy + vh / 2 };                                          // centro do logo = centro do quadro
+      // estado animado; desenhar() aplica
+      const Z = { x: meio.x - par.x, y: meio.y - par.y, s: __ZS__, a: -__ENTRA__, b: __ENTRA__ }; // par começa no centro, grande, aberto
+      const L = P.map((el, i) => ({ el, c: caixa(el), st: { y: 0, o: 1 } }));
+      const desenhar = () => {
+        P[8].setAttribute("transform", `translate(${par.x + Z.x} ${par.y + Z.y}) scale(${Z.s}) translate(${-par.x + Z.a} ${-par.y})`);
+        P[9].setAttribute("transform", `translate(${par.x + Z.x} ${par.y + Z.y}) scale(${Z.s}) translate(${-par.x + Z.b} ${-par.y})`);
+        L.forEach((l, i) => { if (i === 8 || i === 9) return; l.el.setAttribute("transform", `translate(0 ${l.st.y})`); l.el.setAttribute("opacity", l.st.o); });
+      };
+      const studio = L.slice(0, 6).map(l => l.st), resto = [6, 7, 10].map(i => L[i].st);
+      [...studio, ...resto].forEach(s => { s.o = 0; });
+      studio.forEach(s => { s.y = -18 / k; }); resto.forEach(s => { s.y = 28 / k; });
+      const tl = gsap.timeline({ paused: true, onUpdate: desenhar });
+      // 1. encaixe: os dois Z entram pelos lados e se juntam no centro (o móvel)
+      tl.to(Z, { a: 0, b: 0, duration: 1.1, ease: "power3.inOut" }, 0.2);
+      // 2. o par desce ao lugar dele em CAZZA enquanto C, A, A sobem
+      tl.to(Z, { x: 0, y: 0, s: 1, duration: 1.0, ease: "power3.inOut" }, 1.75);
+      tl.to(resto, { y: 0, o: 1, duration: 0.7, ease: "power3.out", stagger: 0.07 }, 2.2);
+      // 3. STUDIO, leve, letra por letra
+      tl.to(studio, { y: 0, o: 1, duration: 0.6, ease: "power2.out", stagger: 0.05 }, 2.75);
+      tl.set({}, {}, __DUR__);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+      desenhar();
+    </script>
+  </body>
+</html>

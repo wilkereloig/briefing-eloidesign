@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Cazza · Manual do site</title>
+<link rel="stylesheet" href="https://use.typekit.net/ngd2fww.css">
+<link rel="stylesheet" href="sistema.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="zz" viewBox="1203.84 493.53 234.36 92.94">
+      <path d="M1203.84 575.85 1299.43 505.48 1205.17 505.88V493.53H1325.32V504.15L1229.86 574.52L1324.53 574.12V586.47H1203.84V575.85Z"/>
+      <path d="M1316.72 575.85 1412.31 505.48 1318.05 505.88V493.53H1438.2V504.15L1342.74 574.52L1437.4 574.12V586.47H1316.72V575.85Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Studio Cazza, início">
+    <img class="l-preto" src="../logo/studio-cazza-preto.svg" alt=""><img class="l-branco" src="../logo/studio-cazza-branco.svg" alt="">
+  </a>
+  <nav aria-label="Seções do manual">
+    <a href="#principios">Princípios</a><a href="#tipo">Tipo</a><a href="#componentes">Componentes</a><a href="#movimento">Movimento</a><a href="#pagina">Site</a><a href="logo.html">Logo</a><a href="logo.html#voz">Tom de voz</a>
+  </nav>
+  <a class="botao linha pq" href="#pagina">Ver o mapa</a>
+</header>
+
+<main id="inicio">
+
+  <!-- ABERTURA -->
+  <section class="abre" aria-labelledby="t-abre" style="padding-bottom:0">
+    <div class="grade">
+      <h1 class="display" id="t-abre">Manual <span class="tom">do site</span></h1>
+    </div>
+    <div class="grade lead">
+      <p>Estrutura, grade, tipo, cor, forma e movimento do site da Studio Cazza. Base de partida: o estudo do Graft (referência do Mauro), traduzido para a marca. Esta página já usa o sistema que descreve.</p>
+      <div class="acoes"><span class="tag regra">Regra</span> <span class="tag">Ponto de partida</span></div>
+    </div>
+    <div class="foto-inteira" data-paralaxe><img src="img/poltrona.jpg" alt="Poltrona em bouclé verde-oliva, de perfil, sob luz de janela" width="1190" height="1600"></div>
+    <div class="grade legenda-foto"><p class="nota">Foto provisória (Unsplash, enviada pelo cliente), até chegarem as fotos das peças da loja.</p></div>
+    <div class="grade"><div class="pe"><b>00</b><span>Abertura</span></div></div>
+  </section>
+
+  <!-- PRINCÍPIOS -->
+  <section id="principios" aria-labelledby="t-princ">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-princ">Princípios</h2>
+      <p class="peq">Cada item diz se é regra (obrigatória) ou ponto de partida (pode ser superado quando a peça pedir).</p>
+    </div>
+    <div class="grade">
+      <ol class="principios">
+        <li><h3>A peça é o assunto <span class="tag regra">Regra</span></h3><p>Foto grande, inteira, nítida. Nada cobre a peça: texto fica ao lado ou abaixo, nunca sobre foto com véu.</p></li>
+        <li><h3>Hierarquia pelo tamanho <span class="tag regra">Regra</span></h3><p>Uma família (Owners) nas larguras largas. Sem itálico, sem negrito no meio do título.</p></li>
+        <li><h3>Título em dois tons <span class="tag">Ponto de partida</span></h3><p>O fim do título pode ir em Cinza: o começo nomeia, o fim completa. Só no fim, nunca no meio, e só uma vez por título.</p></li>
+        <li><h3>Preto, branco e cinzas <span class="tag regra">Regra</span></h3><p>A cor vem das peças. Nenhum tom quente na interface: nada que lembre a Cazzabela.</p></li>
+        <li><h3>A marca assina pelo nome <span class="tag regra">Regra</span></h3><p>O símbolo ZZ não substitui o nome. Ele aparece só em recorte grande, atrás do conteúdo.</p></li>
+        <li><h3>Um efeito forte por seção <span class="tag">Ponto de partida</span></h3><p>O que se move é a foto, a lista e uma frase por página, que se acende ao rolar. Título, botão e texto corrido ficam quietos.</p></li>
+        <li><h3>Seções numeradas <span class="tag">Ponto de partida</span></h3><p>A página lê como um catálogo: cada seção fecha com número e nome. Clara e escura se alternam.</p></li>
+      </ol>
+    </div>
+    <div class="grade"><div class="pe"><b>01</b><span>Princípios</span></div></div>
+  </section>
+
+  <!-- GRADE -->
+  <section id="grade" aria-labelledby="t-grade">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-grade">Grade <span class="tom">e margem</span></h2>
+      <p class="peq">Doze colunas presas a uma margem fixa. Texto à esquerda, foto à direita, na proporção 5 para 7.</p>
+    </div>
+    <div class="grade">
+      <div class="demo-grade" aria-hidden="true">
+        <div class="cols"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="ex"><i class="t"></i><i class="t2"></i><i class="f"></i></div>
+      </div>
+      <div class="medidas">
+        <div><b>48 / 20</b><span class="peq">margem lateral, desktop / celular</span></div>
+        <div><b>24 / 12</b><span class="peq">espaço entre colunas</span></div>
+        <div><b>72 / 56</b><span class="peq">altura do topo</span></div>
+        <div><b>152 / 72</b><span class="peq">respiro entre seções</span></div>
+      </div>
+    </div>
+    <div class="grade"><div class="pe"><b>02</b><span>Grade</span></div></div>
+  </section>
+
+  <!-- TIPO -->
+  <section id="tipo" aria-labelledby="t-tipo">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-tipo">Tipo</h2>
+      <p class="peq">Owners, kit Adobe Fonts da casa. XXWide Bold para o que é grande, XWide para títulos, Wide para ler. Letras sempre apertadas no grande.</p>
+    </div>
+    <div class="grade">
+      <div class="escala">
+        <div class="linha"><span class="amostra display">Poltronas</span><span class="spec peq">Display · XXWide Bold<br>140 / 44 px · entrelinha 0,9 · −3%<br>Categorias, nome de seção grande, números</span></div>
+        <div class="linha"><span class="amostra titulo">Peças autorais</span><span class="spec peq">Título · XWide Regular<br>64 / 30 px · entrelinha 1 · −2,5%</span></div>
+        <div class="linha"><span class="amostra titulo">Feito à mão <span class="tom">em madeira maciça</span></span><span class="spec peq">Título em dois tons<br>começo em Preto, fim em Cinza<br>no escuro: Branco e Cinza</span></div>
+        <div class="linha"><span class="amostra sub">Poltrona Enseada, em carvalho e bouclé</span><span class="spec peq">Subtítulo · XWide Regular<br>26 / 20 px · entrelinha 1,15</span></div>
+        <div class="linha"><p class="amostra">Desenhada no Rio Grande do Norte e feita à mão. O assento gira 360° sobre a base de aço.</p><span class="spec peq">Texto · Wide Regular<br>17 / 16 px · entrelinha 1,55 · até 54 caracteres</span></div>
+        <div class="linha"><span class="amostra peq">Medidas, material, legenda de foto</span><span class="spec peq">Pequeno · Wide Regular<br>13 px · Grafite</span></div>
+      </div>
+      <div class="larguras">
+        <div><div class="aa" style="font-family:'owners-xxwide';font-weight:700">Zz</div><p class="peq">XXWide · display e números. É a largura do logo.</p></div>
+        <div><div class="aa" style="font-family:'owners-xwide'">Zz</div><p class="peq">XWide · títulos e subtítulos.</p></div>
+        <div><div class="aa" style="font-family:'owners-wide'">Zz</div><p class="peq">Wide · texto, botões, ficha.</p></div>
+      </div>
+      <p class="nota" style="margin-top:16px">Normal, Narrow, XNarrow e XXNarrow são da Cazzabela e não entram aqui. Caixa alta só no logo.</p>
+    </div>
+    <div class="grade"><div class="pe"><b>03</b><span>Tipo</span></div></div>
+  </section>
+
+  <!-- COR -->
+  <section id="cor" aria-labelledby="t-cor">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-cor">Cor</h2>
+      <p class="peq">A interface é neutra para a peça dar a cor. Branco domina; preto marca a seção escura, o topo e o botão principal.</p>
+    </div>
+    <div class="grade">
+      <div class="cores">
+        <div class="cor" style="background:#111111;color:#fff;border-color:#111"><b>Preto</b><span>#111111</span></div>
+        <div class="cor" style="background:#3D3D3D;color:#fff;border-color:#3D3D3D"><b>Grafite</b><span>#3D3D3D</span></div>
+        <div class="cor" style="background:#8C8C8C;color:#fff;border-color:#8C8C8C"><b>Cinza</b><span>#8C8C8C</span></div>
+        <div class="cor" style="background:#E4E4E4"><b>Névoa</b><span>#E4E4E4</span></div>
+        <div class="cor" style="background:#F2F2F2"><b>Papel</b><span>#F2F2F2</span></div>
+        <div class="cor" style="background:#FFFFFF"><b>Branco</b><span>#FFFFFF</span></div>
+      </div>
+      <div class="proporcao" aria-label="Proporção de uso: branco 55%, papel 15%, preto 20%, cinzas 10%">
+        <i style="flex:55;background:#fff"></i><i style="flex:15;background:#F2F2F2"></i><i style="flex:20;background:#111"></i><i style="flex:6;background:#3D3D3D"></i><i style="flex:4;background:#8C8C8C"></i>
+      </div>
+      <p class="nota" style="margin-top:10px">Proporção na página: branco 55, papel 15, preto 20, cinzas 10. Cinza (#8C8C8C) só em texto de apoio grande ou sobre preto; texto pequeno no claro usa Grafite.</p>
+    </div>
+    <div class="grade"><div class="pe"><b>04</b><span>Cor</span></div></div>
+  </section>
+
+  <!-- FORMA -->
+  <section id="forma" aria-labelledby="t-forma">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-forma">Forma</h2>
+      <p class="peq">Cantos quase retos. Quando arredonda, é sutil: 2 px na miniatura, 4 px no resto. Botão, campo e tag também: nada de pílula.</p>
+    </div>
+    <div class="grade">
+      <div class="raios">
+        <div style="border-radius:0"><b>0</b><span class="peq">seção, faixa, recorte</span></div>
+        <div style="border-radius:2px"><b>2</b><span class="peq">miniatura</span></div>
+        <div style="border-radius:4px"><b>4</b><span class="peq">foto, cartão, bloco</span></div>
+        <div style="border-radius:4px;aspect-ratio:2/1;align-self:center;justify-content:center;align-items:center;background:var(--preto);color:var(--branco)"><b>4</b><span class="peq" style="color:var(--nevoa)">botão, campo, tag</span></div>
+      </div>
+      <p class="nota" style="margin-top:16px">Linha divisória: 1 px Névoa no claro, Grafite no escuro. Sem sombra em nenhum lugar.</p>
+    </div>
+    <div class="grade"><div class="pe"><b>05</b><span>Forma</span></div></div>
+  </section>
+
+  <!-- FOTO -->
+  <section id="foto" aria-labelledby="t-foto">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-foto">Foto</h2>
+      <p class="peq">Uma luz e um fundo para o catálogo inteiro: peça sozinha em estúdio branco, luz de janela. Vale para a sessão no estúdio e para as fotos geradas do protótipo.</p>
+    </div>
+    <div class="grade">
+      <h3 class="sub" style="margin-bottom:24px">Peça no estúdio</h3>
+      <div class="refs">
+        <figure><div class="ph"><img src="img/ref-01.jpg" alt="Mesa oval de tampo escuro sobre dois pés de chapa, em estúdio branco" loading="lazy"></div></figure>
+        <figure><div class="ph"><img src="img/ref-02.jpg" alt="Cadeira de madeira clara com assento em tecido cinza, luz de janela na parede" loading="lazy"></div></figure>
+        <figure><div class="ph"><img src="img/ref-03.jpg" alt="Mesa de trabalho em madeira escura com base de aço, em estúdio branco" loading="lazy"></div></figure>
+      </div>
+      <h3 class="sub" style="margin:clamp(48px,6vw,80px) 0 24px">Detalhe e ambiente</h3>
+      <div class="refs">
+        <figure><div class="ph"><img src="img/ref-04.jpg" alt="Mãos passando óleo num tampo de madeira" loading="lazy"></div><figcaption class="peq">Cuidado · mão em ação, sem rosto</figcaption></figure>
+        <figure><div class="ph"><img src="img/ref-05.jpg" alt="Encaixe de madeira clara em close" loading="lazy"></div><figcaption class="peq">Encaixe · macro do veio e da junção</figcaption></figure>
+        <figure><div class="ph"><img src="img/ref-06.jpg" alt="Mesa de trabalho numa sala branca vazia com cortina" loading="lazy"></div><figcaption class="peq">Ambiente · sala branca, a peça pequena no quadro</figcaption></figure>
+      </div>
+      <ul class="principios" style="margin-top:clamp(48px,6vw,80px)">
+        <li><h3>Fundo contínuo <span class="tag regra">Regra</span></h3><p>Parede e piso brancos quase no mesmo tom, sem cenário nem objeto de decoração. A cor da foto é só a da peça: madeira, tecido, metal.</p></li>
+        <li><h3>Luz de janela <span class="tag regra">Regra</span></h3><p>Natural e lateral, com a sombra da janela larga e suave na parede. Nada de flash duro nem fundo estourado.</p></li>
+        <li><h3>Peça inteira, com ar <span class="tag regra">Regra</span></h3><p>A peça cabe inteira, no terço de baixo, com muito espaço em cima. Câmera na altura do assento, em três quartos.</p></li>
+        <li><h3>Série igual <span class="tag">Ponto de partida</span></h3><p>Formato 4:5, mesma luz, mesma altura de câmera e mesma distância em todas as peças: o catálogo lê como um livro.</p></li>
+        <li><h3>Detalhe conta o feito à mão <span class="tag">Ponto de partida</span></h3><p>Encaixe, veio e acabamento em macro; mão trabalhando, sem rosto. Ambiente só em sala branca e vazia.</p></li>
+      </ul>
+      <p class="nota" style="margin-top:16px">Referências de direção mandadas pelo Wilker (03/12), não são peças da loja. Sem moldura, sem mockup, sem texto por cima da foto.</p>
+    </div>
+    <div class="grade"><div class="pe"><b>06</b><span>Foto</span></div></div>
+  </section>
+
+  <!-- SÍMBOLO -->
+  <section id="simbolo" class="escuro" aria-labelledby="t-simb">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-simb">Símbolo <span class="tom">em recorte</span></h2>
+      <p class="peq">Os dois Z ligados entram uma vez, enormes e cortados pela borda, atrás de tudo. Nunca em padrão repetido, nunca no lugar do nome.</p>
+    </div>
+    <figure class="recorte" style="background:var(--preto)">
+      <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#zz" x="260" y="190" width="1300" height="516" fill="#262626"/></svg>
+    </figure>
+    <figure class="recorte" style="background:var(--branco);margin-top:var(--gap)">
+      <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#zz" x="-120" y="-250" width="1300" height="516" fill="#EDEDED"/></svg>
+    </figure>
+    <div class="grade">
+      <p class="peq" style="margin-top:16px">Grafite sobre preto: rodapé, capa de destaque, sacola. Névoa sobre branco: fundo de seção clara, embalagem, papel de seda.</p>
+      <p class="nota" style="margin-top:8px">O corte encosta só na borda da tela ou do bloco, nunca no meio. Contraste baixo sempre: o símbolo fica atrás e não disputa com o nome.</p>
+    </div>
+    <div class="grade"><div class="pe"><b>07</b><span>Símbolo</span></div></div>
+  </section>
+
+  <!-- COMPONENTES -->
+  <section id="componentes" aria-labelledby="t-comp">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-comp">Componentes</h2>
+      <p class="peq">As peças do site, funcionando. Role e passe o mouse.</p>
+    </div>
+
+    <div class="grade"><h3 class="sub" style="margin-bottom:24px">Botão</h3></div>
+    <div class="grade"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+      <a class="botao cheio" href="#pagina">Chamar no WhatsApp</a>
+      <a class="botao linha" href="#pagina">Ver a peça</a>
+      <a class="botao linha pq" href="#pagina">Como chegar</a>
+      <span class="nota" style="flex-basis:100%">Um desenho só, retângulo de 44 px com canto de 4 (36 no topo). Cheio para a ação principal da seção, contorno para o resto. Texto diz o que acontece.</span>
+    </div></div>
+
+    <div class="grade" style="margin-top:96px"><h3 class="sub" style="margin-bottom:8px">Categorias</h3><p class="peq" style="margin-bottom:40px">Lista em display com miniatura. Os itens entram um por um; no mouse, a miniatura abre.</p></div>
+    <ul class="categorias cat-ent" id="cats">
+      <li><a href="#pagina">Poltronas <span class="pilula"><img src="img/poltrona.jpg" alt="" style="object-position:40% 60%"></span></a></li>
+      <li><a href="#pagina"><span class="pilula"></span> Mesas</a></li>
+      <li><a href="#pagina">Cadeiras</a></li>
+      <li><a href="#pagina">Aparadores <span class="pilula"></span></a></li>
+      <li><a href="#pagina"><span class="pilula"><img src="img/poltrona.jpg" alt="" style="object-position:80% 20%"></span> Luminárias</a></li>
+      <li><a href="#pagina">Objetos</a></li>
+    </ul>
+
+    <div class="grade" style="margin-top:120px"><h3 class="sub" style="margin-bottom:8px">Ficha da peça autoral</h3><p class="peq" style="margin-bottom:40px">O texto fica parado à esquerda; as fotos sobem e se empilham à direita.</p></div>
+    <div class="grade ficha">
+      <div class="texto">
+        <h4 class="titulo" style="margin:0">Poltrona Enseada</h4>
+        <p>Assento giratório em bouclé, base de aço escovado. Desenho autoral, feita sob encomenda em Natal.</p>
+        <dl class="specs">
+          <div><dt>Medidas</dt><dd>A 78 × L 92 × P 88 cm</dd></div>
+          <div><dt>Material</dt><dd>Bouclé, aço escovado</dd></div>
+          <div><dt>Prazo</dt><dd>45 dias</dd></div>
+          <div><dt>Cores</dt><dd class="bolas"><i style="background:#6B6A3A"></i><i style="background:#D9D4CB"></i><i style="background:#2B2B2B"></i></dd></div>
+        </dl>
+        <div><a class="botao cheio" href="#pagina">Pedir pelo WhatsApp</a></div>
+        <p class="nota">Nome, medidas e prazo de exemplo.</p>
+      </div>
+      <div class="pilha">
+        <div class="ph"><img src="img/poltrona.jpg" alt="Poltrona Enseada, vista lateral" loading="lazy"></div>
+        <div class="ph"><img src="img/poltrona.jpg" alt="Detalhe do bouclé" loading="lazy" style="object-position:35% 45%;transform:scale(1.6)"></div>
+        <div class="ph vazio">Croqui da peça</div>
+      </div>
+    </div>
+
+    <!-- CONFIGURADOR -->
+    <div class="grade" style="margin-top:120px"><h3 class="sub" style="margin-bottom:8px">Configurador da peça</h3><p class="peq" style="margin-bottom:40px">Escolhas no mesmo desenho do botão. Valor e prazo mudam na hora; a mensagem do WhatsApp já sai com o que foi escolhido.</p></div>
+    <div class="grade duas-col">
+      <form class="config" id="config" onsubmit="return false">
+        <div><span class="peq">Coleção Potengi · Studio Cazza</span><h4 class="titulo" style="margin:8px 0 0">Mesa Arco Vivo</h4></div>
+        <fieldset><legend>Tamanho</legend>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="tam" value="0" checked><span>6 lugares</span></label>
+            <label class="op"><input type="radio" name="tam" value="1"><span>8 lugares</span></label>
+            <label class="op"><input type="radio" name="tam" value="2"><span>10 lugares</span></label>
+          </div>
+          <p class="peq" id="c-dims">180 × 95 × 76 cm</p>
+        </fieldset>
+        <fieldset><legend>Madeira</legend>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="mad" value="0" checked><span><i style="background:#C9A77C"></i>Tauari</span></label>
+            <label class="op"><input type="radio" name="mad" value="1"><span><i style="background:#A87B4F"></i>Freijó</span></label>
+            <label class="op"><input type="radio" name="mad" value="2"><span><i style="background:#6B4430"></i>Cumaru</span></label>
+          </div>
+          <p class="peq" id="c-mad">Tom claro e uniforme, veios discretos.</p>
+        </fieldset>
+        <fieldset><legend>Quantidade</legend>
+          <div class="qtd" data-qtd><button type="button" aria-label="Menos uma">−</button><output id="c-qtd">1</output><button type="button" aria-label="Mais uma">+</button></div>
+        </fieldset>
+        <div class="valor"><b id="c-preco">R$ 12.900</b><span class="peq">a partir de · pronta em 35 dias</span></div>
+        <div class="botoes">
+          <button class="botao cheio" type="button" id="c-lista">Pôr na lista de orçamento</button>
+          <a class="botao linha" id="c-zap" href="#" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+        </div>
+        <a class="link" href="#sob-medida">Quero outra medida</a>
+      </form>
+      <ul class="regras peq">
+        <li><b>Ordem fixa:</b> tamanho, madeira, tecido (só estofados), quantidade.</li>
+        <li><b>Amostra</b> de cor dentro da escolha, com a nota curta da madeira embaixo. A cor da madeira é a única cor quente permitida: ela vem da peça.</li>
+        <li><b>"Quero outra medida"</b> abre o Sob medida já com esta peça como base.</li>
+        <li><b>Preço:</b> "a partir de R$" ou "sob consulta", a decidir com o Mauro. Com "sob consulta" a linha do valor some e fica o prazo.</li>
+        <li class="nota">Peça, medidas e valores fictícios, do protótipo do cliente.</li>
+      </ul>
+    </div>
+
+    <!-- SOB MEDIDA -->
+    <div class="grade" style="margin-top:120px" id="sob-medida"><h3 class="sub" style="margin-bottom:8px">Sob medida em etapas</h3><p class="peq" style="margin-bottom:40px">Quatro etapas, uma por vez. O resumo ao lado se preenche enquanto a pessoa responde.</p></div>
+    <div class="grade duas-col">
+      <form class="etapas" id="etapas" onsubmit="return false">
+        <ol class="trilho" aria-label="Etapas">
+          <li class="atual">Peça</li><li>Medidas</li><li>Madeira</li><li>Contato</li>
+        </ol>
+        <fieldset data-etapa><legend class="sub">Que peça e para onde?</legend>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="peca" value="Mesa" checked><span>Mesa</span></label>
+            <label class="op"><input type="radio" name="peca" value="Aparador"><span>Aparador</span></label>
+            <label class="op"><input type="radio" name="peca" value="Cabeceira"><span>Cabeceira</span></label>
+            <label class="op"><input type="radio" name="peca" value="Estante"><span>Estante</span></label>
+            <label class="op"><input type="radio" name="peca" value="Outra"><span>Outra</span></label>
+          </div>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="amb" value="Sala de jantar" checked><span>Sala de jantar</span></label>
+            <label class="op"><input type="radio" name="amb" value="Estar"><span>Estar</span></label>
+            <label class="op"><input type="radio" name="amb" value="Quarto"><span>Quarto</span></label>
+            <label class="op"><input type="radio" name="amb" value="Varanda"><span>Varanda</span></label>
+          </div>
+        </fieldset>
+        <fieldset data-etapa hidden><legend class="sub">Quais as medidas?</legend>
+          <div class="campos tres">
+            <label class="campo"><span>Largura</span><input name="l" inputmode="numeric" placeholder="cm"></label>
+            <label class="campo"><span>Profundidade</span><input name="p" inputmode="numeric" placeholder="cm"></label>
+            <label class="campo"><span>Altura</span><input name="a" inputmode="numeric" placeholder="cm"></label>
+          </div>
+          <div class="opcoes"><label class="op"><input type="checkbox" name="visita"><span>Prefiro visita técnica</span></label></div>
+        </fieldset>
+        <fieldset data-etapa hidden><legend class="sub">Madeira e tecido</legend>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="madeira" value="Tauari"><span><i style="background:#C9A77C"></i>Tauari</span></label>
+            <label class="op"><input type="radio" name="madeira" value="Freijó" checked><span><i style="background:#A87B4F"></i>Freijó</span></label>
+            <label class="op"><input type="radio" name="madeira" value="Cumaru"><span><i style="background:#6B4430"></i>Cumaru</span></label>
+          </div>
+          <div class="opcoes">
+            <label class="op"><input type="radio" name="tecido" value="Sem tecido" checked><span>Sem tecido</span></label>
+            <label class="op"><input type="radio" name="tecido" value="Linho cru"><span><i style="background:#E6DCCB"></i>Linho</span></label>
+            <label class="op"><input type="radio" name="tecido" value="Bouclé"><span><i style="background:#CBBBA6"></i>Bouclé</span></label>
+          </div>
+        </fieldset>
+        <fieldset data-etapa hidden><legend class="sub">Como falamos com você?</legend>
+          <div class="campos">
+            <label class="campo"><span>Nome</span><input name="nome" autocomplete="name"></label>
+            <label class="campo"><span>WhatsApp</span><input name="fone" type="tel" autocomplete="tel" placeholder="(84) 9 0000-0000"></label>
+            <label class="campo"><span>Planta, fotos e observações</span><textarea name="obs" rows="3"></textarea></label>
+          </div>
+        </fieldset>
+        <div class="recebido" hidden><b class="sub">Recebemos o seu projeto SM-0318.</b><p class="peq">A consultora responde pelo WhatsApp em até 1 dia útil para marcar a conversa.</p></div>
+        <div class="botoes">
+          <button class="botao linha" type="button" data-voltar disabled>Voltar</button>
+          <button class="botao cheio" type="button" data-seguir>Continuar</button>
+        </div>
+      </form>
+      <aside class="resumo" aria-label="Resumo do pedido">
+        <span class="peq">Resumo</span>
+        <dl class="specs" id="resumo"></dl>
+        <p class="nota">Estimativa inicial, fictícia. O valor final sai do projeto 3D.</p>
+      </aside>
+    </div>
+
+    <!-- LISTA DE ORÇAMENTO -->
+    <div class="grade" style="margin-top:120px"><h3 class="sub" style="margin-bottom:8px">Lista de orçamento</h3><p class="peq" style="margin-bottom:40px">No lugar do carrinho. A pessoa junta as peças e envia; a consultora responde com valor e prazo. Sem pagamento no site. No topo, "Lista · 3" ocupa o lugar do botão.</p></div>
+    <div class="grade">
+      <div class="lista-orc">
+        <ul id="orc">
+          <li><span class="mini"><img src="img/poltrona.jpg" alt="" style="object-position:40% 60%"></span><div><b>Poltrona Enseada</b><span class="peq">Freijó · Bouclé areia</span></div><div class="qtd"><button type="button" aria-label="Menos uma">−</button><output>2</output><button type="button" aria-label="Mais uma">+</button></div><button class="tirar" type="button">Tirar</button></li>
+          <li><span class="mini"></span><div><b>Mesa Arco Vivo</b><span class="peq">8 lugares · Cumaru</span></div><div class="qtd"><button type="button" aria-label="Menos uma">−</button><output>1</output><button type="button" aria-label="Mais uma">+</button></div><button class="tirar" type="button">Tirar</button></li>
+          <li><span class="mini"></span><div><b>Cadeira Portal</b><span class="peq">Cumaru · Linho cru</span></div><div class="qtd"><button type="button" aria-label="Menos uma">−</button><output>8</output><button type="button" aria-label="Mais uma">+</button></div><button class="tirar" type="button">Tirar</button></li>
+        </ul>
+        <div class="fecho">
+          <span class="peq"><b id="orc-n">11 peças</b> · valor e prazo vêm na resposta</span>
+          <div class="botoes"><button class="botao cheio" type="button">Enviar pedido de orçamento</button><a class="botao linha" href="#" id="orc-zap" target="_blank" rel="noopener">Mandar pelo WhatsApp</a></div>
+        </div>
+      </div>
+    </div>
+    <!-- DO GRAINHOUSE: abertura, números, coleções, ficha completa, ambiente, projetos, como comprar, showroom, processo, menu -->
+    <div class="grade" style="margin-top:160px"><h3 class="sub" style="margin-bottom:8px">Abertura do site</h3><p class="peq" style="margin-bottom:40px">Foto inteira de borda a borda. Embaixo, fora da foto: título à esquerda, frase e botão à direita, categorias numeradas na linha do pé.</p></div>
+    <figure class="ab-foto"><img src="img/ref-06.jpg" alt="Mesa de trabalho numa sala branca com cortina" loading="lazy"></figure>
+    <div class="grade ab-pe">
+      <h4 class="titulo">Móveis em madeira maciça, <span class="tom">feitos em Natal</span></h4>
+      <div class="ab-acao"><p class="peq">Coleções autorais do ateliê e uma curadoria de marcas brasileiras. Venda no showroom e no WhatsApp.</p><a class="botao cheio" href="#showroom">Agendar visita</a></div>
+      <ol class="cats-num">
+        <li><a href="#pagina"><span>(01)</span>Mesas</a></li><li><a href="#pagina"><span>(02)</span>Cadeiras</a></li><li><a href="#pagina"><span>(03)</span>Sofás</a></li>
+        <li><a href="#pagina"><span>(04)</span>Aparadores</a></li><li><a href="#pagina"><span>(05)</span>Quarto</a></li><li><a href="#pagina"><span>(06)</span>Área externa</a></li>
+      </ol>
+    </div>
+
+    <div class="grade" style="margin-top:120px"><h3 class="sub" style="margin-bottom:8px">Frase que se acende</h3><p class="peq" style="margin-bottom:40px">Logo depois da abertura. Começa clara e cada palavra escurece conforme a página rola. Role devagar.</p></div>
+    <div class="grade"><p class="acende" id="acende">Reunimos móveis e objetos que equilibram forma, função e matéria. Os autorais nascem no nosso ateliê, em madeira maciça; os outros vêm de marcas brasileiras que admiramos.</p></div>
+
+    <div class="grade" style="margin-top:120px"><h3 class="sub" style="margin-bottom:8px">Números</h3><p class="peq" style="margin-bottom:40px">Quatro, logo depois da frase de apresentação. Número grande, uma linha embaixo, sem ícone.</p></div>
+    <div class="grade"><ul class="numeros">
+      <li><b>2017</b><span class="peq">ateliê aberto em Natal</span></li>
+      <li><b>3</b><span class="peq">madeiras de origem rastreada</span></li>
+      <li><b>35</b><span class="peq">dias de prazo médio no autoral</span></li>
+      <li><b>5</b><span class="peq">anos de garantia</span></li>
+    </ul><p class="nota" style="margin-top:12px">Números fictícios, do protótipo do cliente.</p></div>
+
+    <div class="grade" style="margin-top:120px"><h3 class="sub" style="margin-bottom:8px">Coleções que se abrem</h3><p class="peq" style="margin-bottom:40px">No mouse, a coleção abre e as outras encolhem. No celular ficam empilhadas, todas abertas.</p></div>
+    <div class="grade"><ul class="abrir" id="abrir">
+      <li class="on" tabindex="0"><div class="ph"><img src="img/ref-02.jpg" alt="" loading="lazy"></div><div class="leg"><b class="sub">Maré</b><span class="peq">Estofados de assento profundo</span><a class="botao linha pq" href="#pagina">Ver a coleção</a></div></li>
+      <li tabindex="0"><div class="ph"><img src="img/ref-01.jpg" alt="" loading="lazy"></div><div class="leg"><b class="sub">Potengi</b><span class="peq">Linhas retas, encaixes à mostra</span><a class="botao linha pq" href="#pagina">Ver a coleção</a></div></li>
+      <li tabindex="0"><div class="ph"><img src="img/ref-05.jpg" alt="" loading="lazy"></div><div class="leg"><b class="sub">Ponta Negra</b><span class="peq">Cumaru para o sol e o sal</span><a class="botao linha pq" href="#pagina">Ver a coleção</a></div></li>
+    </ul></div>
+
+    <div class="grade" style="margin-top:120px"><h3 class="sub" style="margin-bottom:8px">Ficha da peça, parte de baixo</h3><p class="peq" style="margin-bottom:40px">Depois do configurador: três garantias, abas com a ficha, onde a peça funciona e o que combina com ela.</p></div>
+    <div class="grade">
+      <ul class="garantias"><li>5 anos de garantia</li><li>Entrega e montagem em Natal</li><li>Amostra de madeira sem custo</li></ul>
+      <div class="abas" id="abas">
+        <div class="botoes" role="tablist" aria-label="Ficha da peça">
+          <button class="botao linha pq" role="tab" aria-selected="true" aria-controls="aba-1">Medidas</button>
+          <button class="botao linha pq" role="tab" aria-selected="false" aria-controls="aba-2">Madeira</button>
+          <button class="botao linha pq" role="tab" aria-selected="false" aria-controls="aba-3">Cuidados</button>
+          <button class="botao linha pq" role="tab" aria-selected="false" aria-controls="aba-4">Entrega</button>
+        </div>
+        <dl class="specs" role="tabpanel" id="aba-1"><div><dt>Tamanhos</dt><dd>180, 220 e 260 cm</dd></div><div><dt>Altura</dt><dd>76 cm</dd></div><div><dt>Peso</dt><dd>58 a 84 kg</dd></div><div><dt>Tampo</dt><dd>4 cm, maciço</dd></div></dl>
+        <dl class="specs" role="tabpanel" id="aba-2" hidden><div><dt>Opções</dt><dd>Tauari, freijó, cumaru</dd></div><div><dt>Acabamento</dt><dd>Óleo natural, fosco</dd></div><div><dt>Origem</dt><dd>Rastreada, seca por 6 meses</dd></div></dl>
+        <dl class="specs" role="tabpanel" id="aba-3" hidden><div><dt>Semana</dt><dd>Pano seco de algodão</dd></div><div><dt>A cada 6 meses</dt><dd>Óleo de manutenção</dd></div><div><dt>Evitar</dt><dd>Sol direto o dia todo</dd></div></dl>
+        <dl class="specs" role="tabpanel" id="aba-4" hidden><div><dt>Natal e região</dt><dd>Entrega e montagem inclusas</dd></div><div><dt>Outras cidades</dt><dd>Sob consulta</dd></div></dl>
+        <a class="botao linha pq" href="#pagina" style="margin-top:16px">Baixar ficha técnica (PDF)</a>
+      </div>
+      <h4 class="sub" style="margin:64px 0 16px">Cômodo por cômodo</h4>
+      <ul class="comodos">
+        <li><span>Sala de jantar</span><span class="sim"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Sim</span></li>
+        <li><span>Varanda coberta</span><span class="cuidado"><svg viewBox="0 0 16 16"><path d="M8 3v6M8 12.5v.5"/></svg>Com cuidado</span></li>
+        <li><span>Área externa</span><span class="nao"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>Não, só em cumaru</span></li>
+      </ul>
+      <h4 class="sub" style="margin:64px 0 16px">Combina com</h4>
+      <ul class="combina">
+        <li><a href="#pagina"><div class="ph"><img src="img/ref-02.jpg" alt="" loading="lazy"></div><b>Cadeira Portal</b><span class="peq">Potengi</span></a></li>
+        <li><a href="#pagina"><div class="ph"><img src="img/poltrona.jpg" alt="" loading="lazy"></div><b>Poltrona Enseada</b><span class="peq">Maré</span></a></li>
+        <li><a href="#pagina"><div class="ph"><img src="img/ref-03.jpg" alt="" loading="lazy"></div><b>Aparador Potengi</b><span class="peq">Potengi</span></a></li>
+        <li><a href="#pagina"><div class="ph"><img src="img/ref-01.jpg" alt="" loading="lazy"></div><b>Banco Ribeira</b><span class="peq">Ribeira</span></a></li>
+      </ul>
+    </div>
+
+    <div class="grade" style="margin-top:120px"><h3 class="sub" style="margin-bottom:8px">Comece pelo ambiente</h3><p class="peq" style="margin-bottom:40px">No lugar de filtros soltos: escolhe o cômodo, troca a foto e as peças ao lado.</p></div>
+    <div class="grade amb" id="amb">
+      <div class="botoes" role="tablist" aria-label="Ambientes">
+        <button class="botao linha pq" role="tab" aria-selected="true">Sala de jantar</button><button class="botao linha pq" role="tab" aria-selected="false">Estar</button><button class="botao linha pq" role="tab" aria-selected="false">Trabalho</button><button class="botao linha pq" role="tab" aria-selected="false">Varanda</button>
+      </div>
+      <div class="ph"><img id="amb-foto" src="img/ref-01.jpg" alt=""></div>
+      <ul class="amb-lista" id="amb-lista"></ul>
+    </div>
+
+    <div class="grade" style="margin-top:120px"><h3 class="sub" style="margin-bottom:8px">Projetos</h3><p class="peq" style="margin-bottom:40px">Um grande, depois em pares. Nome, ano, uma frase e três etiquetas: tipo, cidade, peças usadas.</p></div>
+    <div class="grade projetos">
+      <article class="grande"><div class="ph"><img src="img/ref-06.jpg" alt="" loading="lazy"></div><div class="info"><h4 class="sub">Apartamento Areia Preta <span class="tom">2025</span></h4><p class="peq">A sala de jantar é o centro da casa, de frente para o mar.</p><div class="tags"><span class="tag">Residencial</span><span class="tag">Natal</span><span class="tag">3 peças</span></div></div></article>
+      <article><div class="ph"><img src="img/ref-04.jpg" alt="" loading="lazy"></div><div class="info"><h4 class="sub">Casa em Pipa <span class="tom">2024</span></h4><p class="peq">Varandas abertas para a mata, tudo em cumaru.</p><div class="tags"><span class="tag">Residencial</span><span class="tag">Tibau do Sul</span><span class="tag">9 peças</span></div></div></article>
+      <article><div class="ph"><img src="img/ref-02.jpg" alt="" loading="lazy"></div><div class="info"><h4 class="sub">Pousada Maracajaú <span class="tom">2024</span></h4><p class="peq">Catorze suítes, em quatro etapas, sem fechar a pousada.</p><div class="tags"><span class="tag">Hospitalidade</span><span class="tag">Maxaranguape</span><span class="tag">56 peças</span></div></div></article>
+    </div>
+
+    <div class="grade" style="margin-top:120px"><h3 class="sub" style="margin-bottom:8px">Como comprar</h3><p class="peq" style="margin-bottom:40px">Três caminhos em cartão, do mais rápido ao feito do zero. Cada um termina numa conversa.</p></div>
+    <div class="grade"><ul class="caminhos">
+      <li><span class="peq">Até 7 dias</span><h4 class="sub">Pronta entrega</h4><p class="peq">Peças do showroom e das marcas, prontas para levar.</p><a class="botao linha pq" href="#pagina">Ver o que tem</a></li>
+      <li class="on"><span class="peq">35 dias · o mais pedido</span><h4 class="sub">Ajuste de medida</h4><p class="peq">Uma peça autoral na medida da sua casa, na madeira que escolher.</p><a class="botao cheio pq" href="#pagina">Escolher a peça</a></li>
+      <li><span class="peq">45 a 60 dias</span><h4 class="sub">Sob medida</h4><p class="peq">Projeto do zero, com conversa, 3D e fotos da bancada.</p><a class="botao linha pq" href="#sob-medida">Começar o projeto</a></li>
+    </ul><p class="nota" style="margin-top:12px">Prazos fictícios.</p></div>
+
+    <div class="grade" style="margin-top:120px" id="showroom"><h3 class="sub" style="margin-bottom:8px">Showroom</h3><p class="peq" style="margin-bottom:40px">Foto grande e, ao lado, se está aberto agora. Horários em tabela, dois botões.</p></div>
+    <div class="grade showroom">
+      <div class="ph"><img src="img/ref-03.jpg" alt="" loading="lazy"></div>
+      <div class="cartao">
+        <b class="agora" id="agora">Aberto hoje até 18h</b>
+        <p>Rua das Carnaúbas, 88 · Lagoa Nova · Natal</p>
+        <dl class="specs" id="horas"><div><dt>Segunda a sexta</dt><dd>9h às 18h</dd></div><div><dt>Sábado</dt><dd>9h às 13h</dd></div><div><dt>Domingo</dt><dd>Fechado</dd></div></dl>
+        <div class="botoes"><a class="botao cheio" href="#pagina">Como chegar</a><a class="botao linha" href="#pagina">Agendar visita</a></div>
+        <p class="nota">Endereço e horários fictícios.</p>
+      </div>
+    </div>
+
+    <div class="grade" style="margin-top:120px"><h3 class="sub" style="margin-bottom:8px">Processo do ateliê</h3><p class="peq" style="margin-bottom:40px">Seis etapas com foto pequena. Asterisco no que só algumas peças têm.</p></div>
+    <div class="grade"><ol class="processo">
+      <li><div class="ph"><img src="img/ref-05.jpg" alt="" loading="lazy"></div><b>01</b><span>Desenho</span></li>
+      <li><div class="ph"></div><b>02</b><span>Seleção da madeira</span></li>
+      <li><div class="ph"><img src="img/ref-05.jpg" alt="" loading="lazy" style="object-position:30% 60%"></div><b>03</b><span>Corte e encaixe</span></li>
+      <li><div class="ph"></div><b>04</b><span>Lixamento</span></li>
+      <li><div class="ph"></div><b>05</b><span>Estofamento*</span></li>
+      <li><div class="ph"><img src="img/ref-04.jpg" alt="" loading="lazy"></div><b>06</b><span>Óleo e inspeção</span></li>
+    </ol><p class="nota" style="margin-top:12px">* Só nas peças estofadas. Fotos de bancada a gerar.</p>
+    <h4 class="sub" style="margin:64px 0 16px">Amostras em três passos</h4>
+    <ol class="passos3"><li><b>01</b><span>Escolha até 3 madeiras e 2 tecidos</span></li><li><b>02</b><span>Chegam em casa em 3 dias</span></li><li><b>03</b><span>Sem custo se virar pedido</span></li></ol></div>
+
+    <div class="grade" style="margin-top:120px"><h3 class="sub" style="margin-bottom:8px">Menu de tela inteira</h3><p class="peq" style="margin-bottom:24px">Um botão no topo abre a tela toda: links grandes numerados, WhatsApp e Instagram no pé.</p>
+      <div><button class="botao linha" type="button" id="abrir-menu">Abrir o menu</button></div></div>
+    <dialog class="menu-cheio" id="menu-cheio" aria-label="Menu do site">
+      <div class="menu-topo"><img src="../logo/studio-cazza-branco.svg" alt="Studio Cazza"><button class="botao linha pq" type="button" id="fechar-menu">Fechar</button></div>
+      <ol>
+        <li><a href="#pagina"><span>(01)</span>Móveis</a></li><li><a href="#pagina"><span>(02)</span>Studio Cazza</a></li><li><a href="#pagina"><span>(03)</span>Coleções</a></li>
+        <li><a href="#pagina"><span>(04)</span>Sob medida</a></li><li><a href="#pagina"><span>(05)</span>Projetos</a></li><li><a href="#pagina"><span>(06)</span>Contato</a></li>
+      </ol>
+      <div class="menu-pe"><a class="botao cheio" href="#pagina">Chamar no WhatsApp</a><a class="botao linha" href="#pagina">Instagram</a></div>
+    </dialog>
+
+  </section>
+
+  <section class="escuro" aria-labelledby="t-marcas" style="padding-top:clamp(72px,10vw,152px)">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-marcas">Marcas <span class="tom">da curadoria</span></h2>
+      <p class="peq">Faixa correndo devagar, sem fim. Para no mouse. Cada nome leva à página da marca.</p>
+    </div>
+    <div class="faixa" aria-label="Marcas (nomes de exemplo)">
+      <ul>
+        <li>Marca um</li><li>Marca dois</li><li>Marca três</li><li>Marca quatro</li><li>Marca cinco</li>
+        <li aria-hidden="true">Marca um</li><li aria-hidden="true">Marca dois</li><li aria-hidden="true">Marca três</li><li aria-hidden="true">Marca quatro</li><li aria-hidden="true">Marca cinco</li>
+      </ul>
+    </div>
+    <div class="grade"><p class="nota" style="margin-top:12px">Nomes de exemplo: faltam as marcas reais (pauta do Mauro).</p><div class="pe"><b>08</b><span>Componentes</span></div></div>
+  </section>
+
+  <!-- MOVIMENTO -->
+  <section id="movimento" aria-labelledby="t-mov">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-mov">Movimento</h2>
+      <p class="peq">Do Graft e do Grainhouse ficou a calma. O único texto que anima é a frase de apresentação, que se acende palavra por palavra.</p>
+    </div>
+    <div class="grade">
+      <ul class="movs">
+        <li><h3>Topo que muda</h3><p>Sobre a abertura o topo é transparente; ao rolar vira barra preta com o nome em branco.</p><span class="peq">0,4 s · esta página</span></li>
+        <li><h3>Lista entrando</h3><p>Categorias e passos entram um por um: sobem 24 px e aparecem, 80 ms entre itens.</p><span class="peq">0,7 s · só listas</span></li>
+        <li><h3>Fotos empilhando</h3><p>Na ficha da peça, cada foto prende no topo e a seguinte cobre a anterior.</p><span class="peq">sticky · ficha</span></li>
+        <li><h3>Foto inteira em paralaxe</h3><p>A foto de abertura e a de ambiente andam um pouco mais devagar que a página.</p><span class="peq">até 18% · uma por seção</span></li>
+        <li><h3>Faixa correndo</h3><p>Nomes das marcas em loop lento, parando no mouse.</p><span class="peq">40 s por volta</span></li>
+        <li><h3>Frase que se acende</h3><p>Começa em Névoa e cada palavra vai a Preto conforme a página desce. Volta a clarear se a pessoa sobe.</p><span class="peq">segue a rolagem · uma por página</span></li>
+        <li><h3>Cartões que se abrem</h3><p>A coleção no mouse cresce e as outras viram faixas; o texto aparece depois que o cartão abre.</p><span class="peq">0,6 s · só coleções</span></li>
+        <li><h3>Troca de ambiente</h3><p>Na aba, a foto some e volta com a nova; a lista troca junto.</p><span class="peq">0,3 s</span></li>
+        <li><h3>Menu de tela inteira</h3><p>Abre preto sobre a página, de uma vez, sem deslizar.</p><span class="peq">0,4 s · Esc fecha</span></li>
+        <li><h3>Resposta ao toque</h3><p>Botão escurece, miniatura da categoria abre. Nada pula nem quica.</p><span class="peq">0,25 s · curva suave</span></li>
+      </ul>
+      <p class="nota" style="margin-top:16px">Com "reduzir movimento" ligado no aparelho, tudo para e aparece de uma vez.</p>
+    </div>
+    <div class="grade"><div class="pe"><b>09</b><span>Movimento</span></div></div>
+  </section>
+
+  <!-- PÁGINA -->
+  <section id="pagina" class="claro" aria-labelledby="t-pag">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-pag">O site</h2>
+      <p class="peq">Treze páginas. Sem carrinho e sem pagamento: tudo termina em lista de orçamento, conversa no WhatsApp ou visita.</p>
+    </div>
+    <div class="grade">
+      <ol class="mapa duas">
+        <li><b>01</b><div><span class="sub">Início</span><span class="peq">As duas frentes, autoral e curadoria, e o caminho para o resto.</span></div></li>
+        <li><b>02</b><div><span class="sub">Studio Cazza</span><span class="peq">Ateliê, as 3 coleções, processo em 6 etapas, as 3 madeiras, visita.</span></div></li>
+        <li><b>03</b><div><span class="sub">Móveis</span><span class="peq">Capa por categoria em cima, catálogo com filtros embaixo. Uma página só.</span></div></li>
+        <li class="f"><b>04</b><div><span class="sub">Peça</span><span class="peq">Ficha com configurador. Vai para a lista ou para o WhatsApp.</span></div></li>
+        <li><b>05</b><div><span class="sub">Coleções</span><span class="peq">Coleções autorais e seleções temáticas que misturam autoral e marcas.</span></div></li>
+        <li><b>06</b><div><span class="sub">Marcas</span><span class="peq">Lista das parceiras e a página de cada uma, com as peças dela.</span></div></li>
+        <li class="f"><b>07</b><div><span class="sub">Sob medida</span><span class="peq">Os 5 passos e o pedido de projeto em etapas.</span></div></li>
+        <li><b>08</b><div><span class="sub">Projetos</span><span class="peq">Casas entregues, com as peças usadas e "Quero algo parecido".</span></div></li>
+        <li class="f"><b>09</b><div><span class="sub">Para arquitetos</span><span class="peq">Cadastro, condições, tabela em PDF e pedido de projeto profissional.</span></div></li>
+        <li><b>10</b><div><span class="sub">Sobre</span><span class="peq">História, valores, equipe e showroom.</span></div></li>
+        <li><b>11</b><div><span class="sub">Blog</span><span class="peq">Cuidados e escolhas, com tempo de leitura e chamada para Móveis no fim.</span></div></li>
+        <li><b>12</b><div><span class="sub">Contato e perguntas</span><span class="peq">Canais, endereço, formulário; perguntas com busca em 5 grupos.</span></div></li>
+        <li class="f"><b>13</b><div><span class="sub">Lista de orçamento</span><span class="peq">O que a pessoa escolheu, para enviar à consultora.</span></div></li>
+      </ol>
+      <p class="nota" style="margin-top:16px">Preto marca onde a conversa começa. Em todas as páginas, WhatsApp fixo com mensagem própria da página. Marcas, peças, projetos e dados da empresa são fictícios até o Mauro mandar os reais.</p>
+      <h3 class="sub" style="margin:clamp(56px,8vw,96px) 0 24px">Início, de cima para baixo</h3>
+      <ol class="mapa duas">
+        <li><b>01</b><div><span class="sub">Abertura</span><span class="peq">Foto inteira, título e botão embaixo, categorias numeradas no pé.</span></div></li>
+        <li><b>02</b><div><span class="sub">Apresentação</span><span class="peq">Uma frase parada e os 4 números.</span></div></li>
+        <li class="f"><b>03</b><div><span class="sub">Coleções</span><span class="peq">As 3 autorais em cartões que se abrem.</span></div></li>
+        <li><b>04</b><div><span class="sub">Peça em destaque</span><span class="peq">Ficha autoral, fotos empilhando.</span></div></li>
+        <li><b>05</b><div><span class="sub">Comece pelo ambiente</span><span class="peq">Abas de cômodo, foto e 3 peças.</span></div></li>
+        <li><b>06</b><div><span class="sub">Projetos</span><span class="peq">Um grande e um par, com etiquetas.</span></div></li>
+        <li class="f"><b>07</b><div><span class="sub">Como comprar</span><span class="peq">Pronta entrega, ajuste de medida, sob medida.</span></div></li>
+        <li><b>08</b><div><span class="sub">Marcas</span><span class="peq">Faixa de nomes correndo.</span></div></li>
+        <li><b>09</b><div><span class="sub">Showroom</span><span class="peq">Aberto agora, horários, como chegar.</span></div></li>
+        <li class="f"><b>—</b><div><span class="sub">Rodapé</span><span class="peq">ZZ em recorte, endereço, WhatsApp e Instagram.</span></div></li>
+      </ol>
+      <p class="nota" style="margin-top:16px">Preto marca as seções escuras: elas se alternam com as claras.</p>
+    </div>
+    <div class="grade"><div class="pe"><b>10</b><span>O site</span></div></div>
+  </section>
+</main>
+
+<footer class="escuro">
+  <div class="rodape-zz" aria-hidden="true"><svg viewBox="0 0 1440 300" preserveAspectRatio="xMaxYMid slice"><use href="#zz" x="520" y="40" width="1100" height="436" fill="#232323"/></svg></div>
+  <div class="grade fim">
+    <img class="marca" src="../logo/studio-cazza-branco.svg" alt="Studio Cazza">
+    <div class="info peq">Manual do site · versão 1 · 03/12/2026<br>Logo: desenho do Wilker. Estudo de origem: <code>studio-cazza/estudo-graft.md</code>.</div>
+  </div>
+</footer>
+
+<script>
+// Topo: muda para barra preta depois da abertura.
+const topo = document.getElementById('topo');
+const foto = document.querySelector('.foto-inteira');
+new IntersectionObserver(([e]) => topo.classList.toggle('cheio', !e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: `-${72}px 0px 0px 0px` }).observe(foto);
+
+// Lista entrando: um item por vez.
+const cats = [...document.querySelectorAll('#cats li')];
+new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; cats.forEach((li, i) => setTimeout(() => li.classList.add('in'), i * 80)); o.disconnect(); }), { threshold: .2 }).observe(document.getElementById('cats'));
+
+// Paralaxe da foto inteira.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const img = foto.querySelector('img');
+  const mover = () => { const r = foto.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; img.style.transform = `translateY(${(r.top / innerHeight) * 9 - 9}%)`; };
+  addEventListener('scroll', mover, { passive: true }); mover();
+}
+
+// Quantidade: − e + em qualquer seletor .qtd (mínimo 1).
+document.addEventListener('click', e => {
+  const b = e.target.closest('.qtd button'); if (!b) return;
+  const o = b.parentNode.querySelector('output');
+  o.value = Math.max(1, +o.value + (b === b.parentNode.firstElementChild ? -1 : 1));
+  b.closest('form, .lista-orc').dispatchEvent(new Event('input', { bubbles: true }));
+});
+const zap = t => 'https://wa.me/5584996131202?text=' + encodeURIComponent(t);
+const real = n => 'R$ ' + n.toLocaleString('pt-BR');
+
+// Configurador (dados fictícios do protótipo do cliente).
+const TAM = [['6 lugares', '180 × 95 × 76 cm', 0], ['8 lugares', '220 × 100 × 76 cm', 2400], ['10 lugares', '260 × 110 × 76 cm', 4800]];
+const MAD = [['Tauari', 1, 'Tom claro e uniforme, veios discretos.'], ['Freijó', 1.14, 'Dourado, com veios marcados. A mais pedida do ateliê.'], ['Cumaru', 1.28, 'Densa e escura, muito resistente.']];
+const cfg = document.getElementById('config');
+const atualizar = () => {
+  const t = TAM[cfg.tam.value], m = MAD[cfg.mad.value], q = +document.getElementById('c-qtd').value;
+  document.getElementById('c-dims').textContent = t[1];
+  document.getElementById('c-mad').textContent = m[2];
+  document.getElementById('c-preco').textContent = real(Math.round((12900 + t[2]) * m[1] / 10) * 10 * q);
+  document.getElementById('c-zap').href = zap(`Olá! Quero saber da Mesa Arco Vivo: ${t[0]}, ${m[0]}, ${q} ${q > 1 ? 'unidades' : 'unidade'}.`);
+};
+cfg.addEventListener('input', atualizar); atualizar();
+document.getElementById('c-lista').addEventListener('click', e => { e.target.textContent = 'Na lista · ver lista'; });
+
+// Sob medida: uma etapa por vez, resumo ao lado.
+const et = document.getElementById('etapas'), partes = [...et.querySelectorAll('[data-etapa]')], passos = [...et.querySelectorAll('.trilho li')];
+const voltar = et.querySelector('[data-voltar]'), seguir = et.querySelector('[data-seguir]');
+let atual = 0;
+const resumir = () => {
+  const f = et.elements, med = f.visita.checked ? 'Visita técnica' : [f.l.value, f.p.value, f.a.value].every(Boolean) ? `${f.l.value} × ${f.p.value} × ${f.a.value} cm` : '—';
+  const linhas = [['Peça', f.peca.value], ['Ambiente', f.amb.value], ['Medidas', med], ['Madeira', f.madeira.value], ['Tecido', f.tecido.value], ['Estimativa', 'R$ 9.800 a 12.400']];
+  document.getElementById('resumo').innerHTML = linhas.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+};
+const ir = n => {
+  if (n === partes.length) { partes.forEach(p => p.hidden = true); et.querySelector('.recebido').hidden = false; et.querySelector('.botoes').hidden = true; passos.forEach(p => p.className = 'feito'); return; }
+  atual = n; partes.forEach((p, i) => p.hidden = i !== n);
+  passos.forEach((p, i) => p.className = i < n ? 'feito' : i === n ? 'atual' : '');
+  voltar.disabled = n === 0; seguir.textContent = n === partes.length - 1 ? 'Enviar pedido' : 'Continuar';
+};
+voltar.addEventListener('click', () => ir(atual - 1)); seguir.addEventListener('click', () => ir(atual + 1));
+et.addEventListener('input', resumir); resumir();
+
+// Lista de orçamento: total de peças e mensagem pronta.
+const orc = document.querySelector('.lista-orc');
+const contar = () => {
+  const itens = [...orc.querySelectorAll('#orc li')];
+  const n = itens.reduce((s, li) => s + +li.querySelector('output').value, 0);
+  document.getElementById('orc-n').textContent = n + (n === 1 ? ' peça' : ' peças');
+  document.getElementById('orc-zap').href = zap('Olá! Quero orçamento destas peças:\n' + itens.map(li => `${li.querySelector('output').value}× ${li.querySelector('b').textContent} (${li.querySelector('.peq').textContent})`).join('\n'));
+};
+orc.addEventListener('input', contar);
+orc.addEventListener('click', e => { if (e.target.matches('.tirar')) { e.target.closest('li').remove(); contar(); } });
+contar();
+
+// Frase que se acende: cada palavra vai de Névoa a Preto conforme a frase sobe na tela.
+{ const f = document.getElementById('acende');
+  f.innerHTML = f.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
+  const ws = [...f.children];
+  const acender = () => { const r = f.getBoundingClientRect(), ini = innerHeight * .85, fim = innerHeight * .35;
+    const prog = Math.min(1, Math.max(0, (ini - r.top) / (ini - fim)));
+    ws.forEach((w, i) => w.classList.toggle('on', i < prog * ws.length)); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) ws.forEach(w => w.classList.add('on'));
+  else { addEventListener('scroll', acender, { passive: true }); acender(); } }
+
+// Coleções que se abrem: mouse ou foco abre uma, as outras encolhem.
+document.querySelectorAll('#abrir li').forEach(li => ['mouseenter', 'focusin'].forEach(ev => li.addEventListener(ev, () => {
+  document.querySelectorAll('#abrir li').forEach(o => o.classList.toggle('on', o === li));
+})));
+
+// Abas: um painel por vez (ficha) e troca de ambiente.
+const marcar = (lista, b) => lista.querySelectorAll('[role=tab]').forEach(t => t.setAttribute('aria-selected', t === b));
+document.querySelector('#abas [role=tablist]').addEventListener('click', e => {
+  const b = e.target.closest('[role=tab]'); if (!b) return; marcar(e.currentTarget, b);
+  document.querySelectorAll('#abas [role=tabpanel]').forEach(p => p.hidden = p.id !== b.getAttribute('aria-controls'));
+});
+const AMB = {
+  'Sala de jantar': ['ref-01', [['Mesa Arco Vivo', 'Mesa de jantar', 'ref-01'], ['Cadeira Portal', 'Cadeira', 'ref-02'], ['Aparador Potengi', 'Aparador', 'ref-03']]],
+  'Estar': ['poltrona', [['Poltrona Enseada', 'Poltrona', 'poltrona'], ['Sofá Maré', 'Sofá', 'ref-02'], ['Mesa de centro Ribeira', 'Mesa de centro', 'ref-01']]],
+  'Trabalho': ['ref-06', [['Mesa Linha', 'Mesa de trabalho', 'ref-03'], ['Cadeira Portal', 'Cadeira', 'ref-02'], ['Estante Potengi', 'Estante', 'ref-05']]],
+  'Varanda': ['ref-04', [['Espreguiçadeira Ponta Negra', 'Espreguiçadeira', 'ref-04'], ['Banco Ribeira', 'Banco', 'ref-01'], ['Mesa lateral Duna', 'Mesa lateral', 'ref-05']]]
+};
+const img = n => `img/${n}.jpg`;
+const amb = document.getElementById('amb'), ambFoto = document.getElementById('amb-foto');
+const mostrarAmb = nome => {
+  const [foto, pecas] = AMB[nome];
+  ambFoto.style.opacity = 0; setTimeout(() => { ambFoto.src = img(foto); ambFoto.style.opacity = 1; }, 150);
+  document.getElementById('amb-lista').innerHTML = pecas.map(([n, t, f]) => `<li><a href="#pagina"><span class="mini"><img src="${img(f)}" alt=""></span><span><b>${n}</b><span class="peq">${t}</span></span></a></li>`).join('');
+};
+amb.querySelector('[role=tablist]').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (!b) return; marcar(e.currentTarget, b); mostrarAmb(b.textContent); });
+mostrarAmb('Sala de jantar');
+
+// Showroom: aberto agora? (horários fictícios: seg-sex 9-18, sáb 9-13)
+{ const d = new Date(), dia = d.getDay(), h = d.getHours() + d.getMinutes() / 60;
+  const fim = dia === 0 ? 0 : dia === 6 ? 13 : 18;
+  document.getElementById('agora').textContent = fim && h >= 9 && h < fim ? `Aberto hoje até ${fim}h` : fim && h < 9 ? 'Abre hoje às 9h' : dia === 6 || dia === 0 ? 'Fechado agora · abre segunda às 9h' : 'Fechado agora · abre amanhã às 9h'; }
+
+// Menu de tela inteira (dialog nativo: Esc fecha).
+const menu = document.getElementById('menu-cheio');
+document.getElementById('abrir-menu').addEventListener('click', () => menu.showModal());
+document.getElementById('fechar-menu').addEventListener('click', () => menu.close());
+menu.addEventListener('click', e => { if (e.target.closest('ol a')) menu.close(); });
+</script>
+</body>
+</html>

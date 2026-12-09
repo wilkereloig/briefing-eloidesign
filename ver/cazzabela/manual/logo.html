@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Cazza · Manual da logo</title>
+<link rel="stylesheet" href="https://use.typekit.net/ngd2fww.css">
+<link rel="stylesheet" href="sistema.css">
+<style>
+/* Manual da logo. Usa o sistema do site (sistema.css); aqui só o que é da logo. */
+.palco { border-radius: var(--r-3); display: grid; place-items: center; padding: clamp(40px, 8vw, 120px) clamp(24px, 6vw, 96px); }
+.palco img { width: 100%; }
+.dupla { display: grid; gap: var(--gap); }
+@media (min-width: 900px) { .dupla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.versoes figure, .dupla figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
+.versoes { display: grid; gap: var(--gap); }
+@media (min-width: 900px) { .versoes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.versoes .palco { aspect-ratio: 16 / 10; }
+.versoes .palco.emp img { width: 72%; }
+
+/* Anatomia */
+.anatomia { position: relative; }
+.anatomia .partes { margin-top: 24px; display: grid; gap: 12px 24px; }
+@media (min-width: 900px) { .anatomia .partes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.anatomia .partes div { border-top: 1px solid var(--nevoa); padding-top: 12px; }
+.anatomia .partes b { display: block; font-family: var(--f-titulo); font-weight: 400; font-size: 20px; line-height: 1.2; margin-bottom: 4px; }
+
+/* Área de proteção: medida = altura do Z */
+.protecao { position: relative; display: grid; place-items: center; background: var(--papel); border-radius: var(--r-3); padding: clamp(32px, 6vw, 80px); }
+.protecao .caixa { position: relative; outline: 1.5px dashed var(--cinza); outline-offset: 0; padding: var(--x); width: min(100%, 860px); }
+.protecao .caixa img { width: 100%; outline: 1px solid rgba(17,17,17,.18); }
+.protecao .x { position: absolute; display: grid; place-items: center; font-family: var(--f-display); font-weight: 700; font-size: 13px; color: var(--grafite); }
+.protecao .x.t { top: 0; left: 50%; height: var(--x); transform: translateX(-50%); }
+.protecao .x.l { left: 0; top: 50%; width: var(--x); transform: translateY(-50%); }
+.protecao .x::before { content: ""; position: absolute; background: var(--cinza); }
+.protecao .x.t::before { width: 1.5px; height: 100%; left: -10px; border-radius: 2px; }
+.protecao .x.l::before { height: 1.5px; width: 100%; top: -8px; border-radius: 2px; }
+
+/* Tamanho mínimo */
+.minimos { display: grid; gap: var(--gap); }
+@media (min-width: 900px) { .minimos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.minimos > div { background: var(--papel); border-radius: var(--r-2); padding: 24px; display: grid; gap: 20px; align-content: space-between; min-height: 200px; }
+.minimos b { font-family: var(--f-display); font-weight: 700; font-size: clamp(24px, 3vw, 36px); letter-spacing: -.02em; line-height: 1; }
+
+/* Fundos */
+.fundos { display: grid; gap: var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 900px) { .fundos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fundos figure { margin: 0; display: grid; gap: 10px; }
+.fundos .palco { aspect-ratio: 1; padding: 18%; }
+.fundos .foto { position: relative; overflow: hidden; padding: 0; }
+.fundos .foto > img:first-child { width: 100%; height: 100%; object-fit: cover; }
+.fundos .foto .sobre { position: absolute; left: 10%; bottom: 10%; width: 70%; }
+
+/* Não fazer */
+.nao-fazer { display: grid; gap: var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 900px) { .nao-fazer { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.nao-fazer figure { margin: 0; display: grid; gap: 10px; }
+.nao-fazer .palco { aspect-ratio: 4 / 3; padding: 14%; position: relative; background: var(--papel); overflow: hidden; }
+.nao-fazer .palco::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), var(--grafite) calc(50% - 1px), var(--grafite) calc(50% + 1px), transparent calc(50% + 1px)); opacity: .55; }
+.m { display: block; width: 100%; aspect-ratio: 1345.43 / 97.72; background: var(--c, var(--preto)); -webkit-mask: url(../logo/studio-cazza-preto.svg) center / contain no-repeat; mask: url(../logo/studio-cazza-preto.svg) center / contain no-repeat; }
+.m.emp { aspect-ratio: 669.82 / 219.61; -webkit-mask-image: url(../logo/studio-cazza-empilhado-preto.svg); mask-image: url(../logo/studio-cazza-empilhado-preto.svg); }
+
+/* Aplicações */
+.apl { display: grid; gap: var(--gap); grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.apl figure { margin: 0; display: grid; grid-template-rows: 1fr auto; gap: 10px; grid-column: 1 / -1; min-width: 0; }
+@media (min-width: 900px) { .apl .c-avatar { grid-column: 1 / 6; } .apl .c-post { grid-column: 6 / 13; } }
+.mesa { border-radius: var(--r-3); background: var(--nevoa); padding: clamp(24px, 5vw, 64px); display: grid; place-items: center; align-content: center; gap: 32px; min-height: 100%; }
+.avatares-ig { display: flex; align-items: end; gap: 20px; flex-wrap: wrap; }
+.avatares-ig img { border-radius: 50%; display: block; }
+.ig-linha { display: flex; gap: 14px; align-items: center; background: #0C1014; color: #F5F5F5; border-radius: var(--r-2); padding: 16px 20px; width: 100%; }
+.ig-linha b { font-weight: 600; font-family: system-ui, sans-serif; font-size: 15px; display: block; }
+.ig-linha span { font-family: system-ui, sans-serif; font-size: 13px; color: #A8A8A8; }
+
+.post { aspect-ratio: 4 / 5; border-radius: var(--r-3); overflow: hidden; position: relative; }
+.post > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.post .m { position: absolute; left: 7%; bottom: 7%; width: 56%; --c: var(--branco); }
+
+/* Animação */
+.anim { display: grid; gap: var(--gap); }
+@media (min-width: 900px) { .anim { grid-template-columns: 5fr 7fr; align-items: center; } }
+.anim video { width: 100%; border-radius: var(--r-3); background: var(--preto); display: block; outline: 1px solid var(--grafite); outline-offset: -1px; }
+.anim .story video { aspect-ratio: 9 / 16; max-height: 720px; width: auto; max-width: 100%; }
+.passos { list-style: none; margin: 0; padding: 0; display: grid; }
+.passos li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding-block: 18px; border-top: 1px solid var(--grafite); }
+.passos b { font-family: var(--f-display); font-weight: 700; font-size: 15px; }
+
+/* Iconografia: o SVG entra inline (cor do texto) para as peças poderem se mover */
+.ic { display: inline-block; width: 24px; height: 24px; flex: none; }
+.ic svg { width: 100%; height: 100%; overflow: visible; }
+.ic-palco { cursor: default; }
+.icones { display: grid; gap: var(--gap); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ic-grupo { margin: clamp(40px, 5vw, 64px) 0 16px; }
+@media (min-width: 900px) { .icones { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.icones figure { margin: 0; display: grid; gap: 10px; }
+.ic-palco { aspect-ratio: 1; background: var(--papel); border-radius: var(--r-2); display: grid; place-items: center; }
+.ic-palco .ic { width: 42%; height: 42%; }
+.ic-uso { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: clamp(32px, 4vw, 48px); padding-block: 20px; border-block: 1px solid var(--nevoa); font-size: 15px; }
+.ic-uso > span { display: inline-flex; align-items: center; gap: 10px; }
+.ic-uso .ic { width: 20px; height: 20px; }
+
+/* Tom de voz */
+.voz-abre { padding: clamp(72px, 12vw, 176px) max(var(--m), env(safe-area-inset-left)); }
+.frase { font-family: var(--f-titulo); font-size: clamp(30px, 5.2vw, 76px); line-height: 1.02; letter-spacing: -.025em; max-width: 22ch; text-wrap: balance; margin: 0; }
+.frase em { font-style: normal; color: var(--cinza); display: block; }
+
+/* Palavras: usar × evitar */
+.palavras { display: grid; gap: var(--gap); }
+@media (min-width: 900px) { .palavras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.palavras > div { padding: clamp(24px, 3vw, 40px); border-radius: var(--r-2); display: grid; gap: 20px; align-content: start; }
+.palavras .sim { background: var(--preto); color: var(--branco); }
+.palavras .nao { background: var(--papel); }
+.palavras ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--f-titulo); font-size: clamp(20px, 2.2vw, 28px); line-height: 1.25; letter-spacing: -.015em; }
+.palavras .nao ul { color: var(--cinza); }
+.palavras .nao li { text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: var(--grafite); }
+
+/* Antes e depois */
+.troca { display: grid; gap: var(--gap); }
+@media (min-width: 900px) { .troca { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.troca > div { border-top: 1px solid var(--nevoa); padding-top: 16px; display: grid; gap: 14px; align-content: start; }
+.troca blockquote { margin: 0; font-family: var(--f-titulo); font-size: clamp(20px, 2.2vw, 28px); line-height: 1.25; letter-spacing: -.015em; max-width: 30ch; }
+.troca .antes blockquote { color: var(--cinza); }
+
+/* Textos prontos e modelos */
+.textos { list-style: none; margin: 0; padding: 0; }
+.textos li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 10px; padding-block: 24px; border-top: 1px solid var(--nevoa); }
+.textos li:last-child { border-bottom: 1px solid var(--nevoa); }
+.textos .rot { grid-column: 1 / -1; display: grid; gap: 2px; align-content: start; }
+.textos .rot b { font-family: var(--f-display); font-weight: 700; font-size: 14px; }
+.textos blockquote { grid-column: 1 / -1; margin: 0; font-family: var(--f-titulo); font-size: clamp(20px, 2.2vw, 28px); line-height: 1.25; letter-spacing: -.015em; max-width: 34ch; text-wrap: pretty; }
+.textos blockquote p { max-width: none; } .textos blockquote p + p { margin-top: .5em; }
+@media (min-width: 900px) { .textos .rot { grid-column: 1 / 5; } .textos blockquote { grid-column: 5 / 13; } }
+
+.arquivos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.arquivos li { display: grid; gap: 4px 24px; padding-block: 14px; border-top: 1px solid var(--nevoa); font-size: 14px; }
+@media (min-width: 900px) { .arquivos li { grid-template-columns: 4fr 8fr; } }
+.arquivos code { font-size: 13px; color: var(--grafite); overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Studio Cazza, início"><img class="l-preto" src="../logo/studio-cazza-preto.svg" alt=""><img class="l-branco" src="../logo/studio-cazza-branco.svg" alt=""></a>
+  <nav aria-label="Seções do manual">
+    <a href="#versoes">Versões</a><a href="#uso">Uso</a><a href="#aplicacoes">Aplicações</a><a href="#animacao">Animação</a><a href="#icones">Ícones</a><a href="#voz">Tom de voz</a><a href="index.html">Manual do site</a>
+  </nav>
+  <a class="botao linha pq" href="#arquivos">Arquivos</a>
+</header>
+
+<main id="inicio">
+
+  <section class="abre" aria-labelledby="t-abre" style="padding-bottom:0">
+    <div class="grade"><h1 class="display" id="t-abre">Manual da logo</h1></div>
+    <div class="grade lead">
+      <p>Como a logo da Studio Cazza é montada, onde entra, como se move e como a marca fala. A logo é o desenho do Wilker em Owners XXWide; tudo aqui sai desse vetor, sem redesenho.</p>
+      <div class="acoes"><span class="tag regra">Regra</span> <span class="tag">Ponto de partida</span></div>
+    </div>
+    <div class="foto-inteira escuro" style="display:grid;place-items:center;height:auto;padding:clamp(80px,14vw,200px) var(--m)">
+      <img src="../logo/studio-cazza-branco.svg" alt="Studio Cazza" style="width:min(100%,1100px);height:auto;transform:none">
+    </div>
+    <div class="grade"><div class="pe"><b>00</b><span>Abertura</span></div></div>
+  </section>
+
+  <section aria-labelledby="t-anat">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-anat">A marca</h2>
+      <p class="peq">Duas palavras com pesos diferentes. A marca é o nome.</p>
+    </div>
+    <div class="grade anatomia">
+      <div class="palco" style="background:var(--papel)"><img src="../logo/studio-cazza-preto.svg" alt="Studio Cazza, horizontal"></div>
+      <div class="partes">
+        <div><b>STUDIO, leve</b><span class="peq">Traço fino. É o que a casa faz: desenho.</span></div>
+        <div><b>CAZZA, firme</b><span class="peq">Traço pesado. É o nome da família, que assina.</span></div>
+      </div>
+    </div>
+    <div class="grade"><div class="pe"><b>01</b><span>A marca</span></div></div>
+  </section>
+
+  <section id="versoes" aria-labelledby="t-vers">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-vers">Versões</h2>
+      <p class="peq">Horizontal é a principal. Empilhada para espaço quadrado ou vertical (avatar, etiqueta, sacola). Cada uma em preto, branco e duas cores.</p>
+    </div>
+    <div class="grade">
+      <div class="versoes">
+        <figure><div class="palco" style="background:var(--branco);border:1px solid var(--nevoa)"><img src="../logo/studio-cazza-preto.svg" alt="Horizontal preta"></div><figcaption class="peq"><b>Horizontal, preta</b> · uso principal no claro <span class="tag regra">Regra</span></figcaption></figure>
+        <figure><div class="palco" style="background:var(--preto)"><img src="../logo/studio-cazza-branco.svg" alt="Horizontal branca"></div><figcaption class="peq"><b>Horizontal, branca</b> · no preto e sobre foto</figcaption></figure>
+        <figure><div class="palco" style="background:var(--branco);border:1px solid var(--nevoa)"><img src="../logo/studio-cazza-duo-claro.svg" alt="Horizontal em duas cores, fundo claro"></div><figcaption class="peq"><b>Duas cores, claro</b> · STUDIO em Cinza, CAZZA em Preto</figcaption></figure>
+        <figure><div class="palco" style="background:var(--preto)"><img src="../logo/studio-cazza-duo-escuro.svg" alt="Horizontal em duas cores, fundo escuro"></div><figcaption class="peq"><b>Duas cores, escuro</b> · STUDIO em Cinza, CAZZA em Branco</figcaption></figure>
+        <figure><div class="palco emp" style="background:var(--papel)"><img src="../logo/studio-cazza-empilhado-preto.svg" alt="Empilhada preta"></div><figcaption class="peq"><b>Empilhada, preta</b></figcaption></figure>
+        <figure><div class="palco emp" style="background:var(--grafite)"><img src="../logo/studio-cazza-empilhado-branco.svg" alt="Empilhada branca"></div><figcaption class="peq"><b>Empilhada, branca</b></figcaption></figure>
+      </div>
+      <p class="nota" style="margin-top:16px">Duas cores é a versão de destaque (capa, abertura). No dia a dia, uma cor só.</p>
+    </div>
+    <div class="grade"><div class="pe"><b>02</b><span>Versões</span></div></div>
+  </section>
+
+  <section id="uso" aria-labelledby="t-prot">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-prot">Área de proteção</h2>
+      <p class="peq">Em volta da logo, nada entra numa faixa da altura do Z. Vale para texto, borda de foto e corte do papel.</p>
+    </div>
+    <div class="grade">
+      <div class="protecao" style="--x:clamp(14px,4.2vw,62px)">
+        <div class="caixa"><span class="x t">Z</span><span class="x l">Z</span><img src="../logo/studio-cazza-preto.svg" alt="Logo com a área de proteção marcada"></div>
+      </div>
+    </div>
+    <div class="grade"><div class="pe"><b>03</b><span>Proteção</span></div></div>
+  </section>
+
+  <section aria-labelledby="t-min">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-min">Tamanho mínimo</h2>
+      <p class="peq">Abaixo disso o traço fino de STUDIO some. Menor que isso, use a empilhada.</p>
+    </div>
+    <div class="grade">
+      <div class="minimos">
+        <div><img src="../logo/studio-cazza-preto.svg" alt="Horizontal no tamanho mínimo" style="width:160px"><div><b>160 px · 40 mm</b><p class="peq">Horizontal, de largura</p></div></div>
+        <div><img src="../logo/studio-cazza-empilhado-preto.svg" alt="Empilhada no tamanho mínimo" style="width:72px"><div><b>72 px · 18 mm</b><p class="peq">Empilhada, de largura</p></div></div>
+      </div>
+      <p class="nota" style="margin-top:16px">Medidas de partida, a confirmar na primeira impressão. Em gravação (madeira, metal), a empilhada a partir de 30 mm.</p>
+    </div>
+    <div class="grade"><div class="pe"><b>04</b><span>Tamanho</span></div></div>
+  </section>
+
+  <section aria-labelledby="t-fund">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-fund">Fundos</h2>
+      <p class="peq">A logo vai direto no fundo, sem caixa. Preta no claro, branca no escuro e na foto.</p>
+    </div>
+    <div class="grade">
+      <div class="fundos">
+        <figure><div class="palco" style="background:var(--branco);border:1px solid var(--nevoa)"><img src="../logo/studio-cazza-empilhado-preto.svg" alt=""></div><figcaption class="peq">Branco e Papel</figcaption></figure>
+        <figure><div class="palco" style="background:var(--nevoa)"><img src="../logo/studio-cazza-empilhado-preto.svg" alt=""></div><figcaption class="peq">Névoa e Cinza claro</figcaption></figure>
+        <figure><div class="palco" style="background:var(--preto)"><img src="../logo/studio-cazza-empilhado-branco.svg" alt=""></div><figcaption class="peq">Preto e Grafite</figcaption></figure>
+        <figure><div class="palco foto"><img src="img/poltrona.jpg" alt="" style="object-position:30% 85%"><img class="sobre" src="../logo/studio-cazza-branco.svg" alt=""></div><figcaption class="peq">Foto: na área calma e escura, no canto</figcaption></figure>
+      </div>
+    </div>
+    <div class="grade"><div class="pe"><b>05</b><span>Fundos</span></div></div>
+  </section>
+
+  <section aria-labelledby="t-nao">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-nao">Não fazer</h2>
+      <p class="peq">Tudo isto muda o desenho. A logo sai sempre do arquivo, nunca refeita.</p>
+    </div>
+    <div class="grade">
+      <div class="nao-fazer">
+        <figure><div class="palco"><span class="m" style="transform:scaleX(.7)"></span></div><figcaption class="peq">Esticar ou achatar</figcaption></figure>
+        <figure><div class="palco"><span class="m" style="--c:#6A2C15"></span></div><figcaption class="peq">Cor fora da paleta (nada de marrom)</figcaption></figure>
+        <figure><div class="palco" style="background:#fff"><span style="display:grid;place-items:center;background:var(--preto);padding:10% 8%;border-radius:var(--r-1);width:100%"><span class="m" style="--c:#fff"></span></span></div><figcaption class="peq">Logo dentro de caixa</figcaption></figure>
+        <figure><div class="palco"><span class="m" style="transform:rotate(-12deg)"></span></div><figcaption class="peq">Girar</figcaption></figure>
+        <figure><div class="palco"><span class="m" style="filter:drop-shadow(3px 4px 3px rgba(0,0,0,.45))"></span></div><figcaption class="peq">Sombra, brilho ou contorno</figcaption></figure>
+        <figure><div class="palco"><span style="font-family:'owners-narrow',sans-serif;font-weight:700;font-size:clamp(22px,3vw,34px);letter-spacing:.02em;white-space:nowrap">STUDIO CAZZA</span></div><figcaption class="peq">Digitar o nome em outra fonte</figcaption></figure>
+        <figure><div class="palco" style="padding:0"><img src="img/poltrona.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%"><span class="m" style="position:relative;width:72%;--c:#111"></span></div><figcaption class="peq">Sobre a parte movimentada da foto</figcaption></figure>
+        <figure><div class="palco" style="background:var(--preto)"><span class="m" style="--c:var(--grafite)"></span></div><figcaption class="peq">Pouco contraste com o fundo</figcaption></figure>
+      </div>
+    </div>
+    <div class="grade"><div class="pe"><b>06</b><span>Não fazer</span></div></div>
+  </section>
+
+  <section id="aplicacoes" class="claro" aria-labelledby="t-apl">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-apl">Aplicações</h2>
+    </div>
+    <div class="grade">
+      <div class="apl">
+        <figure class="c-avatar">
+          <div class="mesa">
+            <div class="avatares-ig"><img src="../logo/avatar-preto.png" alt="Avatar do Instagram" width="120" height="120"><img src="../logo/avatar-preto.png" alt="" width="56" height="56"><img src="../logo/avatar-preto.png" alt="" width="32" height="32"></div>
+            <div class="ig-linha"><img src="../logo/avatar-preto.png" alt="" width="44" height="44" style="border-radius:50%"><div><b>studiocazza.design</b><span>Móveis em madeira maciça, desenhados e feitos sob medida.</span></div></div>
+          </div>
+          <figcaption class="peq"><b>Avatar</b> · empilhada branca no preto.</figcaption>
+        </figure>
+        <figure class="c-post">
+          <div class="post"><img src="img/poltrona.jpg" alt="Post com a poltrona e a logo branca no canto"><span class="m"></span></div>
+          <figcaption class="peq"><b>Post 4:5</b> · foto inteira, logo branca no canto da área calma. Foto provisória.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="grade"><div class="pe"><b>07</b><span>Aplicações</span></div></div>
+  </section>
+
+  <section id="animacao" class="escuro" aria-labelledby="t-anim">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-anim">Animação: encaixe</h2>
+      <p class="peq">Os dois Z entram pelos lados e se encaixam como uma junta de marcenaria. Depois o nome se monta em volta.</p>
+    </div>
+    <div class="grade">
+      <div class="anim">
+        <div class="story"><video src="../logo/anim/studio-cazza-encaixe-1080x1920.mp4" poster="../logo/anim/poster-1080x1920.jpg" autoplay muted loop playsinline aria-label="Animação da logo, vertical"></video></div>
+        <div>
+          <ol class="passos">
+            <li><b>0,2 s</b><p>Os dois Z entram, um de cada lado, e se encaixam no centro.</p></li>
+            <li><b>1,8 s</b><p>O par desce ao lugar dele em CAZZA. C, A e A sobem.</p></li>
+            <li><b>2,8 s</b><p>STUDIO aparece letra por letra, leve.</p></li>
+            <li><b>4,5 s</b><p>Fim, logo inteira parada.</p></li>
+          </ol>
+          <video src="../logo/anim/studio-cazza-encaixe-1920x1080.mp4" poster="../logo/anim/poster-1920x1080.jpg" autoplay muted loop playsinline aria-label="Animação da logo, horizontal" style="margin-top:24px;aspect-ratio:16/9"></video>
+          <p class="nota" style="margin-top:12px">Fundo preto, letras brancas. Sem quicar, sem brilho.</p>
+        </div>
+      </div>
+    </div>
+    <div class="grade"><div class="pe"><b>08</b><span>Animação</span></div></div>
+  </section>
+
+  <section id="icones" aria-labelledby="t-ic">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-ic">Iconografia</h2>
+      <p class="peq">Cada ícone é montado com peças soltas, separadas por uma junta, como móvel antes do encaixe. As peças entram e se encaixam.</p>
+    </div>
+    <div class="grade">
+      <h3 class="sub ic-grupo" style="margin-top:0">Site</h3>
+      <div class="icones">
+        <figure><div class="ic-palco"><span class="ic" data-i="lupa"></span></div><figcaption class="peq">Busca</figcaption></figure>
+        <figure><div class="ic-palco"><span class="ic" data-i="lista"></span></div><figcaption class="peq">Lista de orçamento</figcaption></figure>
+        <figure><div class="ic-palco"><span class="ic" data-i="esquadro"></span></div><figcaption class="peq">Sob medida</figcaption></figure>
+        <figure><div class="ic-palco"><span class="ic" data-i="tabuas"></span></div><figcaption class="peq">Madeira maciça</figcaption></figure>
+        <figure><div class="ic-palco"><span class="ic" data-i="balao"></span></div><figcaption class="peq">Conversa</figcaption></figure>
+        <figure><div class="ic-palco"><span class="ic" data-i="pino"></span></div><figcaption class="peq">Endereço</figcaption></figure>
+      </div>
+      <h3 class="sub ic-grupo">Categorias</h3>
+      <div class="icones">
+        <figure><div class="ic-palco"><span class="ic" data-i="poltrona"></span></div><figcaption class="peq">Sofás e poltronas</figcaption></figure>
+        <figure><div class="ic-palco"><span class="ic" data-i="mesa"></span></div><figcaption class="peq">Mesas</figcaption></figure>
+        <figure><div class="ic-palco"><span class="ic" data-i="cadeira"></span></div><figcaption class="peq">Cadeiras e banquetas</figcaption></figure>
+        <figure><div class="ic-palco"><span class="ic" data-i="aparador"></span></div><figcaption class="peq">Aparadores e estantes</figcaption></figure>
+        <figure><div class="ic-palco"><span class="ic" data-i="cama"></span></div><figcaption class="peq">Quarto</figcaption></figure>
+        <figure><div class="ic-palco"><span class="ic" data-i="guarda-sol"></span></div><figcaption class="peq">Área externa</figcaption></figure>
+        <figure><div class="ic-palco"><span class="ic" data-i="luminaria"></span></div><figcaption class="peq">Iluminação</figcaption></figure>
+        <figure><div class="ic-palco"><span class="ic" data-i="tapete"></span></div><figcaption class="peq">Tapetes e têxteis</figcaption></figure>
+        <figure><div class="ic-palco"><span class="ic" data-i="vaso"></span></div><figcaption class="peq">Objetos</figcaption></figure>
+      </div>
+      <h3 class="sub ic-grupo">Interface</h3>
+      <div class="icones">
+        <figure><div class="ic-palco"><span class="ic" data-i="seta"></span></div><figcaption class="peq">Avançar</figcaption></figure>
+        <figure><div class="ic-palco"><span class="ic" data-i="fechar"></span></div><figcaption class="peq">Fechar</figcaption></figure>
+        <figure><div class="ic-palco"><span class="ic" data-i="menu"></span></div><figcaption class="peq">Menu</figcaption></figure>
+        <figure><div class="ic-palco"><span class="ic" data-i="mais"></span></div><figcaption class="peq">Mais</figcaption></figure>
+        <figure><div class="ic-palco"><span class="ic" data-i="menos"></span></div><figcaption class="peq">Menos</figcaption></figure>
+      </div>
+      <div class="ic-uso">
+        <span><span class="ic" data-i="esquadro"></span>Sob medida</span>
+        <span><span class="ic" data-i="tabuas"></span>Madeira maciça</span>
+        <span><span class="ic" data-i="lista"></span>Lista de orçamento</span>
+        <span><span class="ic" data-i="pino"></span>Ver no showroom</span>
+      </div>
+      <p class="nota" style="margin-top:16px">Só contorno, traço de 1,5 numa grade de 24, ponta e canto arredondados, para 20 e 24 px. Sem letra dentro, sem os Z da marca, sem logo de outras marcas. Ícone só quando é do item; arquivos em <code>studio-cazza/icones/</code>, regras em <code>icons.yaml</code>.</p>
+    </div>
+    <div class="grade"><div class="pe"><b>09</b><span>Iconografia</span></div></div>
+  </section>
+
+  <section id="voz" aria-labelledby="t-voz">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-voz">Tom de voz</h2>
+      <p class="peq">A Studio Cazza fala como quem desenha e faz o móvel: o material, a medida e o processo vêm primeiro.</p>
+    </div>
+    <div class="escuro voz-abre"><p class="frase">Tampo inteiriço, 2,20&nbsp;m. <em>Sai da marcenaria em 45&nbsp;dias.</em></p></div>
+    <div class="grade" style="margin-top:clamp(40px,6vw,80px)">
+      <ol class="principios">
+        <li><h3>Concreto primeiro <span class="tag regra">Regra</span></h3><p>Madeira, medida, acabamento, prazo. Frase sem nada que dê para tocar ou medir sai.</p></li>
+        <li><h3>Um fato por frase</h3><p>Frase curta. Ritmo de marcenaria: corta, encaixa, lixa.</p></li>
+        <li><h3>“A gente” e “você”</h3><p>Próximo, sem gíria. Sem trocadilho nem frase de efeito.</p></li>
+        <li><h3>O desenho é nosso, a madeira é da árvore</h3><p>Falar das duas coisas com fatos: de onde vem a madeira, por que o desenho é assim.</p></li>
+        <li><h3>Sem pressa de vender</h3><p>A peça se apresenta e o convite vem no fim: chama no WhatsApp, vem ver no showroom.</p></li>
+      </ol>
+    </div>
+    <div class="grade"><div class="pe"><b>10</b><span>Tom de voz</span></div></div>
+  </section>
+
+  <section aria-labelledby="t-pal">
+    <div class="grade cab"><h2 class="titulo" id="t-pal">Palavras</h2></div>
+    <div class="grade">
+      <div class="palavras">
+        <div class="sim"><span class="peq" style="color:var(--cinza)">Usar</span>
+          <ul><li>madeira maciça</li><li>veio</li><li>encaixe</li><li>acabamento</li><li>sob medida</li><li>desenho</li><li>peça</li><li>marcenaria</li><li>medida</li><li>prazo</li></ul></div>
+        <div class="nao"><span class="peq">Evitar</span>
+          <ul><li>essência</li><li>transcende</li><li>manifestação</li><li>harmonia</li><li>busca incessante</li><li>autenticidade</li><li>existência</li><li>arte</li></ul></div>
+      </div>
+      <p class="nota" style="margin-top:16px">Uma ou duas hashtags, nunca uma fila de emoji. Texto alinhado à esquerda, nunca justificado.</p>
+    </div>
+    <div class="grade" style="margin-top:clamp(48px,7vw,96px)">
+      <div class="troca">
+        <div class="antes"><span class="peq">Antes</span><blockquote>Nosso compromisso com a beleza e a natureza transcende a mera criação de móveis.</blockquote></div>
+        <div><span class="peq">Depois</span><blockquote>A gente desenha móveis e faz cada um em madeira maciça. O desenho é nosso. O veio, a cor e os nós são da árvore.</blockquote></div>
+      </div>
+    </div>
+    <div class="grade"><div class="pe"><b>11</b><span>Palavras</span></div></div>
+  </section>
+
+  <section id="textos" aria-labelledby="t-txt">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-txt">Textos prontos</h2>
+      <p class="peq">Nos modelos, nomes, medidas e prazos são exemplo: trocar pelos reais.</p>
+    </div>
+    <div class="grade">
+      <ul class="textos">
+        <li><div class="rot"><b>Bio do Instagram</b><span class="peq">até 150 caracteres</span></div>
+          <blockquote><p>Móveis autorais em madeira maciça, desenhados e feitos sob medida. Curadoria de marcas. Fala com a gente no WhatsApp ⬇</p></blockquote></li>
+        <li><div class="rot"><b>Sobre</b><span class="peq">site</span></div>
+          <blockquote><p>A Studio Cazza desenha e faz móveis em madeira maciça, sob medida. Ao lado das nossas peças, mostramos peças de marcas que a gente escolheu a dedo.</p><p>Para encomendar, chame no WhatsApp ou venha ver de perto.</p></blockquote></li>
+        <li><div class="rot"><b>Apresentação</b><span class="peq">post fixo</span></div>
+          <blockquote><p>A Studio Cazza desenha móveis e faz cada um em madeira maciça. O desenho é nosso. O veio, a cor e os nós são da árvore, e a gente deixa à mostra.</p><p>Cada peça sai da marcenaria na medida do lugar onde vai ficar.</p></blockquote></li>
+        <li><div class="rot"><b>Durabilidade</b><span class="peq">arte ou destaque</span></div>
+          <blockquote><p>A gente desenha para durar. Uma mesa da Studio Cazza fica na casa por muitos anos, e a madeira maciça aguenta esse tempo.</p></blockquote></li>
+        <li><div class="rot"><b>Legenda de peça</b><span class="peq">nome, um detalhe concreto, o convite</span></div>
+          <blockquote><p>Mesa Potengi. Tampo inteiriço de madeira maciça, 2,20&nbsp;m, pés em encaixe sem parafuso aparente. Sob medida: chama no WhatsApp.</p></blockquote></li>
+        <li><div class="rot"><b>Story de processo</b><span class="peq">o que está acontecendo, numa linha</span></div>
+          <blockquote><p>Lixando o tampo. Mais duas demãos de óleo e ela vai pra casa nova.</p></blockquote></li>
+        <li><div class="rot"><b>WhatsApp</b><span class="peq">direto, com o próximo passo</span></div>
+          <blockquote><p>Oi! Essa mesa a gente faz na medida que você precisar. Me manda o tamanho do espaço e quantas pessoas senta que eu te passo o prazo e o valor.</p></blockquote></li>
+      </ul>
+    </div>
+    <div class="grade"><div class="pe"><b>12</b><span>Textos</span></div></div>
+  </section>
+
+  <section id="arquivos" aria-labelledby="t-arq">
+    <div class="grade cab">
+      <h2 class="titulo" id="t-arq">Arquivos</h2>
+      <p class="peq">Tudo em <code>studio-cazza/logo/</code>, letras em curva. Fonte original: <code>logo/fonte/STUDIO CAZZA.ai</code>.</p>
+    </div>
+    <div class="grade">
+      <ul class="arquivos">
+        <li><b>Horizontal</b><code>studio-cazza-preto · -branco · -duo-claro · -duo-escuro .svg</code></li>
+        <li><b>Empilhada</b><code>studio-cazza-empilhado-preto · -branco · -duo-claro · -duo-escuro .svg</code></li>
+        <li><b>Avatar</b><code>avatar-preto · -branco · -grafite .png (1080 px)</code></li>
+        <li><b>Animação</b><code>anim/studio-cazza-encaixe-1080x1920.mp4 · -1920x1080.mp4</code></li>
+      </ul>
+    </div>
+    <div class="grade"><div class="pe"><b>13</b><span>Arquivos</span></div></div>
+  </section>
+</main>
+
+<footer class="escuro">
+  <div class="grade fim">
+    <img class="marca" src="../logo/studio-cazza-branco.svg" alt="Studio Cazza">
+    <div class="info peq">Manual da logo · versão 1 · 03/12/2026<br>Desenho da logo: Wilker Eloi.</div>
+  </div>
+</footer>
+
+<script>
+const topo = document.getElementById('topo');
+new IntersectionObserver(([e]) => topo.classList.toggle('cheio', !e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-72px 0px 0px 0px' }).observe(document.querySelector('.foto-inteira'));
+// Ícones: SVG inline. Em loop, cada peça vem de fora, encaixa, fica, e sai de novo (maior primeiro).
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function montar(svg) {
+  if (reduz) return;
+  [...svg.children].map(el => { const b = el.getBBox(); return { el, a: b.width * b.height + b.width + b.height, cx: b.x + b.width / 2, cy: b.y + b.height / 2 }; })
+    .sort((p, q) => q.a - p.a)
+    .forEach(({ el, cx, cy }, i) => {
+      let dx = cx - 12, dy = cy - 12; const d = Math.hypot(dx, dy);
+      if (d < 1.5) { dx = 0; dy = -1; } else { dx /= d; dy /= d; }
+      const fora = { transform: `translate(${dx * 6}px, ${dy * 6}px)`, opacity: 0 }, dentro = { transform: 'none', opacity: 1 };
+      el.animate([{ ...fora, offset: 0 }, { ...dentro, offset: .22, easing: 'linear' }, { ...dentro, offset: .82 }, { ...fora, offset: 1 }],
+        { duration: 4200, delay: i * 180, iterations: Infinity, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' });
+    });
+}
+document.querySelectorAll('.ic[data-i]').forEach(async el => {
+  el.innerHTML = await (await fetch(`../icones/${el.dataset.i}.svg`)).text();
+  const svg = el.querySelector('svg'); svg.setAttribute('aria-hidden', 'true');
+  if (el.closest('.ic-palco')) montar(svg);
+});
+</script>
+</body>
+</html>

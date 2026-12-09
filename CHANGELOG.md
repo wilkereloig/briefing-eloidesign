@@ -2,6 +2,12 @@
 
 Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente primeiro.
 
+## 2026-12-09 — Links de projeto para o cliente
+
+- `ver.html?p=<id>` abre com a abertura da ELOI e mostra o projeto: o que foi feito e links
+  para manual e site, todos navegáveis. Dados em `ver.js` (cazzabela, santa-beatriz).
+  Manual do Cazzabela hospedado em `ver/cazzabela/`. Fora do Google (noindex + robots).
+
 ## 2026-12-09 — Site novo no ar
 
 - `/` deixa de redirecionar para `/em-breve/` e abre o site novo (home, `projetos.html`,
