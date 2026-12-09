@@ -3,11 +3,11 @@
   "ignorar": {},
   "edges": {
     "portal-cliente": {
-      "commit": "90189fd",
+      "commit": "56168f8",
       "em": "2026-12-09"
     },
     "eloi-gestao": {
-      "commit": "980497a",
+      "commit": "56168f8",
       "em": "2026-12-09"
     },
     "admin-auth": {
