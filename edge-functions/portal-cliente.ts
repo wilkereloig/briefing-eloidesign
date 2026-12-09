@@ -252,6 +252,7 @@ Deno.serve(async (req: Request) => {
       }
     }
     if (manifest.slug) relPaths.push(`${manifest.slug}-marca-completa.zip`);
+    if (manifest.apresentacao?.arquivo) relPaths.push(manifest.apresentacao.arquivo);
     const fullPaths = relPaths.map((p) => `${clienteId}/marca/${p}`);
     const { data: signed } = await supabase.storage.from(ENTREGAS_BUCKET).createSignedUrls(fullPaths, 600);
     const urls: Record<string, string> = {};

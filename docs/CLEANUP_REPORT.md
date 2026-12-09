@@ -241,3 +241,17 @@ Verificado depois do conserto: status de deploy `success` nos dois projetos.
 
 - **Login com a senha real** — não a tenho. O formulário e o tratamento de erro
   foram exercitados; a checagem da senha em si, não.
+
+## 2026-12-09 — Telas da marca antiga para o cliente
+
+Pedido do dono: o site foi refeito do zero na marca nova; o que é antigo e o cliente vê sai.
+
+| Apagado | Por quê | Conferido antes |
+|---|---|---|
+| `briefing/`, `briefing-ecommerce/`, `briefing-solarium/`, `briefing-guia-viver-bem/` | Formulários na marca antiga | Só o `/admin` aponta para eles (`briefing-mapas.ts`, link de convite); nenhum import |
+| `orcamento/`, `orcamento-precampanha/` | Proposta pública na marca antiga | `/admin/orcamentos` gera o link `/orcamento/?t=`, que agora dá 404 até a página voltar na marca nova |
+| `marca/`, `assets/eloi-admin/auth.js`, `nav.js`, `pagenav.js`, `rascunho.js` | Ferramenta de variações e o que só as páginas apagadas carregavam | Nenhuma outra página nem o bundle do `/admin` carrega esses arquivos |
+| `entregas-marca/_shared/`, `entregas-marca/georgia-andrade/` | Página estática antiga da entrega da Georgia | A entrega mora no bucket `eloi-entregas` e aparece no `/portal/`; o gerador `entregas-marca/_tools/` fica |
+| `em-breve/` | Aviso que saiu do ar com o site novo | Nada aponta para ele |
+
+Ficou: `/admin` (gestão e financeiro) e `briefing-hop/` (trabalho em andamento de outra sessão, fora do git).

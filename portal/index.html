@@ -1,616 +1,163 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <link rel="manifest" href="/manifest.json">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#08011A">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="ELOI">
-  <title>Portal do Cliente — ELOI Studio</title>
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Manrope:wght@300..800&display=swap">
-  <link rel="stylesheet" href="/assets/eloi-admin/admin.css">
-  <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    a{color:var(--muted)}
-    .hidden{display:none!important}
-    .wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 24px 80px}
-
-    /* ---------- topo do portal ----------
-       Barra sangra de ponta a ponta (ela e o topo da pagina, nao um bloco
-       dentro da coluna) e o conteudo dela respeita a mesma coluna do resto. */
-    .topbar{padding:0}
-    .topbar-in{width:100%;max-width:1040px;margin:0 auto;padding:14px 24px;
-      display:flex;align-items:center;gap:16px}
-    .topbar .marca{font-size:18px;flex:none}
-    .topbar-risco{width:1px;align-self:stretch;background:var(--line);flex:none}
-    .topbar-txt{min-width:0;flex:1}
-    .topbar h1{font-family:var(--fonte-titulo);font-size:1rem;
-      font-variation-settings:'wght' 620;letter-spacing:-.01em;line-height:1.25}
-    .topbar .sub{font-size:.8rem;color:var(--muted);overflow:hidden;
-      text-overflow:ellipsis;white-space:nowrap}
-    .topbar .actions{flex:none;display:flex;gap:8px;align-items:center}
-    .topbar .actions a.btn-ghost{text-decoration:none;display:inline-flex;align-items:center}
-
-    .preview-banner{background:var(--warn-soft);border:1px solid var(--linha-forte);color:var(--texto-2);border-radius:var(--raio-card);padding:12px 18px;margin:0 0 4px;font-size:.86rem;line-height:1.45}
-    .preview-banner strong{color:var(--coral);font-variation-settings:'wght' 700}
-
-    /* ---------- coluna de conteudo ---------- */
-    .wrap{display:flex;flex-direction:column;gap:20px;
-      max-width:1040px;margin:0 auto;padding:24px 24px 80px}
-    /* a faixa de abas rola no toque sem cortar o pill do foco; a barra de
-       rolagem some porque o corte lateral ja diz que ha mais coisa */
-    .tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-      align-self:flex-start;max-width:100%}
-    .tabs::-webkit-scrollbar{display:none}
-    .tab-panel{display:none}
-    .tab-panel.active{display:flex;flex-direction:column;gap:12px}
-
-    /* ---------- linha de item ----------
-       Grade de tres faixas: identidade (cresce), estado, acao. No toque vira
-       coluna e a acao ocupa a largura, porque alvo de 44px encostado no canto
-       direito e o erro que mais irrita no celular. */
-    .rows{display:flex;flex-direction:column;gap:10px}
-    .row{background:var(--surface);border:1px solid var(--line);border-radius:var(--raio-card);
-      padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-      transition:border-color .16s,background .16s}
-    .row:hover{border-color:var(--cor-borda-ativa);background:var(--surface-2)}
-    .row .grow{flex:1;min-width:180px;display:flex;flex-direction:column;gap:3px}
-    .row .t{font-variation-settings:'wght' 620;font-size:.96rem;line-height:1.35}
-    .row .meta{font-size:.79rem;color:var(--muted);line-height:1.4}
-    /* dinheiro em Archivo tabular: coluna de valor nao "danca" entre linhas */
-    .row .meta b{font-family:var(--fonte-titulo);font-variation-settings:'wght' 620;
-      font-variant-numeric:tabular-nums;color:var(--texto-2);font-weight:400}
-    .btn-sm{padding:7px 14px;font-size:.8rem}
-
-    .badge{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;font-variation-settings:'wght' 700;padding:4px 11px;border-radius:var(--raio-etiqueta);white-space:nowrap}
-    .badge.rascunho,.badge.pendente{background:var(--cor-feedback-neutro);color:var(--cor-texto-primario)}
-    .badge.enviado{background:rgba(91,124,253,.14);color:var(--cor-feedback-info)}
-    .badge.aprovado,.badge.pago,.badge.respondido{background:var(--cor-feedback-sucesso);color:var(--cor-texto-inverso)}
-    /* Coral como texto so a partir de 24px: fundo Coral a 14%, texto Rosa */
-    .badge.recusado,.badge.aberto{background:rgba(253,68,0,.14);color:var(--cor-texto-primario)}
-
-    /* ---------- vazio ----------
-       Caixa com a mesma borda dos itens: sem ela o texto solto no fundo
-       parecia tela quebrada, nao aba sem conteudo. */
-    .empty{display:flex;flex-direction:column;align-items:center;gap:6px;
-      text-align:center;padding:52px 24px;color:var(--muted);font-size:.9rem;
-      background:var(--surface);border:1px solid var(--line);border-radius:var(--raio-painel)}
-    .empty .ic{font-size:1.9rem;opacity:.45;margin-bottom:6px}
-    .empty b{display:block;color:var(--ink);font-family:var(--fonte-titulo);
-      font-size:1.05rem;font-variation-settings:'wght' 620;font-weight:400}
-
-    /* ---------- aba Marca ----------
-       O hero mostra a marca do CLIENTE no fundo dela mesma; centralizar aqui
-       e sobre a arte dele, nao sobre a nossa assinatura. */
-    .marca-hero{padding:44px 32px;border-radius:var(--raio-painel);text-align:center;border:1px solid var(--line)}
-    .marca-hero img{max-width:190px;max-height:150px;margin:0 auto 18px;display:block}
-    .marca-hero .nm{font-family:var(--fonte-titulo);font-variation-settings:'wght' 620;
-      font-size:1.1rem;font-weight:400;letter-spacing:-.01em}
-    .zip-cta{display:flex;justify-content:space-between;align-items:center;gap:16px;
-      background:var(--brand-soft);border:1px solid var(--cor-borda-ativa);
-      border-radius:var(--raio-card);padding:18px 20px;flex-wrap:wrap}
-    .zip-cta strong{display:block;font-family:var(--fonte-titulo);font-size:1rem;
-      font-variation-settings:'wght' 620;font-weight:400}
-    .zip-cta .meta{font-size:.82rem;color:var(--texto-2);margin-top:2px}
-
-    @media (max-width:720px){
-      .topbar-in{padding:12px 16px;gap:12px}
-      .topbar .marca{font-size:16px}
-      .topbar-risco{display:none}
-      .wrap{padding:16px 16px 80px;gap:16px}
-      .row{padding:14px 16px}
-      /* acao de largura cheia: alvo de 44px no canto do polegar */
-      .row .btn,.row .btn-sm,.row a.btn{width:100%;justify-content:center}
-      .row .badge{align-self:flex-start}
-      .zip-cta .btn{width:100%;justify-content:center}
-    }
-
-    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--cor-acento-primario);color:var(--cor-texto-sobre-acento);padding:12px 22px;border-radius:var(--raio-controle);font-size:.88rem;opacity:0;transition:opacity .25s;pointer-events:none}
-    .toast.show{opacity:1}
-
-    .pend-editor{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:2px}
-    .sug-input,.sug-obs{border:1px solid var(--line-field,var(--line));border-radius:var(--raio-controle);padding:8px 10px;font-family:var(--font);font-size:.86rem;background:var(--surface);color:var(--ink)}
-    .sug-input{width:120px}
-    .sug-obs{flex:1;min-width:160px}
-
-    /* ---------- entrada no portal (KV aprovado) ----------
-       Mesma composicao da tela de acesso do /admin (app/src/app.css, .acesso*):
-       no toque uma coluna com a assinatura em cima e o formulario perto do
-       topo, porque o teclado virtual come a metade de baixo; a partir de 900
-       a tela divide em identidade a esquerda e formulario a direita. Nao usa
-       as classes .login/.login-box do admin.css de proposito — aquela regra
-       e o card antigo com wordmark de degrade, que era justamente o que saiu
-       daqui. */
-    .acesso{display:grid;grid-template-columns:minmax(0,1fr);min-height:100dvh;
-      position:relative;z-index:1;background:var(--cor-fundo-primario)}
-    .acesso-identidade{display:none}
-    .acesso-painel{display:flex;align-items:flex-start;justify-content:center;
-      padding:40px 20px 64px}
-    .acesso-caixa{width:100%;max-width:400px}
-    .acesso-marca-toque{margin-bottom:40px}
-    .etiqueta-acento{display:block;font-size:11px;font-variation-settings:'wght' 700;
-      letter-spacing:.2em;text-transform:uppercase;color:var(--cor-texto-acento)}
-    .acesso-titulo{font-family:var(--fonte-titulo);font-size:clamp(26px,5vw,34px);
-      font-variation-settings:'wght' 620;letter-spacing:-.02em;line-height:1.1;
-      margin:8px 0}
-    .acesso-sub{font-size:.92rem;color:var(--cor-texto-secundario)}
-    .acesso-cliente{margin-top:10px;font-size:.92rem;font-variation-settings:'wght' 620;
-      color:var(--cor-texto-acento)}
-    .acesso-caixa form{margin-top:24px;display:flex;flex-direction:column;gap:16px}
-    .acesso-campo{display:flex;flex-direction:column;gap:8px}
-    .acesso-campo label{font-size:12px;font-variation-settings:'wght' 620;
-      letter-spacing:.08em;text-transform:uppercase;color:var(--cor-texto-fraco)}
-    .acesso-senha{position:relative;display:flex}
-    .acesso-senha input{width:100%;background:var(--cor-fundo-primario);
-      border:1px solid var(--line-field);border-radius:var(--raio-controle);
-      color:var(--ink);font-family:var(--font);font-size:16px;padding:14px 96px 14px 16px;
-      outline:none;transition:border-color .18s,box-shadow .18s}
-    .acesso-senha input::placeholder{color:var(--cor-texto-fraco)}
-    .acesso-senha input:focus{border-color:var(--cor-borda-ativa);box-shadow:0 0 0 3px var(--ring)}
-    /* rotulo escrito em vez de icone de olho: o sprite autoral nao tem o glifo,
-       e simbolo ambiguo e pior que a palavra */
-    .acesso-olho{position:absolute;right:4px;top:50%;translate:0 -50%;
-      display:flex;align-items:center;justify-content:center;min-width:76px;
-      height:44px;padding:0 12px;background:none;border:0;border-radius:var(--raio-controle);
-      font-family:var(--font);font-size:12px;font-variation-settings:'wght' 700;
-      letter-spacing:.08em;text-transform:uppercase;color:var(--cor-texto-fraco);
-      cursor:pointer;transition:color .16s}
-    .acesso-olho:hover,.acesso-olho[aria-pressed='true']{color:var(--cor-texto-acento)}
-    .acesso-enviar{width:100%;min-height:48px;font-size:.95rem}
-    /* erro: fundo Coral a 12% + texto, nunca a cor sozinha */
-    .acesso-erro{align-items:flex-start;gap:8px;padding:12px 16px;
-      border-radius:var(--raio-controle);background:var(--bad-soft);color:var(--coral);
-      font-size:13px;line-height:1.45;font-variation-settings:'wght' 620;display:none}
-    .acesso-erro:not(:empty){display:flex}
-    .acesso-ajuda{margin-top:24px;font-size:13px;line-height:1.55;color:var(--cor-texto-fraco)}
-    .acesso-ajuda a{color:var(--cor-texto-acento);font-variation-settings:'wght' 620}
-
-    @media (min-width:900px){
-      .acesso{grid-template-columns:1.05fr 1fr}
-      .acesso-identidade{position:relative;overflow:hidden;display:flex;
-        flex-direction:column;justify-content:space-between;padding:64px 64px 40px;
-        background:var(--cor-fundo-secundario);border-right:1px solid var(--cor-borda-padrao)}
-      .acesso-identidade .marca{font-size:clamp(34px,3.4vw,46px)}
-      .acesso-identidade-corpo{position:relative;z-index:1;max-width:26ch}
-      .acesso-conceito{margin-top:24px;font-size:19px;line-height:1.45;
-        color:var(--cor-texto-secundario)}
-      .acesso-rodape{position:relative;z-index:1;font-size:13px;color:var(--cor-texto-fraco)}
-      /* grafismo do KV: quatro blocos da paleta, canto reto, sem degrade */
-      .acesso-grafismo{position:absolute;right:-40px;top:12%;z-index:0;display:grid;
-        grid-template-columns:repeat(2,84px);gap:12px;transform:rotate(-8deg);opacity:.9}
-      .acesso-grafismo i{display:block;height:84px;border-radius:0}
-      .acesso-grafismo i:nth-child(1){background:var(--roxo)}
-      .acesso-grafismo i:nth-child(2){background:var(--lima);height:36px;align-self:end}
-      .acesso-grafismo i:nth-child(3){background:none;border:2px solid var(--lilas);height:36px}
-      .acesso-grafismo i:nth-child(4){background:var(--coral)}
-      .acesso-painel{align-items:center;padding:64px}
-      .acesso-marca-toque{display:none}
-      .acesso-caixa{max-width:380px}
-    }
-    @media (min-width:1280px){
-      .acesso-grafismo{grid-template-columns:repeat(2,120px);right:-30px}
-      .acesso-grafismo i{height:120px}
-      .acesso-grafismo i:nth-child(2),.acesso-grafismo i:nth-child(3){height:52px}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Área do cliente — eloi studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../manual-eloi/marca.css">
+<link rel="stylesheet" href="../site.css">
+<style>
+.pt{padding:clamp(56px,10vh,120px) var(--m) 120px;max-width:1200px}
+.pt h1{font-variation-settings:"wdth" 72,"wght" 700;font-size:clamp(52px,9vw,128px);line-height:.92;color:var(--ultramar);margin:0 0 32px}
+.pt h2{font-variation-settings:"wdth" 72,"wght" 700;font-size:clamp(32px,4.4vw,56px);line-height:1;color:var(--ultramar);margin:0 0 28px}
+.pt .intro{font-size:clamp(20px,2.3vw,28px);line-height:1.35;max-width:34ch;margin:0 0 88px}
+.pt .ponto{width:.17em;height:.17em}
+[hidden]{display:none!important}
+/* login */
+.campo{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;max-width:640px}
+.campo label{flex:1 1 280px;display:grid;gap:10px;font-weight:600;font-size:16px}
+.campo input{height:56px;padding:0 20px;border:3px solid var(--noite);border-radius:12px;background:#fff;color:var(--noite);font:inherit;font-size:19px;letter-spacing:.04em;text-transform:uppercase}
+.campo input:focus{outline:3px solid var(--sol);outline-offset:3px}
+button.bt-lk{background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer}
+.erro{color:#B3261E;font-weight:600;min-height:1.6em;margin:16px 0 0}
+.ajuda{margin:64px 0 0;font-size:16px}
+/* listas: linha da marca no topo, sem cartões */
+.fez{list-style:none;padding:0;margin:0 0 96px;max-width:62ch;font-size:19px;line-height:1.45}
+.fez li{padding:16px 0;border-top:3px solid var(--noite)}
+.links{list-style:none;padding:0;margin:0}
+.links a{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:center;padding:28px 0;border-top:3px solid var(--ultramar);text-decoration:none}
+.links li:last-child a{border-bottom:3px solid var(--ultramar)}
+.links b{font-variation-settings:"wdth" 72,"wght" 700;font-size:clamp(30px,3.6vw,48px);line-height:1;color:var(--ultramar)}
+.links span{grid-column:1;font-size:17px}
+.links svg{grid-row:1/3;grid-column:2;width:32px;height:32px;color:var(--ultramar);transition:transform .35s var(--mola)}
+.links a:hover svg,.links a:focus-visible svg{transform:translateX(6px)}
+.links a:focus-visible{outline:3px solid var(--sol);outline-offset:4px;border-radius:4px}
+/* marca */
+.vitrine-marca{border-radius:20px;display:grid;place-items:center;padding:clamp(48px,9vw,120px) 8%;margin:0 0 32px}
+.vitrine-marca img{width:min(560px,100%);height:auto}
+.baixar{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 112px}
+.var{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 5vw;padding:40px 0;border-top:3px solid var(--noite);align-items:center}
+.var:last-child{border-bottom:3px solid var(--noite);margin-bottom:112px}
+.var h3{font-variation-settings:"wdth" 72,"wght" 700;font-size:32px;line-height:1;margin:0 0 20px}
+.var .prev{border-radius:16px;aspect-ratio:16/9;display:grid;place-items:center;padding:8%;transition:background-color .3s}
+.var .prev img{max-width:100%;max-height:100%;object-fit:contain}
+.tons{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.tons button{width:44px;height:44px;border-radius:50%;border:3px solid var(--areia);box-shadow:0 0 0 1px #06072733;cursor:pointer;padding:0}
+.tons button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--noite)}
+.tons button:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.baixa{display:flex;gap:24px}
+.paleta{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px 20px;list-style:none;padding:0;margin:0 0 112px}
+.paleta button{all:unset;cursor:pointer;display:grid;gap:10px;font-size:16px}
+.paleta i{display:block;aspect-ratio:1;border-radius:50%}
+.paleta b{font-weight:700}
+.paleta button:focus-visible{outline:3px solid var(--sol);outline-offset:4px;border-radius:8px}
+.fontes{list-style:none;padding:0;margin:0}
+.fontes li{padding:28px 0;border-top:3px solid var(--noite);display:grid;gap:6px}
+.fontes b{font-variation-settings:"wdth" 72,"wght" 700;font-size:32px;line-height:1}
+.fontes .lic{font-size:15px;max-width:60ch}
+.rodape{margin-top:112px;font-size:16px}
+.aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--noite);color:var(--areia);padding:14px 22px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.aviso.on{opacity:1}
+@media (max-width:760px){.var{grid-template-columns:1fr}.links svg{width:26px;height:26px}}
+</style>
 </head>
 <body>
-<!-- LOGIN -->
-<main class="acesso" id="loginView">
-  <section class="acesso-identidade">
-    <span class="acesso-grafismo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <div class="acesso-identidade-corpo">
-      <span class="marca"><b>ELOI</b><i>Studio</i></span>
-      <p class="acesso-conceito">Seus arquivos, orçamentos e entregas
-        <br>no mesmo lugar.</p>
-    </div>
-    <p class="acesso-rodape">Acesso pessoal do cliente. A senha vem do estúdio.</p>
-  </section>
+<div class="abertura" aria-hidden="true"></div>
+<header class="topo">
+  <a class="assina" href="../" aria-label="eloi studio, voltar ao site"><span class="eloi"></span><span class="studio">studio</span></a>
+  <nav><button class="bt-lk" id="sair" type="button" hidden><span>Sair</span></button></nav>
+</header>
 
-  <section class="acesso-painel">
-    <div class="acesso-caixa">
-      <div class="acesso-marca-toque"><span class="marca"><b>ELOI</b><i>Studio</i></span></div>
-
-      <span class="etiqueta-acento">Portal do cliente</span>
-      <h1 class="acesso-titulo" id="loginTitulo">Entrar no portal</h1>
-      <p class="acesso-sub">Use a senha que você recebeu do estúdio.</p>
-      <p class="acesso-cliente" id="loginCliente" style="display:none"></p>
-
-      <form onsubmit="event.preventDefault();entrar()" novalidate>
-        <div class="acesso-campo">
-          <label for="pw">Senha</label>
-          <div class="acesso-senha">
-            <input type="password" id="pw" placeholder="HC2T-eloi-cliente-2026"
-              autocomplete="current-password" enterkeyhint="go" aria-describedby="err">
-            <button type="button" class="acesso-olho" id="verSenha" aria-pressed="false">Mostrar</button>
-          </div>
-        </div>
-        <p class="acesso-erro" id="err" role="alert"></p>
-        <button type="submit" class="btn acesso-enviar">Entrar</button>
-      </form>
-
-      <p class="acesso-ajuda">Sem senha? Fale com o estúdio:
-        <a href="https://wa.me/5584991150600" target="_blank" rel="noopener">WhatsApp</a>
-        ou <a href="mailto:contato@eloidesign.com.br">contato@eloidesign.com.br</a>.</p>
-    </div>
-  </section>
+<main class="pt" id="entrar">
+  <h1>Área do cliente</h1>
+  <form id="form" class="campo" novalidate>
+    <label>Sua senha<input id="senha" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required></label>
+    <button class="bt" type="submit">Entrar<svg class="bt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12H14M9.6 6.6 15 12 9.6 17.4"/><circle cx="20.2" cy="12" r="3" fill="var(--sol)" stroke="none"/></svg></button>
+  </form>
+  <p class="erro" id="erro" role="alert"></p>
+  <p class="ajuda">Sem senha? Peça pelo <a href="https://wa.me/5584991150600">WhatsApp</a> ou em <a href="mailto:contato@eloidesign.com.br">contato@eloidesign.com.br</a>.</p>
 </main>
 
-<!-- PORTAL -->
-<div class="hidden" id="portalView">
-  <header class="topbar">
-    <div class="topbar-in">
-      <span class="marca"><b>ELOI</b><i>Studio</i></span>
-      <span class="topbar-risco" aria-hidden="true"></span>
-      <div class="topbar-txt">
-        <h1>Portal do cliente</h1>
-        <div class="sub" id="clienteNome"></div>
-      </div>
-      <div class="actions"><a class="btn-ghost hidden" id="verProjeto" target="_blank" rel="noopener">Ver meu projeto</a><button class="btn-ghost" onclick="sair()">Sair</button></div>
-    </div>
-  </header>
+<main class="pt" id="painel" hidden></main>
+<p class="aviso" id="aviso" role="status"></p>
 
-  <div class="wrap">
-    <div class="preview-banner hidden" id="previewBanner">
-      👁 <strong>Modo preview</strong> — você está vendo este portal como <span id="previewNome"></span>. O cliente não vê esta faixa.
-    </div>
-
-    <div class="tabs" role="tablist" aria-label="Áreas do portal">
-      <button class="tab-btn tab active" data-tab="marca" role="tab" aria-selected="true">Marca</button>
-      <button class="tab-btn tab" data-tab="arquivos" role="tab" aria-selected="false">Arquivos</button>
-      <button class="tab-btn tab" data-tab="nf" role="tab" aria-selected="false">Notas fiscais</button>
-      <button class="tab-btn tab" data-tab="orc" role="tab" aria-selected="false">Orçamentos</button>
-      <button class="tab-btn tab" data-tab="briefing" role="tab" aria-selected="false">Briefing</button>
-      <button class="tab-btn tab" data-tab="pendencias" role="tab" aria-selected="false">Pendências</button>
-    </div>
-
-    <div class="tab-panel active" id="tab-marca" role="tabpanel"></div>
-    <div class="tab-panel" id="tab-arquivos" role="tabpanel"></div>
-    <div class="tab-panel" id="tab-nf" role="tabpanel"></div>
-    <div class="tab-panel" id="tab-orc" role="tabpanel"></div>
-    <div class="tab-panel" id="tab-briefing" role="tabpanel"></div>
-    <div class="tab-panel" id="tab-pendencias" role="tabpanel"></div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
+<script src="../projetos-cliente.js"></script>
 <script>
-const FN = 'https://hisechdcsmekbjctiijl.supabase.co/functions/v1/portal-cliente';
-const PT_KEY = 'eloi_portal_token';
-let CLIENTE = {}, SERVICOS = [], ORCAMENTOS = [], BRIEFINGS = [];
+const FN='https://hisechdcsmekbjctiijl.supabase.co/functions/v1/portal-cliente',CHAVE='eloi-portal';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const SETA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12H19M14.6 6.6 20 12l-5.4 5.4"/></svg>';
+const BAIXA='<svg class="bt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.6 9.6 12 15l5.4-5.4M4 20.5h16"/></svg>';
+async function chama(action,extra={}){
+  const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,token:sessionStorage.getItem(CHAVE),...extra})});
+  const d=await r.json().catch(()=>({}));
+  if(r.status===401&&action!=='login'){sair();throw new Error('sessão')}
+  if(!r.ok)throw new Error(d.error||'erro');return d}
+function aviso(t){const a=$('aviso');a.textContent=t;a.classList.add('on');clearTimeout(a._t);a._t=setTimeout(()=>a.classList.remove('on'),2200)}
+function sair(){const t=sessionStorage.getItem(CHAVE);sessionStorage.removeItem(CHAVE);if(t)fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout',token:t})}).catch(()=>{});
+  $('painel').hidden=true;$('painel').innerHTML='';$('sair').hidden=true;$('entrar').hidden=false;$('senha').value=''}
+$('sair').onclick=sair;
 
-function token(){ return sessionStorage.getItem(PT_KEY); }
-// ?next= só aceita caminho interno (começa com "/" e não "//") — evita open-redirect
-function nextParam(){
-  const n = new URLSearchParams(location.search).get('next');
-  return (n && /^\/(?!\/)/.test(n)) ? n : null;
-}
-function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-function brl(n){ return 'R$ ' + (Number(n)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
-function fmtDate(s){ return s ? new Date(s).toLocaleDateString('pt-BR') : '—'; }
-function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+$('form').onsubmit=async e=>{e.preventDefault();const s=$('senha').value.trim(),b=e.submitter||e.target.querySelector('button');
+  if(!s){$('erro').textContent='Digite a sua senha.';return}
+  $('erro').textContent='';b.disabled=true;
+  try{const d=await chama('login',{senha:s});sessionStorage.setItem(CHAVE,d.token);await abrePainel()}
+  catch(err){$('erro').textContent=/invalida/.test(err.message)?'Senha não confere. Confira as letras e os números e tente de novo.':/tentativas/.test(err.message)?'Muitas tentativas. Espere 15 minutos e tente de novo.':'Não deu para entrar agora. Tente de novo em instantes.'}
+  finally{b.disabled=false}};
 
-// mostrar/ocultar senha: a do portal e colada de um e-mail, longa demais pra
-// conferir no escuro. Rotulo escrito em vez de icone de olho — o sprite
-// autoral nao tem o glifo.
-const campoSenha = document.getElementById('pw');
-const botaoVerSenha = document.getElementById('verSenha');
-botaoVerSenha.addEventListener('click', () => {
-  const visivel = campoSenha.type === 'text';
-  campoSenha.type = visivel ? 'password' : 'text';
-  botaoVerSenha.textContent = visivel ? 'Mostrar' : 'Ocultar';
-  botaoVerSenha.setAttribute('aria-pressed', String(!visivel));
-  campoSenha.focus();
-});
+async function abrePainel(){
+  const {cliente:c}=await chama('me');
+  const chave=(()=>{try{return new URL(c.projeto_link).searchParams.get('p')}catch(_){return null}})();
+  const proj=chave&&P[chave];
+  const nome=proj?proj.nome:c.nome;
+  let corpo='';
+  if(c.marca_slug&&c.marca_publicada)corpo=await blocoMarca();
+  else if(proj)corpo=blocoProjeto(proj);
+  else corpo='<p class="intro">Quando o seu projeto tiver material para ver ou baixar, ele aparece aqui.</p>';
+  $('painel').innerHTML=`<h1>Olá, ${esc(nome.split(" ").slice(0,-1).join(" "))} <span style="white-space:nowrap">${esc(nome.split(" ").pop())}<span class="ponto"></span></span></h1>${corpo}
+    <p class="rodape">Dúvidas ou ajustes: <a href="mailto:contato@eloidesign.com.br">contato@eloidesign.com.br</a></p>`;
+  ligaMarca();
+  $('entrar').hidden=true;$('painel').hidden=false;$('sair').hidden=false;scrollTo(0,0)}
 
-function mostrarLogin(){ document.getElementById('portalView').classList.add('hidden'); document.getElementById('loginView').classList.remove('hidden'); }
-function mostrarConteudo(){ document.getElementById('loginView').classList.add('hidden'); document.getElementById('portalView').classList.remove('hidden'); }
+function blocoProjeto(p){
+  return `<p class="intro">${esc(p.abre)}</p>
+  <h2>O que fiz</h2><ul class="fez">${p.fez.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <h2>Veja o projeto</h2><ul class="links">${p.links.map(l=>`<li><a href="${esc(l[2])}" target="_blank" rel="noopener"><b>${esc(l[0])}</b><span>${esc(l[1])}</span>${SETA}</a></li>`).join('')}</ul>`}
 
-async function callPortal(action, payload){
-  const r = await fetch(FN, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ action, token: token(), ...(payload||{}) }) });
-  const d = await r.json().catch(()=>({}));
-  if (r.status === 401) { sessionStorage.removeItem(PT_KEY); mostrarLogin(); throw new Error('sessão expirada'); }
-  if (d && d.error) throw new Error(d.error);
-  return d;
-}
+let M,U;
+async function blocoMarca(){
+  const d=await chama('marca.manifest');M=d.manifest;U=d.urls||{};
+  if(!M)return '<p class="intro">Seus arquivos de marca ainda estão sendo preparados.</p>';
+  const esc1=M.paleta.find(x=>!x.claro)||M.paleta[0],clara=M.paleta.find(x=>x.claro)||M.paleta[0];
+  const comp=M.variacoes.find(v=>v.id==='completa')||M.variacoes[0],capa=U[comp.arquivos[clara.hex]?.svg];
+  const zip=U[`${M.slug}-marca-completa.zip`],pdf=M.apresentacao&&U[M.apresentacao.arquivo];
+  return `<p class="intro">Sua marca está pronta. Baixe tudo de uma vez ou escolha a versão e a cor de cada arquivo.</p>
+  <div class="vitrine-marca" style="background:${esc(esc1.hex)}">${capa?`<img src="${esc(capa)}" alt="${esc(M.marca)}">`:''}</div>
+  <div class="baixar">${zip?`<a class="bt" href="${esc(zip)}&download=">Baixar a marca completa${BAIXA.replace('</svg>','<circle cx="20.2" cy="4" r="3" fill="var(--sol)" stroke="none"/></svg>')}</a>`:''}
+    ${pdf?`<a class="bt bt-contorno" href="${esc(pdf)}" target="_blank" rel="noopener">Apresentação da marca (PDF)${BAIXA}</a>`:''}</div>
+  <h2>Versões da logo</h2><div class="vars">
+  ${M.variacoes.map((v,i)=>`<div class="var" data-v="${i}" role="group" aria-label="${esc(v.nome)}"><div>
+    <h3>${esc(v.nome)}</h3>
+    <div class="tons" role="group" aria-label="Cor">${Object.keys(v.arquivos).map(hex=>{const c=M.paleta.find(x=>x.hex===hex);return `<button type="button" data-hex="${esc(hex)}" style="background:${esc(hex)}" aria-label="${esc(c?c.nome:hex)}"></button>`}).join('')}</div>
+    <div class="baixa"><a class="bt-lk" data-f="svg" download><span>SVG</span></a><a class="bt-lk" data-f="png" download><span>PNG</span></a></div>
+  </div><div class="prev"><img alt=""></div></div>`).join('')}</div>
+  <h2>Paleta</h2><ul class="paleta">${M.paleta.map(c=>`<li><button type="button" data-copia="${esc(c.hex)}"><i style="background:${esc(c.hex)}"></i><b>${esc(c.nome)}</b>${esc(c.hex)}</button></li>`).join('')}</ul>
+  <h2>Fontes</h2><ul class="fontes">${(M.tipografia||[]).map(t=>`<li><b>${esc(t.nome)}</b><span>${esc(t.papel)}</span><span class="lic">${esc(t.licenca)}</span>${t.link?`<a class="bt-lk" href="${esc(t.link)}" target="_blank" rel="noopener"><span>${esc(t.acao||'Ver a fonte')}</span></a>`:''}</li>`).join('')}</ul>`}
 
-async function entrar(){
-  const pw = document.getElementById('pw').value.trim();
-  const err = document.getElementById('err');
-  const enviar = document.querySelector('.acesso-enviar');
-  if (!pw) { err.textContent = 'Cole sua senha.'; document.getElementById('pw').focus(); return; }
-  // "Verificando" vive no botão, não na caixa de erro: aquela caixa é Coral, e
-  // pintar espera de vermelho diz a coisa errada.
-  err.textContent = '';
-  enviar.disabled = true;
-  enviar.textContent = 'Verificando…';
-  try {
-    const r = await fetch(FN, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ action:'login', senha: pw }) });
-    const d = await r.json().catch(()=>({}));
-    if (!r.ok || !d.token) throw new Error();
-    sessionStorage.setItem(PT_KEY, d.token);
-    const nxt = nextParam();
-    if (nxt) { location.href = nxt; return; }   // volta pra página que pediu login
-    mostrarConteudo();
-    await carregarDados();
-  } catch (e) {
-    // ponytail: erro genérico pra qualquer falha (senha errada, prefixo inexistente,
-    // rate-limit, rede) — pedido explícito do contrato, não vaza qual caso é
-    err.textContent = 'Senha incorreta.';
-    document.getElementById('pw').focus();
-  } finally {
-    enviar.disabled = false;
-    enviar.textContent = 'Entrar';
-  }
-}
+function ligaMarca(){
+  if(!M)return;
+  document.querySelectorAll('.var').forEach(sec=>{const v=M.variacoes[sec.dataset.v],bts=sec.querySelectorAll('.tons button');
+    const pega=hex=>{const a=v.arquivos[hex],c=M.paleta.find(x=>x.hex===hex),fundo=c&&c.claro?(M.paleta.find(x=>!x.claro)||{}).hex:'#fff';
+      bts.forEach(b=>b.setAttribute('aria-pressed',b.dataset.hex===hex));
+      sec.querySelector('.prev').style.background=fundo;sec.querySelector('.prev img').src=U[a.preview]||U[a.png]||'';sec.querySelector('.prev img').alt=`${v.nome} em ${c?c.nome:hex}`;
+      sec.querySelectorAll('[data-f]').forEach(l=>{const u=U[a[l.dataset.f]];if(u)l.href=u+'&download=';else l.removeAttribute('href')})};
+    bts.forEach(b=>b.onclick=()=>pega(b.dataset.hex));pega(bts[0].dataset.hex)});
+  document.querySelectorAll('[data-copia]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copia).then(()=>aviso(b.dataset.copia+' copiado')))}
 
-function sair(){
-  callPortal('logout').catch(()=>{});
-  sessionStorage.removeItem(PT_KEY);
-  location.reload();
-}
-
-async function carregarDados(){
-  try {
-    const [me, sv, oc, br] = await Promise.all([
-      callPortal('me'),
-      callPortal('servicos.list'),
-      callPortal('orcamentos.list'),
-      callPortal('briefings.list'),
-    ]);
-    CLIENTE = me.cliente || {};
-    SERVICOS = sv.servicos || [];
-    ORCAMENTOS = oc.orcamentos || [];
-    BRIEFINGS = br.briefings || [];
-    document.getElementById('clienteNome').textContent = CLIENTE.nome || '';
-    const vp = document.getElementById('verProjeto');
-    if (/^https:\/\/www\.eloidesign\.com\.br\//.test(CLIENTE.projeto_link || '')) { vp.href = CLIENTE.projeto_link; vp.classList.remove('hidden'); }
-    renderNF(); renderOrc(); renderBriefing(); renderPendencias();
-    renderMarca(); renderArquivos();
-  } catch (e) { /* 401 já trocou pra tela de login dentro de callPortal */ }
-}
-
-// ── MARCA (só a porta de entrada; a tela real é /entregas-marca/<slug>/) ──
-// Esta aba NÃO replica paleta/variações/downloads de propósito: a página completa
-// é a fonte única. Duas telas com o mesmo conteúdo divergiam com o tempo, e o
-// cliente tinha que atravessar a de cá pra chegar na de lá. Quem recebe o link
-// direto nem passa por aqui (gate.js manda pro /portal/?next=, e o login devolve
-// ele pra página completa). Esta aba serve quem entrou por /portal/ e quer achar
-// a marca. Segue atrás do login como perímetro de UX — arte-final aprovada não é
-// dado sensível; NF/CPF continuam por signed URL.
-async function renderMarca(){
-  const el = document.getElementById('tab-marca');
-  const slug = CLIENTE.marca_slug;
-  if (!slug || !CLIENTE.marca_publicada) {
-    el.innerHTML = '<div class="empty"><div class="ic">🎨</div><b>Marca em produção</b>Quando os arquivos forem publicados, eles aparecem aqui.</div>';
-    return;
-  }
-  const base = `/entregas-marca/${encodeURIComponent(slug)}`;
-  try {
-    const m = await fetch(`${base}/manifest.json`).then(r => { if (!r.ok) throw new Error('404'); return r.json(); });
-    const completa = m.variacoes.find(v => v.id === 'completa') || m.variacoes[0];
-    const escuros = m.paleta.filter(c => !c.claro), claros = m.paleta.filter(c => c.claro);
-    const heroBg = (escuros[0] || m.paleta[0]).hex;                    // fundo escuro
-    const heroCor = (claros[0] || m.paleta[0]).hex;                    // logo claro por cima (visível)
-    const heroPath = completa?.arquivos[heroCor]?.svg;
-    el.innerHTML = `
-      <div class="marca-hero card-base" style="background:${heroBg};color:var(--cor-texto-sobre-acento)">
-        ${heroPath ? `<img src="${base}/${heroPath}" alt="${esc(m.marca || '')}">` : ''}
-        <div class="nm">${esc(m.marca || '')}</div>
-      </div>
-      <div class="zip-cta">
-        <div><strong>Sua marca está pronta</strong><div class="meta">Todas as variações e cores, paleta, SVG + PNG e apresentação</div></div>
-        <a class="btn" href="${base}/">Abrir marca ↗</a>
-      </div>`;
-  } catch (e) {
-    el.innerHTML = '<div class="empty"><div class="ic">🎨</div>Seus arquivos de marca ainda não foram publicados.</div>';
-  }
-}
-
-// ── ARQUIVOS (projeto / apresentação / fonte) ──
-const CAT_LABEL_PORTAL = { arquivo: 'Arquivo do projeto', apresentacao: 'Apresentação', fonte: 'Fonte' };
-async function renderArquivos(){
-  const el = document.getElementById('tab-arquivos');
-  try {
-    const d = await callPortal('materiais.list');
-    const materiais = d.materiais || [];
-    const linhas = materiais.map(m => `
-      <div class="row">
-        <div class="grow"><div class="t">${esc(m.titulo)}</div><div class="meta">${esc(CAT_LABEL_PORTAL[m.categoria] || m.categoria)}</div></div>
-        <button class="btn btn-sm" onclick="baixarEntrega('${esc(m.path)}')">Baixar</button>
-      </div>`);
-    el.innerHTML = linhas.length ? '<div class="rows">' + linhas.join('') + '</div>' : '<div class="empty"><div class="ic">📁</div><b>Nenhum arquivo ainda</b>Projetos, apresentações e fontes entregues ficam nesta aba.</div>';
-  } catch (e) {
-    el.innerHTML = '<div class="empty"><div class="ic">📁</div>Nenhum arquivo disponível ainda.</div>';
-  }
-}
-async function baixarEntrega(path){
-  try { const d = await callPortal('entregas.view_url', { path }); if (d.url) window.open(d.url, '_blank', 'noopener'); }
-  catch (e) { toast('Erro ao abrir arquivo.'); }
-}
-
-// ── NOTAS FISCAIS ──
-const NF_STATUS = { em_execucao:'Em execução', concluida:'Concluída' };
-function renderNF(){
-  const el = document.getElementById('tab-nf');
-  if (!SERVICOS.length) { el.innerHTML = '<div class="empty"><div class="ic">🧾</div><b>Nenhum serviço registrado</b>Cada serviço entra aqui com valor, situação e nota fiscal.</div>'; return; }
-  el.innerHTML = '<div class="rows">' + SERVICOS.map(s => `
-    <div class="row">
-      <div class="grow">
-        <div class="t">${esc(s.descricao)}</div>
-        <div class="meta"><b>${brl((s.valor_cents||0)/100)}</b> · ${esc(NF_STATUS[s.status_execucao] || s.status_execucao)}${s.data_pagamento ? ' · ' + fmtDate(s.data_pagamento) : ''}</div>
-      </div>
-      <span class="badge ${s.pago ? 'pago' : 'aberto'}">${s.pago ? 'Pago' : 'Em aberto'}</span>
-      ${s.tem_nf ? `<button class="btn btn-sm" onclick="verNF('${s.id}')">Ver nota fiscal</button>` : ''}
-    </div>`).join('') + '</div>';
-}
-async function verNF(servico_id){
-  try {
-    const d = await callPortal('nf.view_url', { servico_id });
-    if (d.url) window.open(d.url, '_blank', 'noopener');
-  } catch (e) { toast('Erro ao abrir nota fiscal.'); }
-}
-
-// ── ORÇAMENTOS ──
-const ORC_STATUS = { rascunho:'Rascunho', enviado:'Enviado', aprovado:'Aprovado', recusado:'Recusado' };
-function renderOrc(){
-  const el = document.getElementById('tab-orc');
-  if (!ORCAMENTOS.length) { el.innerHTML = '<div class="empty"><div class="ic">💰</div><b>Nenhum orçamento ainda</b>Toda proposta enviada pelo estúdio aparece nesta aba.</div>'; return; }
-  el.innerHTML = '<div class="rows">' + ORCAMENTOS.map(o => `
-    <div class="row">
-      <div class="grow">
-        <div class="t">${esc(o.titulo || 'Sem título')}</div>
-        <div class="meta"><b>${brl(o.valor_total)}</b> · ${fmtDate(o.created_at)}</div>
-      </div>
-      <span class="badge ${o.status || 'rascunho'}">${esc(ORC_STATUS[o.status] || o.status || '—')}</span>
-      <a class="btn btn-sm btn-ghost" href="/orcamento/?t=${encodeURIComponent(o.share_token)}" target="_blank" rel="noopener">Ver proposta completa</a>
-    </div>`).join('') + '</div>';
-}
-
-// ── BRIEFING (somente leitura) ──
-const TIPO_LABEL = { 'briefing':'Identidade visual', 'briefing-ecommerce':'E-commerce', 'briefing-solarium':'E-commerce (Solarium)', 'briefing-guia-viver-bem':'Guia Viver Bem' };
-const BR_STATUS = { pendente:'Pendente', respondido:'Respondido' };
-function renderBriefing(){
-  const el = document.getElementById('tab-briefing');
-  if (!BRIEFINGS.length) { el.innerHTML = '<div class="empty"><div class="ic">📝</div><b>Nenhum briefing ainda</b>O formulário que você preencher fica registrado aqui.</div>'; return; }
-  el.innerHTML = '<div class="rows">' + BRIEFINGS.map(b => `
-    <div class="row">
-      <div class="grow">
-        <div class="t">${esc(TIPO_LABEL[b.tipo] || b.tipo)}</div>
-        <div class="meta">${b.status === 'respondido' && b.responded_at ? 'Respondido em ' + fmtDate(b.responded_at) : 'Enviado em ' + fmtDate(b.created_at)}</div>
-      </div>
-      <span class="badge ${b.status || 'pendente'}">${esc(BR_STATUS[b.status] || b.status || '—')}</span>
-    </div>`).join('') + '</div>';
-}
-
-// ── PENDÊNCIAS (serviços não pagos; cliente pode sugerir valor pros zerados) ──
-// "1600,00" ou "1600.00" -> 160000 cents. Cliente leigo digita qualquer um dos dois
-// como separador decimal; o último "," ou "." encontrado é tratado como tal.
-function parseReaisParaCents(str){
-  const s = String(str||'').trim().replace(/[^\d.,]/g,'');
-  if (!s) return NaN;
-  const decPos = Math.max(s.lastIndexOf(','), s.lastIndexOf('.'));
-  const intPart = (decPos === -1 ? s : s.slice(0, decPos)).replace(/[.,]/g,'');
-  const decPart = decPos === -1 ? '00' : (s.slice(decPos+1) + '00').slice(0,2);
-  if (!intPart && !decPart) return NaN;
-  return Math.round(Number(intPart||0) * 100 + Number(decPart||0));
-}
-function renderPendencias(){
-  const el = document.getElementById('tab-pendencias');
-  const pendentes = SERVICOS.filter(s => !s.pago);
-  if (!pendentes.length) { el.innerHTML = '<div class="empty"><div class="ic">✅</div><b>Nada pendente</b>Todos os serviços estão quitados.</div>'; return; }
-  el.innerHTML = '<div class="rows">' + pendentes.map(s => {
-    // Editável mesmo com valor já definido: a F2 (quem define o valor de cada
-    // serviço) pode corrigir. Vai pra valor_sugerido — o dono confere e
-    // aprova de novo, nunca sobrescreve valor_cents direto pelo portal.
-    const valorBase = s.valor_sugerido_cents ?? s.valor_cents ?? 0;
-    const prefillValor = valorBase ? (valorBase / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '';
-    const meta = s.valor_sugerido_cents
-      ? `Você sugeriu <b>${brl(s.valor_sugerido_cents / 100)}</b> — aguardando confirmação`
-      : s.valor_cents > 0 ? `Valor atual: <b>${brl(s.valor_cents / 100)}</b>` : 'Sem valor definido';
-    return `
-      <div class="row">
-        <div class="grow"><div class="t">${esc(s.descricao)}</div><div class="meta">${meta}</div></div>
-        <div class="pend-editor">
-          <input type="text" inputmode="decimal" class="sug-input" id="sug-${s.id}" placeholder="Valor (R$)" value="${esc(prefillValor)}">
-          <input type="text" class="sug-obs" id="obs-${s.id}" placeholder="Observação (opcional)" value="${esc(s.valor_sugerido_observacao || '')}">
-          <button class="btn btn-sm" onclick="enviarSugestao('${s.id}')">${s.valor_sugerido_cents ? 'Reenviar valor' : s.valor_cents > 0 ? 'Corrigir valor' : 'Enviar valor'}</button>
-        </div>
-      </div>`;
-  }).join('') + '</div>';
-}
-async function enviarSugestao(servico_id){
-  const input = document.getElementById('sug-' + servico_id);
-  const obsInput = document.getElementById('obs-' + servico_id);
-  const valor_cents = parseReaisParaCents(input && input.value);
-  if (!Number.isFinite(valor_cents) || valor_cents <= 0) { toast('Digite um valor válido.'); return; }
-  try {
-    await callPortal('servicos.sugerir_valor', { servico_id, valor_cents, observacao: (obsInput && obsInput.value.trim()) || null });
-    const sv = await callPortal('servicos.list');
-    SERVICOS = sv.servicos || [];
-    renderPendencias();
-    toast('Valor enviado. Aguardando confirmação.');
-  } catch (e) { toast('Erro: ' + e.message); }
-}
-
-// ── TABS ──
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => {
-      b.classList.remove('active');
-      b.setAttribute('aria-selected', 'false');
-    });
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    btn.setAttribute('aria-selected', 'true');
-    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-  });
-});
-
-// ── PREVIEW DE ADMIN ──
-// /portal/?preview=<cliente_id>, aberto pelo botao "Ver portal" da Gestao.
-// O cliente_id na URL nao da acesso a nada sozinho: quem autoriza e o token de
-// admin do localStorage, validado no servidor (action admin_preview). Sem token
-// valido, cai na tela de login normal do cliente -- que e o que um estranho ve.
-async function tentarPreview(){
-  const id = new URLSearchParams(location.search).get('preview');
-  if (!id) return false;
-  const adminToken = localStorage.getItem('eloi_admin_token');
-  if (!adminToken) { toast('Entre no admin primeiro para pré-visualizar.'); return false; }
-  try {
-    const r = await fetch(FN, { method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ action:'admin_preview', admin_token: adminToken, cliente_id: id }) });
-    const d = await r.json().catch(()=>({}));
-    if (!r.ok || !d.token) throw new Error(d.error || 'falha no preview');
-    sessionStorage.setItem(PT_KEY, d.token);
-    document.getElementById('previewNome').textContent = d.cliente_nome || 'este cliente';
-    document.getElementById('previewBanner').classList.remove('hidden');
-    mostrarConteudo();
-    await carregarDados();
-    return true;
-  } catch (e) {
-    toast('Não foi possível pré-visualizar: ' + e.message);
-    return false;
-  }
-}
-
-// ── Login personalizado por cliente (?c=<marca_slug>) ──
-// O nome NÃO vem da URL: vem do manifest.json estático da marca. Assim um
-// link forjado (?c=banco-x) não consegue estampar um nome arbitrário numa
-// página do nosso domínio — slug desconhecido simplesmente cai no genérico.
-// Continua exigindo a senha; isto aqui é só identidade visual.
-async function personalizarLogin(){
-  const c = new URLSearchParams(location.search).get('c');
-  if (!c || !/^[a-z0-9-]{1,60}$/.test(c)) return;
-  try {
-    const m = await fetch(`/entregas-marca/${encodeURIComponent(c)}/manifest.json`, { cache: 'no-store' })
-      .then(r => { if (!r.ok) throw new Error('404'); return r.json(); });
-    const nome = m.cliente || m.marca;
-    if (!nome) return;
-    const el = document.getElementById('loginCliente');
-    el.textContent = nome;
-    el.style.display = '';
-    document.getElementById('loginTitulo').textContent = 'Entrar no portal';
-    // toque da marca do cliente no botão/foco, se a paleta existir
-    const escura = (m.paleta || []).find(x => !x.claro);
-    if (escura) document.documentElement.style.setProperty('--cliente-cor', escura.hex);
-  } catch (_) { /* slug inexistente: mantém o genérico */ }
-}
-personalizarLogin();
-
-tentarPreview().then(ok => {
-  if (!ok && token()) { mostrarConteudo(); carregarDados(); }
-});
+if(sessionStorage.getItem(CHAVE))abrePainel().catch(()=>{});
 </script>
-<script src="/assets/eloi-admin/pagenav.js"></script>
+<script src="../manual-eloi/marca.js"></script>
 </body>
 </html>

@@ -80,8 +80,8 @@ Proibido em nome de arquivo versionado: `novo`, `final`, `v2`, `copia`, `temp`,
 devia ter saído.
 
 Código morto sai no mesmo commit que o substitui. Legado que precisa ficar ganha
-comentário dizendo por quê e qual a condição de saída — hoje isso vale para
-`/marca/` e o que só ela usa (`assets/eloi-admin/auth.js`, `nav.js`). Os painéis
+comentário dizendo por quê e qual a condição de saída — hoje nenhum. `/marca/`,
+`auth.js` e `nav.js` saíram em 2026-12-09 com as telas da marca antiga. Os painéis
 `/gestao` e `/painel-*` e a edge `eloi-financeiro` saíram em 2026-10-08 (redirect
 301 no `vercel.json`; ver `docs/CLEANUP_REPORT.md`).
 

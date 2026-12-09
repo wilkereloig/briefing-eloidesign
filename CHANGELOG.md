@@ -2,6 +2,17 @@
 
 Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente primeiro.
 
+## 2026-12-09 — Área do cliente refeita na marca nova
+
+- `/portal/` refeito do zero com o kit `manual-eloi/`. Depois da senha: "Olá, <cliente>" e,
+  conforme o cliente, a marca para baixar (zip, apresentação em PDF, cada versão da logo em
+  cada cor, paleta e fontes) ou o projeto em andamento (o que foi feito e links dos
+  protótipos). Notas fiscais, orçamentos e briefings saíram do portal.
+- Dados dos projetos em andamento em `projetos-cliente.js`, usado pelo portal e por `ver.html`.
+- Edge `portal-cliente`: `marca.manifest` também assina a apresentação em PDF.
+- Telas da marca antiga apagadas: briefings, orçamentos, `/marca/`, página estática da
+  entrega da Georgia e `/em-breve/` (lista em `docs/CLEANUP_REPORT.md`).
+
 ## 2026-12-09 — Área do cliente no site e "Ver meu projeto"
 
 - Menu do site ganha "Área do cliente" (no celular, "Cliente"), que abre `/portal/`.

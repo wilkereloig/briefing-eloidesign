@@ -3,8 +3,6 @@ User-agent: *
 Allow: /$
 Allow: /projetos.html
 Allow: /projeto.html
-Allow: /briefing/
-Allow: /briefing-ecommerce/
 
 # Painéis internos, portal do cliente e entregas nominais não são vitrine:
 # indexar isso põe material de cliente no resultado de busca.
@@ -13,13 +11,7 @@ Disallow: /ver/
 Disallow: /admin
 Disallow: /admin/
 Disallow: /portal/
-Disallow: /orcamento/
-Disallow: /orcamento-precampanha/
-Disallow: /entregas-marca/
-Disallow: /marca/
 # Briefings feitos sob medida para um cliente — o link é dele, não do buscador.
-Disallow: /briefing-solarium/
-Disallow: /briefing-guia-viver-bem/
 Disallow: /briefing-hop/
 
 # `vercel.json` publica o repositório inteiro (outputDirectory "."), então o
