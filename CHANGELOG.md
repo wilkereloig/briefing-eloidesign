@@ -2,6 +2,14 @@
 
 Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente primeiro.
 
+## 2026-12-09 — Gestão separada do site
+
+- O painel `/admin`, as edge functions, o banco (`database/`) e os documentos do
+  financeiro saíram deste repositório para o repositório **privado** da gestão
+  (`eloi/gestao/`, endereço gestao.eloidesign.com.br). Aqui fica só o site público.
+- `vercel.json`: `/admin*` e os redirects antigos (`/painel*`, `/gestao`,
+  `/orcamento-inteligente`) apontam para gestao.eloidesign.com.br.
+
 ## 2026-12-09 — Área do cliente com login e senha
 
 - Portal pede **login e senha**; o login acha o cliente e o prefixo da senha tem que bater (`portal-cliente`, action `login`).
