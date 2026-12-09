@@ -157,6 +157,8 @@ export const clientes = {
   remover: (id: string) => call<{ ok: true }>('eloi-gestao', 'clientes.delete', { id }),
   gerarSenhaPortal: (cliente_id: string) =>
     call<{ senha: string }>('eloi-gestao', 'clientes.gerar_senha_portal', { cliente_id }).then((r) => r.senha),
+  definirLoginPortal: (cliente_id: string, login: string) =>
+    call<{ login: string }>('eloi-gestao', 'clientes.definir_login_portal', { cliente_id, login }).then((r) => r.login),
 }
 
 export const servicos = {

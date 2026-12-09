@@ -103,6 +103,22 @@ Deno.serve(async (req: Request) => {
     return json({ cliente: data });
   }
 
+  // Login da área do cliente (2026-12-09): minúsculo, letras, números, ponto e hífen; único.
+  if (action === "clientes.definir_login_portal") {
+    const clienteId = body?.cliente_id;
+    const login = String(body?.login ?? "").trim().toLowerCase();
+    if (!clienteId) return json({ error: "cliente_id obrigatório" }, 400);
+    if (!/^[a-z0-9][a-z0-9.-]{2,39}$/.test(login)) {
+      return json({ error: "Login: de 3 a 40 caracteres, só letras sem acento, números, ponto e hífen." }, 400);
+    }
+    const { data: outro } = await supabase.from("eloi_clientes").select("id")
+      .ilike("portal_login", login).neq("id", clienteId).maybeSingle();
+    if (outro) return json({ error: "Esse login já é de outro cliente." }, 409);
+    const { error } = await supabase.from("eloi_clientes").update({ portal_login: login }).eq("id", clienteId);
+    if (error) return json({ error: error.message }, 500);
+    return json({ login });
+  }
+
   if (action === "clientes.gerar_senha_portal") {
     const clienteId = body?.cliente_id;
     if (!clienteId) return json({ error: "cliente_id obrigatório" }, 400);

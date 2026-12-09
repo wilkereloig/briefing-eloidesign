@@ -12,6 +12,8 @@ export interface ClienteRow {
   created_at: string
   portal_ativo: boolean
   portal_senha_prefix: string | null
+  /** Login da área do cliente (junto com a senha). Escolhido pelo dono na ficha. */
+  portal_login: string | null
   portal_senha_gerada_em: string | null
   portal_tentativas_falhas: number
   portal_bloqueado_ate: string | null

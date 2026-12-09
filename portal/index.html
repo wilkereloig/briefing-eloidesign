@@ -16,9 +16,10 @@
 .pt .ponto{width:.17em;height:.17em}
 [hidden]{display:none!important}
 /* login */
-.campo{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;max-width:640px}
-.campo label{flex:1 1 280px;display:grid;gap:10px;font-weight:600;font-size:16px}
+.campo{display:grid;gap:20px;max-width:480px}.campo .bt{justify-self:start}
+.campo label{display:grid;gap:10px;font-weight:600;font-size:16px}
 .campo input{height:56px;padding:0 20px;border:3px solid var(--noite);border-radius:12px;background:#fff;color:var(--noite);font:inherit;font-size:19px;letter-spacing:.04em;text-transform:uppercase}
+#login{text-transform:none;letter-spacing:0}
 .campo input:focus{outline:3px solid var(--sol);outline-offset:3px}
 button.bt-lk{background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer}
 .erro{color:#B3261E;font-weight:600;min-height:1.6em;margin:16px 0 0}
@@ -86,20 +87,6 @@ body.tema #painel{max-width:none;padding:0 0 0}
 .tm .fx a{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--t-texto);text-underline-offset:6px}
 .tm-pe{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:clamp(72px,12vh,140px) var(--m) 48px;font-size:15px;color:var(--t-apoio)}
 .tm-pe a{color:var(--t-texto)}
-/* login na marca do cliente (portal/?m=<slug>) */
-.tema-login #entrar{position:relative;overflow:hidden;max-width:none;min-height:calc(100vh - 96px);display:grid;align-content:center;padding-right:var(--m)}
-.tema-login #entrar>*:not(.g){position:relative;max-width:560px}
-.tema-login #entrar .g{position:absolute;right:-6%;top:50%;transform:translateY(-50%);height:min(110%,900px);color:var(--t-linha);pointer-events:none}
-.tema-login #entrar .g svg{height:100%;width:auto}
-.tema-login #entrar .rot{font-size:13px;letter-spacing:.24em;text-transform:uppercase;margin:0 0 20px;color:var(--t-apoio)}
-.tema-login #entrar h1{font-family:var(--t-titulo);font-weight:400;font-variation-settings:normal;text-transform:uppercase;color:var(--t-texto);font-size:clamp(48px,8vw,112px);line-height:.92}
-.tema-login .campo label{font-weight:500}
-.tema-login .campo input{border:1.5px solid var(--t-texto);border-radius:999px;background:transparent;color:var(--t-texto);padding:0 24px}
-.tema-login .campo input:focus{outline:2px solid var(--t-acento)}
-.tema-login #form .bt{background:var(--t-texto);color:var(--t-fundo);border:0;border-radius:999px;height:56px;padding:0 28px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
-.tema-login #form .bt circle{display:none}
-.tema-login .ajuda,.tema-login .ajuda a{color:var(--t-apoio)}
-@media (max-width:760px){.tema-login #entrar .g{top:2%;transform:none;right:-30%;height:34%}.tema-login #entrar{align-content:end;padding-bottom:64px}}
 .aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--noite);color:var(--areia);padding:14px 22px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
 .aviso.on{opacity:1}
 @media (max-width:760px){.links svg{width:26px;height:26px}
@@ -119,11 +106,12 @@ body.tema #painel{max-width:none;padding:0 0 0}
 <main class="pt" id="entrar">
   <h1>Área do cliente</h1>
   <form id="form" class="campo" novalidate>
-    <label>Sua senha<input id="senha" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required></label>
+    <label>Login<input id="login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Senha<input id="senha" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required></label>
     <button class="bt" type="submit">Entrar<svg class="bt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12H14M9.6 6.6 15 12 9.6 17.4"/><circle cx="20.2" cy="12" r="3" fill="var(--sol)" stroke="none"/></svg></button>
   </form>
   <p class="erro" id="erro" role="alert"></p>
-  <p class="ajuda">Sem senha? <a href="https://wa.me/5584991150600" target="_blank" rel="noopener">fale comigo no WhatsApp, (84) 99115-0600</a>.</p>
+  <p class="ajuda">Sem login ou senha? <a href="https://wa.me/5584991150600" target="_blank" rel="noopener">fale comigo no WhatsApp, (84) 99115-0600</a>.</p>
 </main>
 
 <main class="pt" id="painel" hidden></main>
@@ -143,15 +131,15 @@ async function chama(action,extra={}){
   if(!r.ok)throw new Error(d.error||'erro');return d}
 function aviso(t){const a=$('aviso');a.textContent=t;a.classList.add('on');clearTimeout(a._t);a._t=setTimeout(()=>a.classList.remove('on'),2200)}
 function sair(){const t=sessionStorage.getItem(CHAVE);sessionStorage.removeItem(CHAVE);if(t)fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout',token:t})}).catch(()=>{});
-  if(!document.body.classList.contains('tema-login')){document.body.classList.remove('tema');document.body.removeAttribute('style')}M=null;
-  $('painel').hidden=true;$('painel').innerHTML='';$('sair').hidden=true;$('entrar').hidden=false;$('senha').value=''}
+  document.body.classList.remove('tema');document.body.removeAttribute('style');M=null;
+  $('painel').hidden=true;$('painel').innerHTML='';$('sair').hidden=true;$('entrar').hidden=false;$('senha').value='';$('login').value=''}
 $('sair').onclick=sair;
 
-$('form').onsubmit=async e=>{e.preventDefault();const s=$('senha').value.trim(),b=e.submitter||e.target.querySelector('button');
-  if(!s){$('erro').textContent='Digite a sua senha.';return}
+$('form').onsubmit=async e=>{e.preventDefault();const l=$('login').value.trim(),s=$('senha').value.trim(),b=e.submitter||e.target.querySelector('button');
+  if(!l||!s){$('erro').textContent=!l?'Digite o seu login.':'Digite a sua senha.';return}
   $('erro').textContent='';b.disabled=true;
-  try{const d=await chama('login',{senha:s});sessionStorage.setItem(CHAVE,d.token);await abrePainel()}
-  catch(err){$('erro').textContent=/invalida/.test(err.message)?'Senha não confere. Confira as letras e os números e tente de novo.':/tentativas/.test(err.message)?'Muitas tentativas. Espere 15 minutos e tente de novo.':'Não deu para entrar agora. Tente de novo em instantes.'}
+  try{const d=await chama('login',{login:l,senha:s});sessionStorage.setItem(CHAVE,d.token);await abrePainel()}
+  catch(err){$('erro').textContent=/invalida/.test(err.message)?'Login ou senha não confere. Confira e tente de novo.':/tentativas/.test(err.message)?'Muitas tentativas. Espere 15 minutos e tente de novo.':'Não deu para entrar agora. Tente de novo em instantes.'}
   finally{b.disabled=false}};
 
 async function abrePainel(){
@@ -159,7 +147,6 @@ async function abrePainel(){
   const chave=(()=>{try{return new URL(c.projeto_link).searchParams.get('p')}catch(_){return null}})();
   const proj=chave&&P[chave];
   const nome=proj?proj.nome:c.nome;
-  if(c.marca_slug)localStorage.setItem('eloi-portal-marca',c.marca_slug);
   if(c.marca_slug&&c.marca_publicada&&await carregaMarca())$('painel').innerHTML=paginaMarca(c.nome);
   else{
     const corpo=proj?blocoProjeto(proj):'<p class="intro">Quando o seu projeto tiver material para ver ou baixar, ele aparece aqui.</p>';
@@ -197,16 +184,6 @@ function aplicaTema(T){
   for(const t of T.tipografia||[]){const h=t.css||(t.origem==='Google Fonts'?`https://fonts.googleapis.com/css2?family=${encodeURIComponent(t.nome)}:wght@400;500;600;700&display=swap`:(window.FONTES_MARCA||{})[t.nome]);
     if(h&&!document.querySelector(`link[href="${h}"]`))document.head.insertAdjacentHTML('beforeend',`<link rel="stylesheet" href="${esc(h)}">`)}
   document.body.classList.add('tema')}
-// Entrada própria do cliente: portal/?m=<slug> abre o login já na marca dele.
-// Lembra a marca neste aparelho depois do primeiro login: da próxima vez, /portal/ já abre na marca do cliente.
-const SLUG=(new URLSearchParams(location.search).get('m')||localStorage.getItem('eloi-portal-marca')||'').toLowerCase();
-async function loginDaMarca(){
-  if(!/^[a-z0-9-]{2,60}$/.test(SLUG))return;
-  try{const [T,svg]=await Promise.all([fetch(`marcas/${SLUG}.json`).then(r=>r.ok?r.json():Promise.reject()),fetch(`marcas/${SLUG}.svg`).then(r=>r.ok?r.text():'')]);
-    aplicaTema(T);document.body.classList.add('tema-login');
-    const [nm,...sb]=String(T.marca).split(/\s+[—-]\s+/);
-    $('entrar').insertAdjacentHTML('afterbegin',`${svg?`<div class="g" aria-hidden="true">${svg.replace(/<\?xml[^>]*>/,'')}</div>`:''}<p class="rot">${esc(sb.join(' '))}</p>`);
-    $('entrar').querySelector('h1').textContent=nm;document.title=`${nm} — área do cliente`}catch(_){}}
 function arq(id,hex){const v=M.variacoes.find(x=>x.id===id);return v&&U[v.arquivos[hex]?.svg]}
 function paginaMarca(nome){
   const P0=M.paleta,fundoClaro=P0.find(x=>x.claro).hex,linha=(P0.filter(x=>x.claro)[2]||P0.find(x=>x.claro)).hex;
@@ -245,7 +222,6 @@ function ligaMarca(){
     bts.forEach(b=>b.onclick=()=>pega(b.dataset.hex));pega(bts[0].dataset.hex)});
   document.querySelectorAll('[data-copia]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copia).then(()=>aviso(b.dataset.copia+' copiado')))}
 
-loginDaMarca();
 if(sessionStorage.getItem(CHAVE))abrePainel().catch(()=>{});
 </script>
 <script src="../manual-eloi/marca.js"></script>

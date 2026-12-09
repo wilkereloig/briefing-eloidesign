@@ -79,12 +79,16 @@ Deno.serve(async (req: Request) => {
     if (eRegistro) return json({ error: "tente novamente em instantes" }, 503);
 
     const { prefix, secret } = normalizarSenha(body?.senha);
+    // Login + senha (2026-12-09): o login acha o cliente; o prefixo da senha tem que bater com o dele.
+    const login = String(body?.login ?? "").trim().toLowerCase();
 
-    const { data: c } = await supabase.from("eloi_clientes")
-      .select("id,nome,portal_senha_hash,portal_tentativas_falhas,portal_bloqueado_ate,portal_ativo")
-      .eq("portal_senha_prefix", prefix).maybeSingle();
+    const { data: c } = login
+      ? await supabase.from("eloi_clientes")
+        .select("id,nome,portal_senha_hash,portal_senha_prefix,portal_tentativas_falhas,portal_bloqueado_ate,portal_ativo")
+        .ilike("portal_login", login.replace(/[%_\\]/g, "")).maybeSingle()
+      : { data: null };
 
-    if (!c || !c.portal_ativo || !c.portal_senha_hash) {
+    if (!c || !c.portal_ativo || !c.portal_senha_hash || c.portal_senha_prefix !== prefix) {
       await verifyPassword(secret, DUMMY_HASH); // custo de tempo parecido ao caminho "achou" -- fecha timing leak
       return json({ error: "senha invalida" }, 401);
     }

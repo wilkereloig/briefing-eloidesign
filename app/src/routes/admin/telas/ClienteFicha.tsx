@@ -8,7 +8,7 @@ import { juntarProjetos } from '../../../domain/projeto'
 import { semNotaFiscal } from '../../../domain/decisoes'
 import { ROTULO_EVENTO, timeline } from '../../../domain/timeline'
 import { PainelTarefas } from '../Tarefas'
-import { Aviso, Botao, Chip, Icone, Indicador, Painel, Vazio } from '../../../ui/componentes'
+import { Aviso, Botao, Campo, Chip, Icone, Indicador, Painel, Vazio } from '../../../ui/componentes'
 import { Cabecalho, Carga, ChipMovimento, ChipNota, Dinheiro } from '../../../ui/painel'
 import { dataCurta } from '../../../ui/formato'
 import type { Arquivo, ContatoRow, OrcamentoStatus, SubClienteRow } from '../../../lib/tipos'
@@ -299,6 +299,18 @@ export default function ClienteFicha() {
                       Senha ativa desde {dataCurta(cliente.portal_senha_gerada_em.slice(0, 10))}
                     </span>
                     : <span className="t-sec">Nenhuma senha gerada ainda</span>}
+                </dd></div>
+                <div><dt className="etiqueta-mini">Login</dt><dd>
+                  <form className="linha" onSubmit={async (e) => {
+                    e.preventDefault()
+                    const v = String(new FormData(e.currentTarget).get('login') ?? '')
+                    try { await clientesApi.definirLoginPortal(cliente.id, v); await recarregar(); setAviso('Login salvo') }
+                    catch (err) { setAviso((err as Error).message) }
+                  }}>
+                    <Campo rotulo="" aria-label="Login do cliente" name="login" defaultValue={cliente.portal_login ?? ''}
+                      key={cliente.portal_login ?? ''} placeholder="ex.: georgia" autoCapitalize="none" spellCheck={false} />
+                    <Botao compacto type="submit">Salvar login</Botao>
+                  </form>
                 </dd></div>
                 <div><dt className="etiqueta-mini">Endereço</dt>
                   <dd className="t-corpo">

@@ -2,6 +2,13 @@
 
 Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente primeiro.
 
+## 2026-12-09 — Área do cliente com login e senha
+
+- Portal pede **login e senha**; o login acha o cliente e o prefixo da senha tem que bater (`portal-cliente`, action `login`).
+- Coluna `eloi_clientes.portal_login` (única, sem diferenciar maiúsculas) — `database/migrations/2026-12-09-portal-login.sql`.
+- Painel: campo Login na ficha do cliente (edge `eloi-gestao`, action `clientes.definir_login_portal`).
+- Sai a entrada pela marca via link (`/portal/?m=`, `portal/marcas/`).
+
 ## 2026-12-09 — Página de marca na marca do cliente
 
 - `/portal/`: cliente com marca publicada vê a página vestida com a marca dele (cores e fontes do manifest), em vez do visual ELOI.
