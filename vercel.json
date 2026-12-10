@@ -5,21 +5,95 @@
   "buildCommand": "echo 'sem build no deploy: o repo e estatico'",
   "outputDirectory": ".",
   "redirects": [
-    { "source": "/admin", "destination": "https://gestao.eloidesign.com.br/admin", "permanent": true },
-    { "source": "/admin/:path*", "destination": "https://gestao.eloidesign.com.br/admin/:path*", "permanent": true },
-    { "source": "/admin-app/:path*", "destination": "https://gestao.eloidesign.com.br/admin", "permanent": true },
-    { "source": "/admin-app", "destination": "https://gestao.eloidesign.com.br/admin", "permanent": true },
-    { "source": "/painel-orcamentos/:path*", "destination": "https://gestao.eloidesign.com.br/admin/orcamentos", "permanent": true },
-    { "source": "/painel-orcamentos", "destination": "https://gestao.eloidesign.com.br/admin/orcamentos", "permanent": true },
-    { "source": "/orcamento-inteligente/:path*", "destination": "https://gestao.eloidesign.com.br/admin/orcamentos", "permanent": true },
-    { "source": "/orcamento-inteligente", "destination": "https://gestao.eloidesign.com.br/admin/orcamentos", "permanent": true },
-    { "source": "/painel-briefings/:path*", "destination": "https://gestao.eloidesign.com.br/admin/briefings", "permanent": true },
-    { "source": "/painel-briefings", "destination": "https://gestao.eloidesign.com.br/admin/briefings", "permanent": true },
-    { "source": "/painel/:path*", "destination": "https://gestao.eloidesign.com.br/admin/briefings", "permanent": true },
-    { "source": "/painel", "destination": "https://gestao.eloidesign.com.br/admin/briefings", "permanent": true },
-    { "source": "/painel-ecommerce/:path*", "destination": "https://gestao.eloidesign.com.br/admin/briefings", "permanent": true },
-    { "source": "/painel-ecommerce", "destination": "https://gestao.eloidesign.com.br/admin/briefings", "permanent": true },
-    { "source": "/gestao/:path*", "destination": "https://gestao.eloidesign.com.br/admin", "permanent": true },
-    { "source": "/gestao", "destination": "https://gestao.eloidesign.com.br/admin", "permanent": true }
+    {
+      "source": "/marca",
+      "destination": "/manual-eloi/",
+      "permanent": false
+    },
+    {
+      "source": "/manual",
+      "destination": "/manual-eloi/",
+      "permanent": false
+    },
+    {
+      "source": "/admin",
+      "destination": "https://gestao.eloidesign.com.br/admin",
+      "permanent": true
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "https://gestao.eloidesign.com.br/admin/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/admin-app/:path*",
+      "destination": "https://gestao.eloidesign.com.br/admin",
+      "permanent": true
+    },
+    {
+      "source": "/admin-app",
+      "destination": "https://gestao.eloidesign.com.br/admin",
+      "permanent": true
+    },
+    {
+      "source": "/painel-orcamentos/:path*",
+      "destination": "https://gestao.eloidesign.com.br/admin/orcamentos",
+      "permanent": true
+    },
+    {
+      "source": "/painel-orcamentos",
+      "destination": "https://gestao.eloidesign.com.br/admin/orcamentos",
+      "permanent": true
+    },
+    {
+      "source": "/orcamento-inteligente/:path*",
+      "destination": "https://gestao.eloidesign.com.br/admin/orcamentos",
+      "permanent": true
+    },
+    {
+      "source": "/orcamento-inteligente",
+      "destination": "https://gestao.eloidesign.com.br/admin/orcamentos",
+      "permanent": true
+    },
+    {
+      "source": "/painel-briefings/:path*",
+      "destination": "https://gestao.eloidesign.com.br/admin/briefings",
+      "permanent": true
+    },
+    {
+      "source": "/painel-briefings",
+      "destination": "https://gestao.eloidesign.com.br/admin/briefings",
+      "permanent": true
+    },
+    {
+      "source": "/painel/:path*",
+      "destination": "https://gestao.eloidesign.com.br/admin/briefings",
+      "permanent": true
+    },
+    {
+      "source": "/painel",
+      "destination": "https://gestao.eloidesign.com.br/admin/briefings",
+      "permanent": true
+    },
+    {
+      "source": "/painel-ecommerce/:path*",
+      "destination": "https://gestao.eloidesign.com.br/admin/briefings",
+      "permanent": true
+    },
+    {
+      "source": "/painel-ecommerce",
+      "destination": "https://gestao.eloidesign.com.br/admin/briefings",
+      "permanent": true
+    },
+    {
+      "source": "/gestao/:path*",
+      "destination": "https://gestao.eloidesign.com.br/admin",
+      "permanent": true
+    },
+    {
+      "source": "/gestao",
+      "destination": "https://gestao.eloidesign.com.br/admin",
+      "permanent": true
+    }
   ]
 }

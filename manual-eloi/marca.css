@@ -95,7 +95,7 @@
   .bt.bt-p .bt-ic{width:18px;height:18px}
 
   .bt.bt-contorno{--fundo:transparent;--cor:var(--ultramar);--borda:var(--ultramar);--sol-ic:currentColor}
-  .bt-lk{color:var(--ultramar);font-weight:600;text-decoration:none;font-size:17px;display:inline-flex;align-items:center;gap:10px;--sol-ic:currentColor}
+  .bt-lk{min-height:44px;color:var(--ultramar);font-weight:600;text-decoration:none;font-size:17px;display:inline-flex;align-items:center;gap:10px;--sol-ic:currentColor}
   .bt-lk span{padding-bottom:4px;margin-top:4px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 3px no-repeat}
   .bt[disabled]{--fundo:var(--ceu);--borda:var(--ceu);--cor:#06072780;--sol-ic:currentColor;cursor:not-allowed}
 

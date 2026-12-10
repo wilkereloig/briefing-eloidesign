@@ -2,6 +2,11 @@
 
 Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente primeiro.
 
+## 2026-12-10 — Manual de marca público
+
+- `manual-eloi/index.html`: manual da marca publicado em /marca (redirect em `vercel.json`), com índice, downloads (logo SVG e apresentação em PDF), cores que copiam o código, prévia de compartilhamento e contato pelo WhatsApp.
+- `manual-eloi/marca.css`: `.bt-lk` com altura mínima de 44 px (toque no celular).
+
 ## 2026-12-09 — Imagem de compartilhamento
 
 - `og.png` (1200×630, logo eloi + sol) e tags `og:`/`twitter:` em todas as páginas do site, para a prévia no WhatsApp e redes.
