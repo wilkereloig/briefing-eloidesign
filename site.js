@@ -19,8 +19,8 @@ const pg=$('.pagina-proj');if(pg){
   // vivo: o site de verdade, navegável, dentro do aparelho (iframe em 1440 e 390 px, reduzido para caber).
   // Só funciona depois que o site do cliente permitir ser aberto no eloidesign.com.br (frame-ancestors); até lá, a captura rola.
   const tela=(src,vivo,w,h,alt)=>vivo?`<iframe src="${src}" width="${w}" height="${h}" title="${alt}" loading="lazy" data-w="${w}"></iframe>`:`<img src="${src}" alt="${alt}" loading="lazy">`;
-  const telas=(t,alt,vivo,url)=>`<div class="aparelhos"><figure class="mac"><div class="mac-tela" tabindex="0" aria-label="${alt} no notebook">${tela(vivo?url:t.d,vivo,1440,900,alt+', no computador')}</div><span class="mac-base"></span></figure>
-    <figure class="iphone"><div class="iphone-tela" tabindex="0" aria-label="${alt} no celular">${tela(vivo?url:t.m,vivo,390,844,alt+', no celular')}</div></figure></div>`;
+  const telas=(t,alt,vivo,url)=>`<div class="aparelhos"><figure class="mac"><div class="mac-tela" tabindex="0" aria-label="${alt} no notebook"${vivo?` style="background-image:url(${t.d})"`:''}>${tela(vivo?url:t.d,vivo,1440,900,alt+', no computador')}</div><span class="mac-base"></span></figure>
+    <figure class="iphone"><div class="iphone-tela" tabindex="0" aria-label="${alt} no celular"${vivo?` style="background-image:url(${t.m})"`:''}>${tela(vivo?url:t.m,vivo,390,844,alt+', no celular')}</div></figure></div>`;
   const encaixa=()=>document.querySelectorAll('iframe[data-w]').forEach(f=>f.style.setProperty('--s',f.parentNode.clientWidth/f.dataset.w));
   const item=([f,n,txt])=>{const i=(window.FRENTES_ITENS[f]||[]).find(x=>x[0]===n);return `<li>${i?window.iconeFrente(i):''}<span>${txt||n}</span></li>`};
   const monta=()=>{const i=Math.max(0,P.findIndex(p=>p.id===(new URLSearchParams(location.search).get('c')||location.hash.slice(1)))),p=P[i],q=P[(i+1)%P.length],k=p.kv;

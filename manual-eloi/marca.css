@@ -4,7 +4,8 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--areia);color:var(--noite);font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden}
   img{display:block;max-width:100%}
-  .t{font-variation-settings:"wdth" 72,"wght" 700;font-weight:700;line-height:.95;margin:0}
+  .t{font-variation-settings:"wdth" 72,"wght" 700;font-weight:700;line-height:.95;margin:0;text-wrap:balance}
+  h1,h2,h3{text-wrap:balance}
   p{margin:0 0 14px;max-width:58ch}
   section{position:relative;padding:120px var(--m)}
 

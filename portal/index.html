@@ -13,11 +13,6 @@
 <link rel="stylesheet" href="../manual-eloi/marca.css">
 <link rel="stylesheet" href="../site.css">
 <style>
-.pt{padding:clamp(56px,10vh,120px) var(--m) 120px;max-width:1200px}
-.pt h1{font-variation-settings:"wdth" 72,"wght" 700;font-size:clamp(52px,9vw,128px);line-height:.92;color:var(--ultramar);margin:0 0 32px}
-.pt h2{font-variation-settings:"wdth" 72,"wght" 700;font-size:clamp(32px,4.4vw,56px);line-height:1;color:var(--ultramar);margin:0 0 28px}
-.pt .intro{font-size:clamp(20px,2.3vw,28px);line-height:1.35;max-width:34ch;margin:0 0 88px}
-.pt .ponto{width:.17em;height:.17em}
 [hidden]{display:none!important}
 /* login */
 .campo{display:grid;gap:20px;max-width:480px}.campo .bt{justify-self:start}
@@ -28,18 +23,6 @@
 button.bt-lk{background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer}
 .erro{color:#B3261E;font-weight:600;min-height:1.6em;margin:16px 0 0}
 .ajuda{margin:64px 0 0;font-size:16px}
-/* listas: linha da marca no topo, sem cartões */
-.fez{list-style:none;padding:0;margin:0 0 96px;max-width:62ch;font-size:19px;line-height:1.45}
-.fez li{padding:16px 0;border-top:3px solid var(--noite)}
-.links{list-style:none;padding:0;margin:0}
-.links a{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:center;padding:28px 0;border-top:3px solid var(--ultramar);text-decoration:none}
-.links li:last-child a{border-bottom:3px solid var(--ultramar)}
-.links b{font-variation-settings:"wdth" 72,"wght" 700;font-size:clamp(30px,3.6vw,48px);line-height:1;color:var(--ultramar)}
-.links span{grid-column:1;font-size:17px}
-.links svg{grid-row:1/3;grid-column:2;width:32px;height:32px;color:var(--ultramar);transition:transform .35s var(--mola)}
-.links a:hover svg,.links a:focus-visible svg{transform:translateX(6px)}
-.links a:focus-visible{outline:3px solid var(--sol);outline-offset:4px;border-radius:4px}
-.rodape{margin-top:112px;font-size:16px}
 /* página de marca: vestida com a marca do cliente (cores e fontes vêm do manifest) */
 body.tema{--m:clamp(20px,5vw,72px);background:var(--t-fundo);color:var(--t-texto);font-family:var(--t-corpo)}
 body.tema .topo{background:var(--t-fundo)}
@@ -99,7 +82,7 @@ body.tema #painel{max-width:1240px;padding:0 var(--m) 56px}
 .carregando{font-size:17px;padding:64px 0}
 .aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--noite);color:var(--areia);padding:14px 22px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
 .aviso.on{opacity:1}
-@media (max-width:760px){.links svg{width:26px;height:26px}
+@media (max-width:760px){
   .tm-abre{grid-template-columns:1fr}
   .man{grid-template-columns:1fr}.man .ctl{border-left:0;border-top:var(--lin);padding:20px}
   .logo{grid-template-columns:1fr}.logo .ctl{border-left:0;border-top:var(--lin);padding:20px}

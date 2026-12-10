@@ -144,10 +144,48 @@ a{color:inherit}
 .cab.kv .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cab.kv .kv-logo{margin-bottom:8px}
 .kv-telas{padding-top:0}
-.mac-tela:has(iframe),.iphone-tela:has(iframe){overflow:hidden;position:relative}
+.mac-tela:has(iframe),.iphone-tela:has(iframe){overflow:hidden;position:relative;background:#fff top/100% auto no-repeat}
 .mac-tela iframe,.iphone-tela iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;transform:scale(var(--s,1))}
 
 /* menu: "Área do cliente" vira "Cliente" no celular, para caber numa linha */
 .nav-c{display:none}
 @media (max-width:760px){.nav-l{display:none}.nav-c{display:inline}}
 @media (max-width:760px){.topo nav{gap:12px}.topo nav a{white-space:nowrap}}
+
+/* Projeto do cliente: a mesma página no portal (/portal/, depois do login) e em ver.html?p=<id>. Listas com a linha da marca no topo, sem cartões. */
+.pt{padding:clamp(56px,10vh,120px) var(--m) 120px;max-width:1200px}
+.pt h1{font-variation-settings:"wdth" 72,"wght" 700;font-size:clamp(52px,9vw,128px);line-height:.92;color:var(--ultramar);margin:0 0 32px}
+.pt h2{font-variation-settings:"wdth" 72,"wght" 700;font-size:clamp(32px,4.4vw,56px);line-height:1;color:var(--ultramar);margin:0 0 28px}
+.pt .intro{font-size:clamp(20px,2.3vw,28px);line-height:1.35;max-width:34ch;margin:0 0 88px}
+.pt .ponto{width:.17em;height:.17em}
+.fez{list-style:none;padding:0;margin:0 0 96px;max-width:62ch;font-size:19px;line-height:1.45}
+.fez li{padding:16px 0;border-top:3px solid var(--noite)}
+.links{list-style:none;padding:0;margin:0}
+.links a{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:center;padding:28px 0;border-top:3px solid var(--ultramar);text-decoration:none}
+.links li:last-child a{border-bottom:3px solid var(--ultramar)}
+.links b{font-variation-settings:"wdth" 72,"wght" 700;font-size:clamp(30px,3.6vw,48px);line-height:1;color:var(--ultramar)}
+.links span{grid-column:1;font-size:17px}
+.links svg{grid-row:1/3;grid-column:2;width:32px;height:32px;color:var(--ultramar);transition:transform .35s var(--mola)}
+.links a:hover svg,.links a:focus-visible svg{transform:translateX(6px)}
+.links a:focus-visible{outline:3px solid var(--sol);outline-offset:4px;border-radius:4px}
+.rodape{margin-top:112px;font-size:16px}
+@media (max-width:760px){.links svg{width:26px;height:26px}}
+
+/* Contato: o canal é o WhatsApp do Wilker (o e-mail saiu da vitrine em 2026-12-09) */
+.zap{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.zap:focus-visible{outline:3px solid var(--sol);outline-offset:4px;border-radius:4px}
+/* Rodapé: um sol só por tela (o da logo); o botão fica na tinta */
+.fim{gap:96px}
+.fim-acao{margin:40px 0 0}.fim-zap{margin:20px 0 0}
+.fim .bt{--fundo:var(--areia);--cor:var(--ultramar);--sol-ic:currentColor}
+/* Projetos: a página abre direto na lista */
+.projetos{padding-top:min(12vh,120px);border-top:0}
+.projetos h1{margin:0 0 56px;font-size:clamp(52px,8.6vw,140px);color:var(--ultramar)}
+/* Telefone de 375 px: logo menor e "O que faço" sai do menu (a seção vem logo abaixo na rolagem) */
+@media (max-width:420px){.nav-faco{display:none!important}.topo .assina{--w:80px}.topo nav{gap:16px}}
+/* Projetos: o sol da tela é o do projeto marcado na lista; a logo do topo fica sem ponto, como no início */
+.pg-projetos .topo .eloi-sol{visibility:hidden}
+/* Menu: alvo de toque de 44 px; abaixo de 120 px a assinatura fica só "eloi" (regra da marca) */
+.topo nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+@media (max-width:860px){.topo .assina .studio{display:none}}
+.volta{min-height:44px} /* toque de 44 px */
