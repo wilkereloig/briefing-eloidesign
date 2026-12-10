@@ -88,6 +88,15 @@ body.tema #painel{max-width:1240px;padding:0 var(--m) 56px}
   .logo{grid-template-columns:1fr}.logo .ctl{border-left:0;border-top:var(--lin);padding:20px}
   .paleta{grid-template-columns:1fr 1fr}.paleta li{min-height:108px}
   .fx li{grid-template-columns:1fr}}
+/* entrar: formulário à esquerda; à direita, em Ultramar, o que o cliente encontra lá dentro (e o Wilker saindo pela base) */
+#entrar{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:stretch;padding-bottom:0}
+#entrar .entrar-f{padding-bottom:120px}
+.entrar-lado{position:relative;overflow:hidden;background:var(--ultramar);color:var(--areia);border-radius:20px 20px 0 0;padding:clamp(32px,4vw,56px);min-height:560px}
+.entrar-lado h2{color:var(--areia)}
+.entrar-lado ul{list-style:none;margin:0;padding:0;max-width:30ch;position:relative;z-index:1}
+.entrar-lado li{padding:14px 0;border-top:3px solid #f3efe640;font-size:clamp(17px,1.4vw,20px);font-weight:600}
+.entrar-lado img{position:absolute;right:-4%;bottom:-6%;width:48%;max-height:72%;object-fit:contain;object-position:bottom;pointer-events:none}
+@media (max-width:860px){#entrar{grid-template-columns:1fr}#entrar .entrar-f{padding-bottom:0}.entrar-lado{min-height:0;padding-bottom:0;margin:0 calc(var(--m)*-1);border-radius:0}.entrar-lado img{position:static;display:block;width:72%;max-height:none;margin:40px 0 0 auto}}
 </style>
 </head>
 <body>
@@ -98,6 +107,7 @@ body.tema #painel{max-width:1240px;padding:0 var(--m) 56px}
 </header>
 
 <main class="pt" id="entrar">
+  <div class="entrar-f">
   <h1>Área do cliente</h1>
   <form id="form" class="campo" method="post" action="#" novalidate>
     <label>Login<input id="login" name="login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
@@ -106,6 +116,17 @@ body.tema #painel{max-width:1240px;padding:0 var(--m) 56px}
   </form>
   <p class="erro" id="erro" role="alert"></p>
   <p class="ajuda">Sem login ou senha? <a href="https://wa.me/5584991150600" target="_blank" rel="noopener">fale comigo no WhatsApp, (84) 99115-0600</a>.</p>
+  </div>
+  <aside class="entrar-lado" aria-label="O que tem na área do cliente">
+    <h2>Aqui dentro</h2>
+    <ul>
+      <li>O andamento e os links do seu projeto</li>
+      <li>A logo em todas as versões, para baixar</li>
+      <li>As cores e as fontes da marca, prontas para copiar</li>
+      <li>O manual da marca</li>
+    </ul>
+    <img src="../img/wilker.svg" alt="" aria-hidden="true">
+  </aside>
 </main>
 
 <main class="pt" id="painel" hidden></main>

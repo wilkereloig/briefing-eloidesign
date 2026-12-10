@@ -10,13 +10,17 @@ const logo=()=>{const h=document.querySelector('.nasce .eloi-sol g'),r=h&&h.getB
 // ponytail: ponto ativo = o visível mais perto de 40% da altura da tela; nenhum visível = volta ao i da logo
 const ancora=()=>{if(solto)return solto;if(document.querySelector('.nasce').getBoundingClientRect().bottom>innerHeight*.45)return logo();let a=null,d=1e9;
   for(const p of document.querySelectorAll('[data-guia]')){const t=p.getBoundingClientRect().top,k=Math.abs(t-innerHeight*.4);if(t>90&&t<innerHeight-40&&k<d){d=k;a=p}}return a||logo()};
-let primeiro=1,intro=false,liOn=null;
-// Cada frente se monta quando aparece na tela (li.on) e desmonta ao sair de vez, para repetir na volta.
-const pousa=el=>{const li=el&&el.closest&&el.closest('.frentes>li');if(li&&li!==liOn){liOn=li;li.classList.add('on')}};
-const vistaDemo=new IntersectionObserver(es=>es.forEach(e=>{const li=e.target.closest('li');
-  if(e.intersectionRatio>=.45)li.classList.add('on');else if(!e.isIntersecting){li.classList.remove('on');if(liOn===li)liOn=null}}),{threshold:[0,.45]});
-document.querySelectorAll('.frentes .demo').forEach(d=>vistaDemo.observe(d));
-const passo=()=>{const el=intro?null:ancora();pousa(el);if(el){const r=el.getBoundingClientRect();if(r.width){const x=r.left+r.width/2,y=r.top+r.height/2,rr=r.width/2;
+let primeiro=1,intro=false;
+// O que faço: uma frente ativa por vez (a do meio da tela, ou a do mouse). No computador as demos moram num palco
+// preso na tela, ao lado da lista; no celular cada demo fica dentro da sua frente. A demo se monta quando a frente ativa.
+const lis=[...document.querySelectorAll('.frentes>li')],palco=document.querySelector('.palco-f'),largo=matchMedia('(min-width:861px)');
+lis.forEach(l=>{l._demo=l.querySelector('.demo');l._demo.dataset.frente=l.dataset.frente});
+const ativa=li=>lis.forEach(l=>{const on=l===li;l.classList.toggle('on',on);l._demo.classList.toggle('on',on)});
+const arruma=()=>lis.forEach(l=>(largo.matches?palco:l).append(l._demo));
+arruma();largo.addEventListener('change',arruma);
+const vistaFrente=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&ativa(e.target)),{rootMargin:'-42% 0px -42% 0px'});
+lis.forEach(l=>{vistaFrente.observe(l);l.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')ativa(l)})});
+const passo=()=>{const el=intro?null:ancora();if(el){const r=el.getBoundingClientRect();if(r.width){const x=r.left+r.width/2,y=r.top+r.height/2,rr=r.width/2;
   if(primeiro&&!intro||parado){mx.ja(x);my.ja(y);mr.ja(rr);primeiro=0}else{mx.ir(x);my.ir(y);mr.ir(rr)}}}requestAnimationFrame(passo)};
 requestAnimationFrame(passo);
 

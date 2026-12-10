@@ -1,156 +1,190 @@
-/* Site ELOI Studio (protótipo). Base: manual-eloi/marca.css. Aqui só o que é do site. */
+/* Site ELOI Studio. Base: manual-eloi/marca.css. Aqui só o que é do site. */
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 a{color:inherit}
+
+/* Topo */
 .topo{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px var(--m);background:var(--areia)}
 .topo .assina{--w:132px;--tinta:var(--ultramar);text-decoration:none}
 .topo nav{display:flex;gap:32px;font-size:16px}
-.topo nav a{text-decoration:none;position:relative}
-.topo nav a:hover{color:var(--ultramar)}
-.topo nav a:focus-visible,.proj a:focus-visible,.volta:focus-visible{outline:3px solid var(--sol);outline-offset:4px;border-radius:4px}
+.topo nav a{text-decoration:none;position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.topo nav a:hover,.topo nav a[aria-current]{color:var(--ultramar)}
+.topo nav a:focus-visible,.volta:focus-visible,.casos a:focus-visible{outline:3px solid var(--sol);outline-offset:4px;border-radius:4px}
+/* menu: "Área do cliente" vira "Cliente" no celular; abaixo de 120 px a assinatura fica só "eloi" (regra da marca) */
+.nav-c{display:none}
+@media (max-width:860px){.topo nav{gap:16px;font-size:15px}.topo .assina{--w:96px}.topo .assina .studio{display:none}}
+@media (max-width:760px){.nav-l{display:none}.nav-c{display:inline}.topo nav{gap:12px}.topo nav a{white-space:nowrap}}
+@media (max-width:420px){.nav-faco{display:none!important}.topo .assina{--w:80px}.topo nav{gap:16px}}
 
-/* Abertura */
-.abre{padding:min(12vh,120px) var(--m) 96px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
-.abre .t{grid-column:1/10;font-size:clamp(52px,8.6vw,140px);color:var(--ultramar)}
-.abre .lado{grid-column:10/13;display:flex;flex-direction:column;gap:28px;align-items:flex-start}
-.abre .lado p{margin:0;max-width:30ch}
+/* Entradas: só com .mov (JS ligado e sem "reduzir movimento"); sem isso tudo já está à vista */
+.mov [data-rev]{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.mov [data-rev].visto{opacity:1;transform:none}
 
-/* Projetos: nomes grandes à esquerda, a imagem do projeto ativo à direita */
-.projetos{padding-top:96px;border-top:3px solid var(--ultramar)}
-.projetos h2,.faco h2,.como h2{margin:0 0 48px;font-size:clamp(40px,5vw,72px);color:var(--ultramar)}
-.lista{display:grid;grid-template-columns:5fr 7fr;gap:5vw;align-items:start}
-.proj{list-style:none;margin:0;padding:0}
-.proj li{border-bottom:1px solid #06072722}
-.proj a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 16px;padding:22px 0;text-decoration:none}
-.proj .nome{font-variation-settings:"wdth" 72,"wght" 700;font-weight:700;font-size:clamp(32px,3.6vw,56px);line-height:1;color:var(--ultramar);display:flex;align-items:center;gap:14px}
-.proj .nome i{width:.26em;height:.26em;border-radius:50%;background:var(--sol);flex:none;transform:scale(0);transition:transform .45s var(--mola)}
-.proj .tipo{font-size:15px;color:#060727b3;text-align:right}
-.proj li.on .nome i{transform:scale(1)}
-.proj .mini{display:none}
-.vitrine{position:sticky;top:110px;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:var(--ceu)}
-.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .5s}
-.vitrine img.on{opacity:1}
+/* Cases (início e Projetos): a foto do site num aparelho de verdade, o resultado e os números */
+.casos{list-style:none;margin:0;padding:0}
+.casos>li{border-top:3px solid var(--ultramar)}
+.casos>li>a{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px 48px;align-items:center;padding:56px 0 96px;text-decoration:none}
+.caso-ap{grid-column:1/9;position:relative;padding-right:7%}
+.caso-ap .ap-cel{position:absolute;right:0;bottom:-6%;width:15%;transition:transform .7s var(--mola)}
+.casos>li.on .caso-ap .ap-cel{transform:translateY(-16px)}
+.mov .caso-txt[data-rev]{transition-delay:.2s}
+.caso-txt{grid-column:9/13}
+.casos>li:nth-child(even) .caso-ap{grid-column:5/13;grid-row:1;padding:0 0 0 7%}
+.casos>li:nth-child(even) .caso-ap .ap-cel{right:auto;left:0}
+.casos>li:nth-child(even) .caso-txt{grid-column:1/5;grid-row:1}
+.caso-nome{display:flex;align-items:center;gap:.18em;margin:0 0 18px;font-variation-settings:"wdth" 72,"wght" 700;font-weight:700;font-size:clamp(36px,3.9vw,64px);line-height:.95;color:var(--ultramar);text-wrap:balance}
+.caso-nome i{flex:none;width:.22em;height:.22em;border-radius:50%;background:var(--sol);transform:scale(0);transition:transform .45s var(--mola)}
+.casos>li.on .caso-nome i{transform:none}
+.caso-frase{font-size:clamp(17px,1.35vw,20px);margin:0 0 28px}
+.caso-nums{list-style:none;margin:0 0 32px;padding:0;display:flex;flex-wrap:wrap;gap:18px 28px}
+.caso-nums li{display:flex;flex-direction:column;gap:6px;font-size:15px;max-width:13ch;line-height:1.3}
+.caso-nums b{font-variation-settings:"wdth" 72,"wght" 700;font-size:clamp(28px,2.5vw,40px);line-height:1;color:var(--ultramar)}
+.caso-ver{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--ultramar);--sol-ic:currentColor}
+.caso-ver .bt-ic{width:20px;height:20px;transition:transform .4s var(--mola)}
+.casos>li.on .caso-ver .bt-ic{transform:translateX(6px)}
+@media (max-width:860px){
+  .casos>li>a{grid-template-columns:1fr;gap:28px;padding:40px 0 64px}
+  .caso-ap,.caso-txt,.casos>li:nth-child(even) .caso-ap,.casos>li:nth-child(even) .caso-txt{grid-column:1/-1;grid-row:auto}
+}
 
-/* O que faço */
-.faco ul{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;list-style:none;margin:0;padding:0}
-.faco li{border-top:3px solid var(--ultramar);padding-top:20px}
-.faco b{display:block;font-variation-settings:"wdth" 72,"wght" 700;font-size:clamp(36px,3.4vw,52px);line-height:1;color:var(--ultramar);margin-bottom:12px}
-.faco p{margin:0;max-width:34ch}
+/* Projetos: a página abre direto na lista; o sol da tela é o do case marcado (a logo do topo fica sem ponto) */
+.projetos{padding-top:min(12vh,120px)}
+.projetos h1{margin:0 0 56px;font-size:clamp(52px,8.6vw,140px);color:var(--ultramar)}
+.pg-projetos .topo .eloi-sol{visibility:hidden}
 
 /* Como trabalho: é sequência de verdade, por isso numerada */
 .como{background:var(--noite);color:var(--areia)}
-.como h2{color:var(--areia)}
+.como h2{margin:0 0 56px;font-size:clamp(40px,5vw,72px);color:var(--areia)}
 .passos{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none;margin:0;padding:0;counter-reset:p}
-.passos li{counter-increment:p}
+.passos li{counter-increment:p;border-top:3px solid #f3efe640;padding-top:24px}
 .passos li::before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--areia);color:var(--noite);font-weight:700;margin-bottom:20px}
-.passos b{display:block;font-size:24px;margin-bottom:8px}
-.passos p{margin:0;color:#f3efe6cc}
+.passos b{display:block;font-variation-settings:"wdth" 72,"wght" 700;font-size:clamp(28px,2.4vw,36px);line-height:1;margin-bottom:10px}
+.passos p{margin:0;color:#f3efe6cc;max-width:28ch}
+@media (max-width:860px){.passos{grid-template-columns:1fr 1fr;gap:40px 20px}}
+@media (max-width:520px){.passos{grid-template-columns:1fr}}
 
-/* Página de projeto */
-.volta{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-size:16px;color:var(--ultramar)}
-.cab{padding:64px var(--m) 72px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
-.cab .t{grid-column:1/9;font-size:clamp(56px,9vw,148px);color:var(--ultramar);margin-top:32px}
-.cab dl{grid-column:9/13;margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:16px}
-.cab dt{color:#060727b3}.cab dd{margin:0}
-.cab .resumo{grid-column:1/9;font-size:clamp(20px,1.8vw,26px);max-width:40ch;margin:0}
-.lado-proj{padding-top:96px}
-.lado-proj h2{margin:0;font-size:clamp(40px,5vw,72px);color:var(--ultramar)}
-.lado-proj .sub{margin:12px 0 48px;max-width:46ch}
-.fundo-proj{background:var(--ultramar);color:var(--areia)}
-.fundo-proj h2{color:var(--areia)}
-.telas{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
-.telas figure{margin:0;border-radius:16px;overflow:hidden;background:var(--ceu)}
-.telas img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.telas .g{grid-column:1/-1;aspect-ratio:16/10}
-.telas .m{grid-column:span 3;aspect-ratio:390/844}
-.telas .d{grid-column:span 6;aspect-ratio:16/10}
-.telas .p{grid-column:span 3;aspect-ratio:4/5}
-@media (min-width:861px){.telas .d,.telas .p,.telas .m{aspect-ratio:auto;height:clamp(320px,36vw,560px)}}
-.prox{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;text-decoration:none;padding:96px var(--m);border-top:3px solid var(--ultramar)}
-.prox small{display:block;font-size:16px;margin-bottom:12px}
-.prox .t{font-size:clamp(44px,7vw,104px);color:var(--ultramar);display:flex;align-items:center;gap:.25em}
-.prox .t i{width:.22em;height:.22em;border-radius:50%;background:var(--sol);transition:transform .45s var(--mola)}
-.prox:hover .t i{transform:scale(1.5)}
-
-@media (max-width:860px){
-  .topo nav{gap:16px;font-size:15px}.topo .assina{--w:96px}
-  .abre,.cab{grid-template-columns:1fr}.abre>*,.cab>*{grid-column:1/-1!important}
-  .lista{grid-template-columns:1fr}.vitrine{display:none}
-  .proj a{grid-template-columns:1fr}.proj .tipo{text-align:left}
-  .proj .mini{display:block;grid-column:1/-1;margin-top:14px;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:var(--ceu)}
-  .proj .mini img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-  .faco ul,.passos{grid-template-columns:1fr}
-  .telas .m,.telas .p{grid-column:span 6}.telas .d{grid-column:1/-1}
-}
-
-/* Página do cliente: veste o KV do cliente (variáveis --kv-* vindas de projetos.js); topo e rodapé seguem ELOI */
-.pagina-proj{background:var(--kv-fundo,var(--areia));color:var(--kv-tinta,var(--noite))}
+/* Case: veste o KV do cliente (variáveis --kv-* vindas de projetos.js); topo e rodapé seguem ELOI */
+.pagina-proj{background:var(--kv-fundo,var(--areia));color:var(--kv-tinta,var(--noite));overflow-x:clip}
 .kv{background:var(--kv-fundo);color:var(--kv-tinta)}
-.kv .t,.kv h2{font-family:var(--kv-fonte),Archivo,sans-serif;font-variation-settings:normal;font-weight:700;color:var(--kv-tinta);letter-spacing:-.01em}
-.cab.kv .t{font-size:clamp(52px,8.4vw,136px);line-height:.95}
-.cab.kv .volta{color:var(--kv-tinta)}
-.cab.kv dt{color:inherit;opacity:.7}
-.cab .abre-site{grid-column:1/-1;margin:8px 0 0}
-.kv .bt{--fundo:var(--kv-cor);--borda:var(--kv-cor);--cor:var(--kv-cor-tx)}
-.kv h2{margin:0 0 40px;font-size:clamp(40px,5vw,72px);line-height:1}
-.kv-fiz{padding-top:72px;border-top:3px solid var(--kv-tinta)}
-.fiz{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px 40px}
-.fiz li{display:flex;align-items:center;gap:14px;font-size:clamp(18px,1.5vw,22px);font-weight:600;line-height:1.25}
-.fiz svg{width:36px;height:36px;flex:none;color:var(--kv-tinta)}
-.fiz circle{fill:var(--kv-apoio)}
+.kv h2,.kv h3,.kv .t{font-family:var(--kv-fonte),Archivo,sans-serif;font-variation-settings:normal;font-weight:700;color:var(--kv-tinta);letter-spacing:-.01em}
+.kv h2{margin:0 0 48px;font-size:clamp(40px,5vw,72px);line-height:1}
+.kv .bt{--fundo:var(--kv-cor);--borda:var(--kv-cor);--cor:var(--kv-cor-tx);--sol-ic:currentColor}
+.volta{display:inline-flex;gap:8px;align-items:center;min-height:44px;text-decoration:none;font-size:16px}
+.cab{padding:40px var(--m) 72px}
+.cab .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kv-logo{display:block;margin:40px 0 32px;--hh:clamp(56px,6vw,96px);width:min(100%,420px,calc(var(--hh) * var(--a)));aspect-ratio:var(--a);background:var(--kv-tinta);-webkit-mask:var(--src) left center/contain no-repeat;mask:var(--src) left center/contain no-repeat}
+.frase-kv{font-family:var(--kv-fonte),Archivo,sans-serif;font-weight:700;font-size:clamp(32px,4.6vw,72px);line-height:1.04;letter-spacing:-.015em;max-width:20ch;margin:0 0 56px;text-wrap:balance}
+/* a frase sobe palavra por palavra, de trás de uma máscara */
+.pv{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
+.pv>span{display:inline-block}
+.mov .pv>span{transform:translateY(110%);animation:pv-sobe .9s cubic-bezier(.2,.8,.2,1) calc(.55s + var(--i)*45ms) forwards}
+@keyframes pv-sobe{to{transform:none}}
+.cab-pe{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:32px}
+.cab-pe dl{margin:0;display:grid;grid-auto-flow:column;grid-template-rows:auto auto;gap:6px 48px;font-size:16px}
+.cab-pe dt{opacity:.7}.cab-pe dd{margin:0;font-weight:600}
+/* capa: o notebook e o celular soltos sobre a cor do cliente; a página do site rola dentro deles conforme você rola */
+.kv-capa{background:var(--kv-cor);padding:clamp(40px,6vw,96px) var(--m) clamp(24px,4vw,64px);overflow:hidden}
+.capa-ap{position:relative;width:min(1180px,100%);margin:0 auto 4%;padding-right:5%}
+.capa-ap .ap-cel{position:absolute;right:0;bottom:-5%;width:15%}
+.kv-nums{padding:112px var(--m) 40px}
+.kv-nums ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.kv-nums li{border-top:3px solid var(--kv-tinta);padding-top:20px}
+.mov .kv-nums li:nth-child(2){transition-delay:.12s}.mov .kv-nums li:nth-child(3){transition-delay:.24s}
+.kv-nums b{display:block;font-family:var(--kv-fonte),Archivo,sans-serif;font-weight:700;font-size:clamp(52px,7.4vw,120px);line-height:.95;letter-spacing:-.02em;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.kv-nums span{font-size:clamp(17px,1.4vw,20px)}
+/* o pedido: o texto acende palavra por palavra conforme a página rola */
+.kv-pedido{padding-top:96px;padding-bottom:112px}
+.kv-pedido p{font-family:var(--kv-fonte),Archivo,sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,52px);line-height:1.15;letter-spacing:-.01em;max-width:26ch;margin:0}
+.mov .pl{opacity:.2;transition:opacity .35s}.mov .pl.ac{opacity:1}
+/* como foi feito: a linha de cada etapa se enche conforme a página rola */
+.kv-etapas{padding-top:0}
+.kv-etapas ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:e}
+.kv-etapas li{counter-increment:e;position:relative;padding-top:27px;--q:1}
+.kv-etapas li::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:2px;background:color-mix(in srgb,var(--kv-tinta) 18%,transparent)}
+.kv-etapas li::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:2px;background:var(--kv-tinta);transform-origin:left;transform:scaleX(var(--q))}
+.kv-etapas b{display:block;font-family:var(--kv-fonte),Archivo,sans-serif;font-size:clamp(26px,2.2vw,34px);line-height:1.05;margin-bottom:10px}
+.kv-etapas b::before{content:counter(e);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--kv-cor);color:var(--kv-cor-tx);font:700 17px/1 Archivo,sans-serif;margin-bottom:20px;transition:transform .6s var(--mola)}
+.kv-etapas p{margin:0;max-width:26ch}
+.mov .kv-etapas li>*{opacity:.25;transition:opacity .4s}.mov .kv-etapas li.ac>*{opacity:1}
+.mov .kv-etapas li:not(.ac) b::before{transform:scale(.6)}
+/* o que o site faz: texto à esquerda; à direita um palco preso na tela, que troca de cena. A tela rola dentro do aparelho. */
+.kv-funcoes{padding-top:24px;padding-bottom:40px}
+.funcoes{list-style:none;margin:0;padding:0}
+.cena{margin:0;position:relative;padding-right:7%}
+.cena .ap-cel{position:absolute;right:0;bottom:-6%;width:16%}
+.funcoes h3{margin:0 0 14px;font-size:clamp(30px,3.2vw,48px);line-height:1}
+.funcoes p{margin:0;font-size:clamp(17px,1.4vw,20px);max-width:30ch}
+.f-palco{display:none}
+@media (min-width:861px){
+  .f-quadro{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:5vw;align-items:start}
+  .funcoes>li{min-height:86svh;display:flex;align-items:center}
+  .mov .funcoes>li .f-txt{opacity:.25;transform:translateX(-12px);transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+  .mov .funcoes>li.on .f-txt{opacity:1;transform:none}
+  .f-palco{display:grid;place-items:center;position:sticky;top:110px;height:calc(100svh - 130px)}
+  .f-palco .cena{grid-area:1/1;width:min(100%,calc((100svh - 170px)*1.02));opacity:0;visibility:hidden;transform:translateY(36px) scale(.97);transition:opacity .45s,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+  .f-palco .cena.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .8s cubic-bezier(.2,.8,.2,1)}
+}
+@media (max-width:860px){
+  .funcoes>li{padding:24px 0 72px}.funcoes .cena{margin-bottom:28px}
+}
+/* e também: o site no celular, rolando, e o resto do que o produto faz */
+.kv-mao{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6vw;align-items:center}
+.mao{margin:0 auto;width:min(340px,70%)}
+.extras{list-style:none;margin:0;padding:0}
+.extras li{padding:22px 0;border-top:1px solid color-mix(in srgb,var(--kv-tinta) 22%,transparent);font-family:var(--kv-fonte),Archivo,sans-serif;font-weight:700;font-size:clamp(22px,2.3vw,34px);line-height:1.15}
+.mov .extras li:nth-child(2){transition-delay:.08s}.mov .extras li:nth-child(3){transition-delay:.16s}.mov .extras li:nth-child(4){transition-delay:.24s}
+.kv-telas h2{margin-bottom:56px}
+@media (max-width:860px){
+  .cab{padding:24px var(--m) 56px}.frase-kv{margin-bottom:40px}
+  .cab-pe dl{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:auto 1fr;gap:6px 20px}
+  .kv-nums{padding-top:72px}.kv-nums ul{grid-template-columns:1fr;gap:28px}
+  .kv-pedido{padding-top:64px;padding-bottom:72px}
+  .kv-etapas ol{grid-template-columns:1fr 1fr;gap:36px 20px}
+  .kv-mao{grid-template-columns:1fr;gap:48px}
+}
+@media (max-width:520px){.kv-etapas ol{grid-template-columns:1fr}}
 
-/* Aparelhos: o site inteiro rola dentro da tela do notebook e do iPhone */
-.aparelhos{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,20vw,290px);gap:clamp(24px,4vw,64px);align-items:end}
-.aparelhos figure{margin:0}
-.mac-tela,.iphone-tela{overflow-y:auto;overscroll-behavior:contain;background:#fff;scrollbar-width:none}
-.mac-tela::-webkit-scrollbar,.iphone-tela::-webkit-scrollbar{display:none}
-.mac-tela img,.iphone-tela img{display:block;width:100%;height:auto}
-.mac-tela{aspect-ratio:16/10;border:clamp(8px,1.1vw,16px) solid #18181b;border-bottom-width:clamp(14px,1.8vw,26px);border-radius:clamp(12px,1.4vw,20px) clamp(12px,1.4vw,20px) 0 0}
-.mac-base{display:block;height:clamp(10px,1.2vw,16px);margin:0 -7%;background:#c8c8cd;border-radius:0 0 14px 14px;position:relative}
-.mac-base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:40%;margin-left:-8%;background:#a7a7ad;border-radius:0 0 8px 8px}
-.iphone{position:relative}
-.iphone-tela{aspect-ratio:390/844;border:clamp(7px,.8vw,11px) solid #18181b;border-radius:clamp(30px,3.2vw,46px)}
-.iphone::before{content:"";position:absolute;z-index:1;top:clamp(14px,1.5vw,22px);left:50%;width:30%;height:clamp(14px,1.4vw,22px);margin-left:-15%;background:#18181b;border-radius:20px}
-.mac-tela:focus-visible,.iphone-tela:focus-visible{outline:3px solid var(--sol);outline-offset:4px}
+/* Aparelhos: notebook e celular de verdade, recortados, com a tela vazada (img/aparelhos). O conteúdo fica atrás da moldura, no retângulo da tela. */
+.ap{position:relative}
+.ap-note{aspect-ratio:1912/1266}.ap-cel{aspect-ratio:900/1837}
+.ap-m{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;pointer-events:none}
+.ap-v{position:absolute;overflow:hidden;background:#fff top/100% auto no-repeat}
+.ap-note .ap-v{left:2.82%;top:6.71%;width:94.46%;height:89.26%}
+.ap-cel .ap-v{left:5%;top:2.01%;width:91%;height:96.19%;border-radius:12.5%/5.8%}
+.ap-v>img{display:block;width:100%;height:auto;will-change:transform}
+.ap-v iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;transform:scale(var(--s,1))}
+.ap-v:focus-visible{outline:3px solid var(--sol);outline-offset:4px}
+/* Navegue no site: o site de verdade dentro dos aparelhos; a captura fica de fundo enquanto ele carrega */
+.aparelhos{position:relative;width:min(1100px,100%);margin:0 auto;padding-right:8%}
+.aparelhos .ap-cel{position:absolute;right:0;bottom:-5%;width:16%}
+@media (max-width:860px){.aparelhos{padding:0;display:grid;gap:40px;justify-items:center}.aparelhos .ap-note{width:100%}.aparelhos .ap-cel{position:relative;right:auto;bottom:auto;width:min(260px,70%)}}
 
-/* Guia Viver Bem: bloco de destaque, na cor escura do KV */
-.kv-guia{background:var(--kv-cor);color:var(--kv-cor-tx)}
-.kv-guia h2{color:var(--kv-cor-tx);font-size:clamp(56px,9vw,148px)}
-.kv-guia .sub{max-width:46ch;font-size:clamp(19px,1.6vw,24px);margin:0 0 28px}
-.kv-guia .bt{--fundo:var(--kv-apoio);--borda:var(--kv-apoio);--cor:var(--kv-tinta)}
-.kv-guia .aparelhos{margin-top:64px}
+/* Sweet & Coffee Week: as edições passam em duas fitas, uma para cada lado, conforme a página rola */
+.kv-edicoes{overflow:hidden}
+.fitas{display:grid;gap:32px;margin:0 calc(var(--m)*-1);padding:0 var(--m)}
+.fita{list-style:none;margin:0;padding:0;display:flex;gap:24px;width:max-content;will-change:transform}
+.fita li{width:clamp(170px,17vw,250px);flex:none}
+.fita img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;border-radius:14px;background:#F4EBDA;margin-bottom:12px}
+.fita b{display:block;font-family:var(--kv-fonte),Archivo,sans-serif;font-weight:700;font-size:clamp(19px,1.6vw,24px);line-height:1.1}
+.fita span{opacity:.7;font-size:15px}
+@media (prefers-reduced-motion:reduce){.fitas{overflow-x:auto}}
 
-/* Sweet & Coffee Week: as edições */
-.edicoes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:32px 24px}
-.edicoes img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;border-radius:14px;background:#F4EBDA;margin-bottom:12px}
-.edicoes b{display:block;font-family:var(--kv-fonte),Archivo,sans-serif;font-weight:700;font-size:24px;line-height:1.1}
-.edicoes span{opacity:.7;font-size:15px}
+/* Próximo case */
+.prox{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:5vw;align-items:center;text-decoration:none;padding:96px var(--m);border-top:3px solid var(--ultramar)}
+.prox small{display:block;font-size:16px;margin-bottom:12px}
+.prox .t{font-size:clamp(44px,6.4vw,104px);color:var(--ultramar);display:flex;align-items:center;gap:.25em}
+.prox .t i{flex:none;width:.22em;height:.22em;border-radius:50%;background:var(--sol);transition:transform .45s var(--mola)}
+.prox:hover .t i{transform:scale(1.5)}
+.prox-tipo{display:block;margin-top:16px}
+.prox-foto{display:block;transition:transform .8s var(--mola)}
+.prox:hover .prox-foto{transform:translateY(-10px)}
 .pagina-proj .prox{border-top-color:var(--kv-tinta);color:var(--kv-tinta)}
 .pagina-proj .prox .t{color:var(--kv-tinta);font-family:var(--kv-fonte),Archivo,sans-serif;font-variation-settings:normal;font-weight:700}
+@media (max-width:860px){.prox{grid-template-columns:1fr;gap:40px;padding:72px var(--m)}}
 
-/* Clientes da página inicial viram link para a página de cada um */
+/* Clientes: as logos levam ao site de cada um */
 .logos a{display:block;color:inherit}
 .logos a:focus-visible{outline:3px solid var(--sol);outline-offset:8px;border-radius:4px}
-
-@media (max-width:860px){
-  .aparelhos{grid-template-columns:1fr;justify-items:center}
-  .aparelhos .mac{width:100%}.aparelhos .iphone{width:min(260px,70%)}
-  .edicoes{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
-  .edicoes b{font-size:19px}
-}
-.kv-logo{grid-column:1/-1;display:block;margin-top:40px;--hh:clamp(56px,6vw,96px);width:min(100%,420px,calc(var(--hh) * var(--a)));min-width:0;aspect-ratio:var(--a);background:var(--kv-tinta);-webkit-mask:var(--src) left center/contain no-repeat;mask:var(--src) left center/contain no-repeat}
-.cab.kv .t{margin-top:24px}
-@media (max-width:860px){.mac-base{margin:0 -4%}.aparelhos .mac{width:92%}}
-.cab.kv .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.cab.kv .kv-logo{margin-bottom:8px}
-.kv-telas{padding-top:0}
-.mac-tela:has(iframe),.iphone-tela:has(iframe){overflow:hidden;position:relative;background:#fff top/100% auto no-repeat}
-.mac-tela iframe,.iphone-tela iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;transform:scale(var(--s,1))}
-
-/* menu: "Área do cliente" vira "Cliente" no celular, para caber numa linha */
-.nav-c{display:none}
-@media (max-width:760px){.nav-l{display:none}.nav-c{display:inline}}
-@media (max-width:760px){.topo nav{gap:12px}.topo nav a{white-space:nowrap}}
 
 /* Projeto do cliente: a mesma página no portal (/portal/, depois do login) e em ver.html?p=<id>. Listas com a linha da marca no topo, sem cartões. */
 .pt{padding:clamp(56px,10vh,120px) var(--m) 120px;max-width:1200px}
@@ -171,21 +205,12 @@ a{color:inherit}
 .rodape{margin-top:112px;font-size:16px}
 @media (max-width:760px){.links svg{width:26px;height:26px}}
 
-/* Contato: o canal é o WhatsApp do Wilker (o e-mail saiu da vitrine em 2026-12-09) */
+/* Contato: o canal é o WhatsApp do Wilker */
 .zap{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .zap:focus-visible{outline:3px solid var(--sol);outline-offset:4px;border-radius:4px}
 /* Rodapé: um sol só por tela (o da logo); o botão fica na tinta */
 .fim{gap:96px}
+.fim .t{text-wrap:balance}
 .fim-acao{margin:40px 0 0}.fim-zap{margin:20px 0 0}
 .fim .bt{--fundo:var(--areia);--cor:var(--ultramar);--sol-ic:currentColor}
-/* Projetos: a página abre direto na lista */
-.projetos{padding-top:min(12vh,120px);border-top:0}
-.projetos h1{margin:0 0 56px;font-size:clamp(52px,8.6vw,140px);color:var(--ultramar)}
-/* Telefone de 375 px: logo menor e "O que faço" sai do menu (a seção vem logo abaixo na rolagem) */
-@media (max-width:420px){.nav-faco{display:none!important}.topo .assina{--w:80px}.topo nav{gap:16px}}
-/* Projetos: o sol da tela é o do projeto marcado na lista; a logo do topo fica sem ponto, como no início */
-.pg-projetos .topo .eloi-sol{visibility:hidden}
-/* Menu: alvo de toque de 44 px; abaixo de 120 px a assinatura fica só "eloi" (regra da marca) */
-.topo nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
-@media (max-width:860px){.topo .assina .studio{display:none}}
-.volta{min-height:44px} /* toque de 44 px */
+.mov .passos li:nth-child(2),.mov .logos li:nth-child(2){transition-delay:.1s}.mov .passos li:nth-child(3),.mov .logos li:nth-child(3){transition-delay:.2s}.mov .passos li:nth-child(4),.mov .logos li:nth-child(4){transition-delay:.3s}

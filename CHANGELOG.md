@@ -2,6 +2,11 @@
 
 Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente primeiro.
 
+## 2026-12-10 — Site refeito: cases com telas reais
+
+- Início, Projetos e página de case refeitos: cada case mostra o pedido do cliente, as etapas e telas reais das funções do site no ar (`img/casos/`), com aparelhos recortados (`img/aparelhos/`) e movimento ao rolar.
+- Portal: login com o bloco "Aqui dentro".
+
 ## 2026-12-10 — Manual de marca público
 
 - `manual-eloi/index.html`: manual da marca publicado em /marca (redirect em `vercel.json`), com índice, downloads (logo SVG e apresentação em PDF), cores que copiam o código, prévia de compartilhamento e contato pelo WhatsApp.

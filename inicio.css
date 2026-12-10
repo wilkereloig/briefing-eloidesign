@@ -13,8 +13,8 @@ main{overflow-x:clip} /* no html quebra o topo fixo */
 .tela-i .t{font-size:clamp(52px,8.6vw,140px);color:var(--ultramar);max-width:13ch}
 /* Cor de cada frente (proposta, aguarda ok): dentro do item, a cor da frente toma o lugar do Ultramar. Teste: ?tons */
 :root{--f-site:#00988A;--f-sistemas:#16994A;--f-marca:#E0257C;--f-motion:#D99A00;--f-conteudo:#8A3FE0;--f-evento:#D7263D;--f-ativacao:#0088C7;--f-apresentacao:#9C1C5C}
-.frentes>li[data-frente]{--ultramar:var(--cor-f)}
-.frentes>li[data-frente=site]{--cor-f:var(--f-site)}.frentes>li[data-frente=sistemas]{--cor-f:var(--f-sistemas)}.frentes>li[data-frente=marca]{--cor-f:var(--f-marca)}.frentes>li[data-frente=motion]{--cor-f:var(--f-motion)}.frentes>li[data-frente=conteudo]{--cor-f:var(--f-conteudo)}.frentes>li[data-frente=evento]{--cor-f:var(--f-evento)}.frentes>li[data-frente=ativacao]{--cor-f:var(--f-ativacao)}.frentes>li[data-frente=apresentacao]{--cor-f:var(--f-apresentacao)}
+[data-frente]{--ultramar:var(--cor-f)}
+[data-frente=site]{--cor-f:var(--f-site)}[data-frente=sistemas]{--cor-f:var(--f-sistemas)}[data-frente=marca]{--cor-f:var(--f-marca)}[data-frente=motion]{--cor-f:var(--f-motion)}[data-frente=conteudo]{--cor-f:var(--f-conteudo)}[data-frente=evento]{--cor-f:var(--f-evento)}[data-frente=ativacao]{--cor-f:var(--f-ativacao)}[data-frente=apresentacao]{--cor-f:var(--f-apresentacao)}
 .tons{position:fixed;right:16px;bottom:16px;z-index:200;width:min(380px,calc(100vw - 32px));background:var(--areia);color:var(--noite);border:3px solid var(--noite);border-radius:12px;padding:14px;font-size:13px;box-shadow:0 8px 30px #06072733}
 .tons nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tons nav button{flex:1 1 22%;padding:6px 4px;border:2px solid var(--noite);border-radius:8px;background:none;font:inherit;cursor:pointer}.tons nav button.on{background:var(--noite);color:var(--areia)}
 .tons .amostras{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.tons .amostras button{aspect-ratio:1;border:0;border-radius:8px;cursor:pointer;outline-offset:2px}.tons .amostras button.on{outline:3px solid var(--noite)}
@@ -51,11 +51,11 @@ main{overflow-x:clip} /* no html quebra o topo fixo */
 .d-sis .ln:first-child b{animation:aprova 2.6s infinite}
 @keyframes fila{0%,30%{transform:translateY(0)}55%,100%{transform:translateY(34px)}}
 @keyframes aprova{0%,45%{background:var(--ceu)}60%,100%{background:var(--ultramar)}}
-.frentes>li.on .d-sis .lado i,.frentes>li.on .d-sis .sis-topo .b,.frentes>li.on .d-sis .medidor i{transform:none}
-.frentes>li.on .d-sis .ln{opacity:1}
-.frentes>li.on .d-sis .fila{animation:fila 2.6s cubic-bezier(.34,1.3,.64,1) .8s infinite}
-.frentes>li.on .d-sis .lado i:nth-child(2){transition-delay:.08s}.frentes>li.on .d-sis .lado i:nth-child(3){transition-delay:.16s}
-.frentes>li.on .d-sis .ln:nth-child(3){transition-delay:.15s}.frentes>li.on .d-sis .ln:nth-child(4){transition-delay:.3s}.frentes>li.on .d-sis .ln:nth-child(5){transition-delay:.45s}
+.d-sis.on .lado i,.d-sis.on .sis-topo .b,.d-sis.on .medidor i{transform:none}
+.d-sis.on .ln{opacity:1}
+.d-sis.on .fila{animation:fila 2.6s cubic-bezier(.34,1.3,.64,1) .8s infinite}
+.d-sis.on .lado i:nth-child(2){transition-delay:.08s}.d-sis.on .lado i:nth-child(3){transition-delay:.16s}
+.d-sis.on .ln:nth-child(3){transition-delay:.15s}.d-sis.on .ln:nth-child(4){transition-delay:.3s}.d-sis.on .ln:nth-child(5){transition-delay:.45s}
 /* Marca: a grade aparece, o símbolo se desenha sobre ela, ganha cor e carimba as peças */
 .d-mar{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;gap:14px 22px;background-image:linear-gradient(#cbd5ff00 0 0);background-size:22px 22px}
 .d-mar::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ceu) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(var(--ceu) 1px,transparent 1px) 0 0/22px 22px;opacity:0;transition:opacity .5s}
@@ -76,23 +76,23 @@ main{overflow-x:clip} /* no html quebra o topo fixo */
 .d-mar .cartao{width:58px;height:36px}.d-mar .cel{width:28px;height:48px;border-radius:7px!important}
 .d-mar .pecas>i>i{width:12px;height:12px;border-radius:50%;background:var(--ultramar);transform:scale(0);transition:transform .45s var(--mola) 2.3s}
 .d-mar .cel>i{transition-delay:2.4s!important}
-.frentes>li.on .d-mar::before{opacity:.7}
-.frentes>li.on .d-mar .tr{stroke-dashoffset:0}.frentes>li.on .d-mar .tr+.tr{transition-delay:.2s}
-.frentes>li.on .d-mar .ch,.frentes>li.on .d-mar .nome i,.frentes>li.on .d-mar .chips i,.frentes>li.on .d-mar .pecas>i>i{transform:none}
-.frentes>li.on .d-mar .pecas>i{opacity:1;transform:none}
-.frentes>li.on .d-mar .chips i:nth-child(1){transition-delay:1.5s}.frentes>li.on .d-mar .chips i:nth-child(2){transition-delay:1.58s}.frentes>li.on .d-mar .chips i:nth-child(3){transition-delay:1.66s}.frentes>li.on .d-mar .chips i:nth-child(4){transition-delay:1.74s}
-.frentes>li.on .d-site .b{transform:none}
-.frentes>li.on .d-site .b2{transition-delay:.08s}.frentes>li.on .d-site .b3{transition-delay:.16s}.frentes>li.on .d-site .b4{transition-delay:.24s}.frentes>li.on .d-site .b5{transition-delay:.32s}.frentes>li.on .d-site .b6{transition-delay:.44s}
+.d-mar.on::before{opacity:.7}
+.d-mar.on .tr{stroke-dashoffset:0}.d-mar.on .tr+.tr{transition-delay:.2s}
+.d-mar.on .ch,.d-mar.on .nome i,.d-mar.on .chips i,.d-mar.on .pecas>i>i{transform:none}
+.d-mar.on .pecas>i{opacity:1;transform:none}
+.d-mar.on .chips i:nth-child(1){transition-delay:1.5s}.d-mar.on .chips i:nth-child(2){transition-delay:1.58s}.d-mar.on .chips i:nth-child(3){transition-delay:1.66s}.d-mar.on .chips i:nth-child(4){transition-delay:1.74s}
+.d-site.on .b{transform:none}
+.d-site.on .b2{transition-delay:.08s}.d-site.on .b3{transition-delay:.16s}.d-site.on .b4{transition-delay:.24s}.d-site.on .b5{transition-delay:.32s}.d-site.on .b6{transition-delay:.44s}
 @keyframes resp{0%,30%{width:100%}45%,80%{width:34%}95%,100%{width:100%}}
 @keyframes resp-nav{0%,30%{transform:none}45%,80%{transform:scaleX(.28)}95%,100%{transform:none}}
-.frentes>li.on .d-site .pag{animation:resp 7s cubic-bezier(.65,0,.35,1) 1.4s infinite}
-.frentes>li.on .d-site .b2{animation:resp-nav 7s cubic-bezier(.65,0,.35,1) 1.4s infinite}
+.d-site.on .pag{animation:resp 7s cubic-bezier(.65,0,.35,1) 1.4s infinite}
+.d-site.on .b2{animation:resp-nav 7s cubic-bezier(.65,0,.35,1) 1.4s infinite}
 /* Marca viva: depois de montado, o símbolo veste as cores da paleta, uma de cada vez */
 @keyframes veste{0%,22%{fill:var(--ultramar)}28%,47%{fill:var(--noite)}53%,72%{fill:var(--ceu)}78%,100%{fill:var(--ultramar)}}
 @keyframes marca-chip{0%,22%,100%{transform:none}25%{transform:scale(1.25)}}
-.frentes>li.on .d-mar .ch{animation:veste 8s 2.6s infinite}
-.frentes>li.on .d-mar .chips i{animation:marca-chip 8s infinite}
-.frentes>li.on .d-mar .chips i:nth-child(1){animation-delay:2.6s}.frentes>li.on .d-mar .chips i:nth-child(2){animation-delay:4.6s}.frentes>li.on .d-mar .chips i:nth-child(3){animation-delay:6.6s}.frentes>li.on .d-mar .chips i:nth-child(4){animation-delay:8.6s}
+.d-mar.on .ch{animation:veste 8s 2.6s infinite}
+.d-mar.on .chips i{animation:marca-chip 8s infinite}
+.d-mar.on .chips i:nth-child(1){animation-delay:2.6s}.d-mar.on .chips i:nth-child(2){animation-delay:4.6s}.d-mar.on .chips i:nth-child(3){animation-delay:6.6s}.d-mar.on .chips i:nth-child(4){animation-delay:8.6s}
 @media (max-width:860px){.d-mar .simb{max-height:96px}.d-mar .chips i{width:18px;height:18px}.d-mar .cartao{width:44px;height:28px}.d-mar .cel{width:22px;height:38px}}
 /* Motion: a bola anda pela cena enquanto a agulha corre a linha do tempo e passa pelos quadros-chave */
 .d-mot{display:grid;grid-template-rows:1fr 34px;gap:12px}
@@ -102,9 +102,9 @@ main{overflow-x:clip} /* no html quebra o topo fixo */
 .d-mot .k{position:absolute;top:50%;width:12px;height:12px;background:var(--ultramar);transform:translate(-50%,-50%) rotate(45deg) scale(0);transition:transform .4s var(--mola)}
 .d-mot .k1{left:10%}.d-mot .k2{left:50%;transition-delay:.1s}.d-mot .k3{left:90%;transition-delay:.2s}
 .d-mot .cab{position:absolute;top:-6px;bottom:-6px;left:10%;width:3px;border-radius:2px;background:var(--noite);opacity:0}
-.frentes>li.on .d-mot .bola{transform:none;animation:mot-bola 3.2s cubic-bezier(.45,0,.25,1) .6s infinite}
-.frentes>li.on .d-mot .k{transform:translate(-50%,-50%) rotate(45deg)}
-.frentes>li.on .d-mot .cab{opacity:1;animation:mot-cab 3.2s cubic-bezier(.45,0,.25,1) .6s infinite}
+.d-mot.on .bola{transform:none;animation:mot-bola 3.2s cubic-bezier(.45,0,.25,1) .6s infinite}
+.d-mot.on .k{transform:translate(-50%,-50%) rotate(45deg)}
+.d-mot.on .cab{opacity:1;animation:mot-cab 3.2s cubic-bezier(.45,0,.25,1) .6s infinite}
 @keyframes mot-bola{0%{left:8%;top:62%}25%{top:12%}50%{left:46%;top:62%}75%{top:30%}100%{left:84%;top:62%}}
 @keyframes mot-cab{from{left:10%}to{left:90%}}
 /* Conteúdo: o feed sobe e o post novo entra no topo */
@@ -113,9 +113,9 @@ main{overflow-x:clip} /* no html quebra o topo fixo */
 .d-con .feed{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .d-con .feed i{aspect-ratio:1;border-radius:3px;background:var(--ceu);transform:scale(0);transition:transform .4s var(--mola)}
 .d-con .feed i:nth-child(3n+1){background:var(--ultramar)}.d-con .feed i:nth-child(5n){background:var(--noite)}
-.frentes>li.on .d-con .feed i{transform:none}
-.frentes>li.on .d-con .feed{animation:con-sobe 4s cubic-bezier(.65,0,.35,1) 1s infinite}
-.frentes>li.on .d-con .feed i:first-child{animation:con-novo 4s var(--mola) 1s infinite}
+.d-con.on .feed i{transform:none}
+.d-con.on .feed{animation:con-sobe 4s cubic-bezier(.65,0,.35,1) 1s infinite}
+.d-con.on .feed i:first-child{animation:con-novo 4s var(--mola) 1s infinite}
 @keyframes con-sobe{0%,40%{transform:none}60%,100%{transform:translateY(-30%)}}
 @keyframes con-novo{0%,60%{transform:none}70%{transform:scale(1.3)}80%,100%{transform:none}}
 /* Evento: o painel se monta e a credencial balança no cordão */
@@ -127,9 +127,9 @@ main{overflow-x:clip} /* no html quebra o topo fixo */
 .d-eve .fio{width:3px;height:30%;background:var(--noite);transform:scaleY(0);transform-origin:top;transition:transform .4s}
 .d-eve .cartao{flex:1;width:100%;box-sizing:border-box;border-radius:10px;background:var(--ultramar);padding:12px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;transform:translateY(-120%);opacity:0;transition:transform .6s var(--mola),opacity .2s}
 .d-eve .cartao i{height:8px;border-radius:4px;background:var(--areia)}.d-eve .cartao i+i{width:60%}
-.frentes>li.on .d-eve .painel i,.frentes>li.on .d-eve .fio{transform:none}
-.frentes>li.on .d-eve .cartao{transform:none;opacity:1;transition-delay:.3s}
-.frentes>li.on .d-eve .cred{animation:eve-balanca 3.6s ease-in-out 1s infinite}
+.d-eve.on .painel i,.d-eve.on .fio{transform:none}
+.d-eve.on .cartao{transform:none;opacity:1;transition-delay:.3s}
+.d-eve.on .cred{animation:eve-balanca 3.6s ease-in-out 1s infinite}
 @keyframes eve-balanca{0%,100%{transform:rotate(0)}25%{transform:rotate(7deg)}75%{transform:rotate(-7deg)}}
 /* Ativação: aperta o botão, a roleta gira, freia e o prêmio pula */
 .d-ati{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;justify-items:start}
@@ -139,9 +139,9 @@ main{overflow-x:clip} /* no html quebra o topo fixo */
 .d-ati .lado-a{display:flex;flex-direction:column;gap:16px;width:100%}
 .d-ati .bt-a{width:70%;height:44px;border-radius:12px;background:var(--ultramar)}
 .d-ati .premio{width:44px;height:44px;border-radius:50%;background:var(--sol);transform:scale(0)}
-.frentes>li.on .d-ati .giro{transform:scale(1);animation:ati-gira 4.5s cubic-bezier(.2,.7,.1,1) .9s infinite}
-.frentes>li.on .d-ati .bt-a{animation:ati-aperta 4.5s .9s infinite}
-.frentes>li.on .d-ati .premio{animation:ati-premio 4.5s var(--mola) .9s infinite}
+.d-ati.on .giro{transform:scale(1);animation:ati-gira 4.5s cubic-bezier(.2,.7,.1,1) .9s infinite}
+.d-ati.on .bt-a{animation:ati-aperta 4.5s .9s infinite}
+.d-ati.on .premio{animation:ati-premio 4.5s var(--mola) .9s infinite}
 @keyframes ati-gira{0%{transform:rotate(0)}60%,100%{transform:rotate(1110deg)}}
 @keyframes ati-aperta{0%,6%{transform:none}2%{transform:scale(.92)}}
 @keyframes ati-premio{0%,60%{transform:scale(0)}68%,92%{transform:scale(1)}100%{transform:scale(0)}}
@@ -152,10 +152,10 @@ main{overflow-x:clip} /* no html quebra o topo fixo */
 .d-apr .slides>i b{height:16px;border-radius:6px;background:var(--ultramar)}.d-apr .slides>i b+b{width:55%;height:10px;background:var(--ceu)}
 .d-apr .slides>i:nth-child(2){background:var(--ultramar)}.d-apr .slides>i:nth-child(2) b{background:var(--areia)}
 .d-apr .pontos{display:flex;gap:8px;justify-content:center}.d-apr .pontos i{width:12px;height:12px;border-radius:50%;background:var(--ceu)}
-.frentes>li.on .d-apr .slides>i{animation:apr-slide 7.5s cubic-bezier(.65,0,.35,1) infinite}
-.frentes>li.on .d-apr .slides>i:nth-child(2){animation-delay:2.5s}.frentes>li.on .d-apr .slides>i:nth-child(3){animation-delay:5s}
-.frentes>li.on .d-apr .pontos i{animation:apr-ponto 7.5s infinite}
-.frentes>li.on .d-apr .pontos i:nth-child(2){animation-delay:2.5s}.frentes>li.on .d-apr .pontos i:nth-child(3){animation-delay:5s}
+.d-apr.on .slides>i{animation:apr-slide 7.5s cubic-bezier(.65,0,.35,1) infinite}
+.d-apr.on .slides>i:nth-child(2){animation-delay:2.5s}.d-apr.on .slides>i:nth-child(3){animation-delay:5s}
+.d-apr.on .pontos i{animation:apr-ponto 7.5s infinite}
+.d-apr.on .pontos i:nth-child(2){animation-delay:2.5s}.d-apr.on .pontos i:nth-child(3){animation-delay:5s}
 @keyframes apr-slide{0%{opacity:0;transform:translateX(30%)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateX(-30%)}}
 @keyframes apr-ponto{0%,33%{background:var(--ultramar)}34%,100%{background:var(--ceu)}}
 @media (prefers-reduced-motion:reduce){.demo *{transition:none!important;animation:none!important}}
@@ -254,3 +254,19 @@ html.vt-fecha::view-transition-old(root){z-index:2;animation:vt-fecha .45s cubic
 .clientes .logos img{display:block;width:calc(var(--h)*var(--a));max-width:100%;height:auto;aspect-ratio:var(--a);object-fit:contain}
 @media (max-width:860px){.clientes .logos img{width:calc(var(--h)*var(--a)*.62)}}
 .clientes .logos a{padding:14px 0} /* toque de 44 px nas logos baixas */
+
+/* O que faço no computador: lista à esquerda, uma demo só à direita, presa na tela; a frente ativa ganha a cor dela */
+.palco-f{display:none}
+@media (min-width:861px){
+  .oque .quadro{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:5vw;align-items:start}
+  .oque .frentes>li{grid-template-columns:1fr;padding:36px 0}
+  .oque .frentes>li>div>b{transition:color .35s}
+  .oque .frentes>li:not(.on)>div>b{color:color-mix(in srgb,var(--noite) 28%,var(--areia))}
+  .oque .frentes>li:not(.on){border-top-color:color-mix(in srgb,var(--noite) 15%,var(--areia))}
+  .palco-f{display:block;position:sticky;top:calc(50svh - clamp(150px,14vw,210px));height:clamp(300px,28vw,420px)}
+  .palco-f .demo{position:absolute;inset:0;height:auto;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+  .palco-f .demo.on{opacity:1;visibility:visible;transition:opacity .35s}
+}
+/* Projetos no início: o sol-guia pousa no nome do case do meio da tela (um sol só) */
+.casos-i h2{margin:0 0 48px;font-size:clamp(52px,8.6vw,140px);color:var(--ultramar)}
+.inicio .caso-nome i{transform:none;background:none}
