@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Serviços · eloi studio</title>
+<meta name="description" content="Site, sistema, marca, ativação, apresentação, motion, conteúdo e evento. O que o eloi studio entrega em cada frente.">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="eloi studio"><meta property="og:title" content="Serviços · eloi studio"><meta property="og:url" content="https://www.eloidesign.com.br/servicos.html"><meta property="og:image" content="https://www.eloidesign.com.br/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="manual-eloi/marca.css">
+<link rel="stylesheet" href="site.css">
+<style>
+.ab{padding:var(--e8) var(--m) var(--e7)}
+.ab h1{margin-bottom:var(--e6)}
+/* atalhos para cada frente: rolam para o lado no celular */
+.atalhos{list-style:none;margin:var(--e7) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--e3)}
+.atalhos a{display:inline-flex;align-items:center;gap:var(--e2);height:var(--h-controle-p);padding:0 var(--e4);border:var(--traco) solid var(--linha-forte);border-radius:var(--c-controle);color:var(--noite);text-decoration:none;font-weight:600;font-size:var(--t-legenda)}
+.atalhos a:hover{border-color:var(--ultramar);color:var(--ultramar)}
+@media (max-width:767px){.atalhos{flex-wrap:nowrap;overflow-x:auto;margin:var(--e6) calc(var(--m)*-1) 0;padding:0 var(--m) var(--e2);scroll-snap-type:x mandatory;scroll-padding-inline:var(--m)}.atalhos li{flex:none;scroll-snap-align:start}}
+/* frente grande: nome, o que entrego, trabalho dessa frente */
+.fr .tx{grid-column:1/7}
+.fr .tx p{font-size:var(--t-4);line-height:1.3;margin:0 0 var(--e7)}
+.fr .lado{grid-column:8/13}
+.fr h3{margin-bottom:var(--e4)}
+.entrega{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.entrega li{display:flex;align-items:center;gap:var(--e4);min-height:64px;border-top:1px solid var(--linha);font-variation-settings:"wdth" 72,"wght" 700;font-weight:700;font-size:var(--t-4)}
+.entrega li:last-child{border-bottom:1px solid var(--linha)}
+.entrega .ic{width:32px;height:32px}
+.casos-fr{list-style:none;margin:0;padding:0}
+.casos-fr a{display:flex;justify-content:space-between;align-items:center;gap:var(--e4);min-height:56px;padding:var(--e3) 0;border-top:1px solid var(--linha);color:inherit;text-decoration:none}
+.casos-fr li:last-child a{border-bottom:1px solid var(--linha)}
+.casos-fr b{display:block;color:var(--ultramar)}
+.casos-fr .bt-ic{width:20px;height:20px;color:var(--ultramar)}
+.casos-fr a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+/* as outras seis: nome à esquerda, o que é e o que entra à direita */
+.seis{list-style:none;margin:0;padding:0}
+.seis>li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--e4) var(--calha);padding:var(--e6) 0;border-top:1px solid #f3efe633;scroll-margin-top:96px}
+.seis>li:last-child{border-bottom:1px solid #f3efe633}
+.seis h3{grid-column:1/5;font-size:var(--t-3);color:var(--areia)}
+.seis .d{grid-column:6/13}
+.seis .d p{margin:0 0 var(--e4)}
+.seis .itens{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--e3) var(--e5)}
+.seis .itens li{display:flex;align-items:center;gap:var(--e2);font-weight:600}
+@media (max-width:767px){.seis>li{grid-template-columns:1fr}.seis h3,.seis .d{grid-column:1}.fr .tx,.fr .lado{grid-column:1}}
+</style>
+</head>
+<body data-pg="servicos">
+<main>
+  <section class="ab" aria-labelledby="h-serv"><div class="w">
+    <h1 id="h-serv">Serviços</h1>
+    <div class="acoes"><a class="bt" data-zap data-ic="seta">Começar um projeto</a></div>
+    <ul class="atalhos" id="atalhos" aria-label="Frentes"></ul>
+  </div></section>
+  <div id="frentes"></div>
+  <section class="s azul" aria-labelledby="h-tambem"><div class="w">
+    <div class="cab"><h2 id="h-tambem">Também faço</h2></div>
+    <ul class="seis" id="seis"></ul>
+  </div></section>
+  <section class="s" aria-labelledby="h-como"><div class="w">
+    <div class="cab"><h2 id="h-como">Como funciona</h2></div>
+    <ol class="etapas">
+      <li class="entra"><b>Estudo</b><p>Olho o seu negócio, o que você tem hoje e quem faz parecido.</p></li>
+      <li class="entra"><b>Plano</b><p>Digo o que fazer primeiro e o que pode esperar.</p></li>
+      <li class="entra"><b>Briefing</b><p>Um formulário feito para o seu projeto, para nada ficar de fora.</p></li>
+      <li class="entra"><b>Orçamento</b><p>Preço e prazo por escrito, antes de começar.</p></li>
+    </ol>
+  </div></section>
+</main>
+<script src="projetos.js"></script>
+<script src="frentes.js"></script>
+<script src="site.js"></script>
+<script>
+const casosDe=k=>PROJETOS.filter(p=>p.fiz.some(f=>f[0]===k));
+document.getElementById('atalhos').innerHTML=FRENTES.map(([k,n])=>`<li><a href="#${k}">${n}</a></li>`).join('');
+document.getElementById('frentes').innerHTML=FRENTES.slice(0,2).map(([k,n,f],i)=>{const cs=casosDe(k);return `
+  <section class="s fr${i?' branco':''}" id="${k}" aria-labelledby="h-${k}" style="--fc:var(--f-${k})"><div class="w">
+    <div class="cab"><h2 id="h-${k}">${n}</h2></div>
+    <div class="g">
+      <div class="tx"><p>${f}</p><h3>O que entrego</h3><ul class="entrega">${FRENTES_ITENS[k].map(it=>`<li>${iconeFrente(it)}${it[0]}</li>`).join('')}</ul></div>
+      ${cs.length?`<div class="lado"><h3>Onde já fiz</h3><ul class="casos-fr">${cs.map(p=>`<li><a href="projeto.html?c=${p.id}" data-abrir><span><b>${p.nome}</b><span class="leg">${(p.fiz.find(x=>x[0]===k)[2]||p.tipo)}</span></span>${ELOI.BT.seta}</a></li>`).join('')}</ul></div>`:''}
+    </div>
+  </div></section>`}).join('');
+document.getElementById('seis').innerHTML=FRENTES.slice(2).map(([k,n,f])=>`<li id="${k}" class="entra" style="--fc:var(--f-${k})"><h3>${n}</h3><div class="d"><p>${f}</p><ul class="itens">${FRENTES_ITENS[k].map(it=>`<li>${iconeFrente(it)}${it[0]}</li>`).join('')}</ul></div></li>`).join('');
+entrar();
+</script>
+<script src="manual-eloi/marca.js"></script>
+</body>
+</html>

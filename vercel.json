@@ -6,11 +6,6 @@
   "outputDirectory": ".",
   "redirects": [
     {
-      "source": "/marca",
-      "destination": "/manual-eloi/",
-      "permanent": false
-    },
-    {
       "source": "/manual",
       "destination": "/manual-eloi/",
       "permanent": false

@@ -2,44 +2,54 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Projetos e clientes — eloi studio, Natal (RN)</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="eloi studio"><meta property="og:title" content="Projetos e clientes · eloi studio"><meta property="og:description" content="Sites, sistemas, marcas e campanhas que fiz para Sweet &amp; Coffee Week, Cazzabela e Guia Viver Bem."><meta property="og:url" content="https://www.eloidesign.com.br/projetos.html"><meta property="og:image" content="https://www.eloidesign.com.br/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="eloi studio, logo eloi com o sol laranja no ponto do i"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.eloidesign.com.br/og.png">
-<meta name="description" content="Como fiz os sites, sistemas e marcas da Sweet &amp; Coffee Week, da Cazzabela e do Guia Viver Bem: o pedido, as etapas e o que cada site faz.">
-<link rel="canonical" href="https://www.eloidesign.com.br/projetos.html">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Projetos · eloi studio</title>
+<meta name="description" content="Projetos do eloi studio: Sweet & Coffee Week, Cazzabela e Guia Viver Bem. Marca, site e sistema feitos pela mesma mão.">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="eloi studio"><meta property="og:title" content="Projetos · eloi studio"><meta property="og:url" content="https://www.eloidesign.com.br/projetos.html"><meta property="og:image" content="https://www.eloidesign.com.br/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="manual-eloi/marca.css">
 <link rel="stylesheet" href="site.css">
+<style>
+.topo-pg{padding:var(--e8) var(--m) var(--e7)}
+.pj{list-style:none;margin:0;padding:0}
+.pj>li{padding:var(--e8) 0;border-top:1px solid var(--linha-forte)}
+.pj>li:last-child{padding-bottom:0}
+.pj a.bloco{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--e6) var(--calha);align-items:start;color:inherit;text-decoration:none}
+.pj .par{grid-column:1/8;padding-bottom:6%}
+.pj .tx{grid-column:9/13}
+.pj h2{font-size:var(--t-2);margin-bottom:var(--e3)}
+.pj .tx>p{margin:var(--e5) 0 var(--e6)}
+.pj .numeros{display:grid;gap:var(--e5);margin-bottom:var(--e6)}
+.pj .numeros b{font-size:var(--t-3)}
+.pj .ap-note{transition:transform .6s var(--mola)}
+.pj a:hover .ap-note,.pj li.vivo .ap-note{transform:translateY(-6px) rotate(-.6deg)}
+.pj .vai{display:inline-flex;align-items:center;gap:var(--e3);color:var(--ultramar);font-weight:600;min-height:44px}
+.pj .vai span{padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 3px no-repeat}
+.pj .vai .bt-ic{width:20px;height:20px}
+@media (max-width:767px){.pj a.bloco{grid-template-columns:1fr}.pj .par,.pj .tx{grid-column:1}.pj>li{padding:var(--e7) 0}}
+</style>
 </head>
-<body class="pg-projetos">
-<div class="abertura" aria-hidden="true"></div>
-
-<header class="topo">
-  <a class="assina" href="index.html" data-abrir aria-label="eloi studio, início"><span class="eloi"></span><span class="studio">studio</span></a>
-  <nav aria-label="Principal"><a href="projetos.html" aria-current="page">Projetos</a><a class="nav-faco" href="index.html#faco" data-abrir>O que faço</a><a href="#contato">Contato</a><a href="portal/"><span class="nav-l">Área do cliente</span><span class="nav-c">Cliente</span></a></nav>
-</header>
-
+<body data-pg="projetos" data-contato="Quer um projeto assim?">
 <main>
-<section class="projetos" id="projetos">
-  <h1 class="t">Projetos</h1>
-  <ul class="casos" data-casos></ul>
-</section>
+  <section class="topo-pg"><div class="w"><h1>Projetos</h1></div></section>
+  <section class="s cola"><div class="w"><ul class="pj" id="pj"></ul></div></section>
 </main>
-
-<section class="fim" id="contato">
-  <div>
-    <p class="t">Tem um projeto? Me chama.</p>
-    <p class="fim-acao"><a class="bt" href="https://wa.me/5584991150600?text=Oi%2C%20Wilker!%20Tenho%20um%20projeto." target="_blank" rel="noopener">Começar um projeto<svg class="bt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12H14M9.6 6.6 15 12 9.6 17.4"/><circle cx="20.2" cy="12" r="3" fill="var(--sol-ic,var(--sol))" stroke="none"/></svg></a></p>
-    <p class="fim-zap">ou no WhatsApp <a class="zap" href="https://wa.me/5584991150600?text=Oi%2C%20Wilker!%20Tenho%20um%20projeto." target="_blank" rel="noopener">(84) 99115-0600</a></p>
-  </div>
-  <div class="assina" style="--w:220px"><span class="eloi"></span><span class="studio">studio</span></div>
-</section>
-
 <script src="projetos.js"></script>
-<script src="manual-eloi/marca.js"></script>
 <script src="site.js"></script>
+<script>
+const ap=(c,m,alt)=>`<span class="par"><span class="ap ap-note"><img src="img/aparelhos/navegador.webp" alt="" width="1912" height="1293"><img class="sc" src="img/casos/${c}-d.webp" alt="${alt}"></span>`+
+  `<span class="ap ap-cel"><img class="sc" src="img/casos/${m}-m.webp" alt=""><img src="img/aparelhos/celular.webp" alt="" width="782" height="1600"></span></span>`;
+document.getElementById('pj').innerHTML=PROJETOS.map((p,i)=>`<li class="entra vive"><a class="bloco" href="projeto.html?c=${p.id}" data-abrir>
+  ${ap(p.capa,p.capaM||p.capa,'Tela do site '+p.nome)}
+  <div class="tx"><h2>${p.nome}</h2><span class="leg">${p.tipo}</span><p>${p.frase}</p>
+    <ul class="numeros">${p.numeros.map(n=>`<li><b>${n[0]}</b><span class="leg">${n[1]}</span></li>`).join('')}</ul>
+    <span class="vai"><span>Ver o projeto</span>${ELOI.BT.seta}</span></div></a></li>`).join('');
+entrar();
+</script>
+<script src="manual-eloi/marca.js"></script>
 </body>
 </html>

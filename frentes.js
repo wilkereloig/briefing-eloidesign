@@ -40,10 +40,15 @@ evento:[
  ['Estande','M3.6 9H20.4M5.2 9V20.4M18.8 9V20.4M3.6 20.4H20.4M9 20.4V14.8H15V20.4',12,5],
  ['Brinde','M5 7.6H15.6V15.6C15.6 18.2 13.8 20 11.2 20H9.4C6.8 20 5 18.2 5 15.6V7.6ZM15.6 9.8H17C18.8 9.8 19.8 11 19.8 12.6S18.8 15.4 17 15.4H15.6',10.3,13.2]]
 };
-window.iconeFrente=([nome,d,x,y])=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/><circle cx="${x}" cy="${y}" r="3" stroke="none"/></svg>`;
-document.querySelectorAll('.frentes>li[data-frente]').forEach(li=>{
-  const it=window.FRENTES_ITENS[li.dataset.frente];if(!it)return;
-  const ul=document.createElement('ul');ul.className='itens';
-  ul.innerHTML=it.map(i=>`<li>${window.iconeFrente(i)}<span>${i[0]}</span></li>`).join('');
-  li.querySelector(':scope>div').append(ul);
-});
+// As 8 frentes (aprovadas pelo Wilker, 2026-12-08), na ordem do site. cor: só para identificar a frente.
+window.FRENTES=[
+ ['site','Site','Desenho e programo o site inteiro, do primeiro rascunho ao site no ar.'],
+ ['sistemas','Sistemas','O sistema que organiza o negócio por trás do site: pedidos, orçamento, agenda, clientes.'],
+ ['ativacao','Ativação','Jogo e tela interativa para evento e ponto de venda.'],
+ ['marca','Marca','Logo, cores, ícones e o manual para usar tudo certo.'],
+ ['apresentacao','Apresentação','Apresentação de vendas, book e proposta.'],
+ ['motion','Motion','Vídeo curto, animação e logo animada.'],
+ ['conteudo','Conteúdo','Post, carrossel e stories na identidade da marca.'],
+ ['evento','Evento','Convite, credencial, estande e brinde.']];
+// Ícone de um item: [nome, traço, sol x, sol y]. O sol fica na cor da frente (--fc).
+window.iconeFrente=([nome,d,x,y])=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/><circle cx="'+x+'" cy="'+y+'" r="3" style="fill:var(--fc)"/></svg>';

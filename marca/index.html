@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marca · eloi studio</title>
+<meta name="description" content="A marca do eloi studio: logo para baixar, cores, fonte e a apresentação em PDF.">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="eloi studio"><meta property="og:title" content="Marca · eloi studio"><meta property="og:url" content="https://www.eloidesign.com.br/marca/"><meta property="og:image" content="https://www.eloidesign.com.br/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../manual-eloi/marca.css">
+<link rel="stylesheet" href="../site.css">
+<style>
+.ab{padding:var(--e8) var(--m) var(--e7)}
+.ab h1{margin-bottom:var(--e6)}
+/* a logo nos dois fundos da marca */
+.logo-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--calha)}
+.logo-2 figure{margin:0}
+.logo-2 .f{aspect-ratio:4/3;border-radius:var(--c-painel);display:flex;align-items:center;padding:0 12%}
+.logo-2 .f .assina{--w:min(100%,360px)}
+.logo-2 .claro{background:var(--areia);--tinta:var(--ultramar)}
+.logo-2 .escuro{background:var(--ultramar);--tinta:var(--areia);--cor-studio:var(--areia)}
+.logo-2 figcaption{margin-top:var(--e3)}
+/* cores: faixa na proporção do uso */
+.faixa{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:5fr 3fr 2fr 1.4fr 1.2fr;min-height:360px}
+.faixa li{display:flex}
+.faixa button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--e1);padding:var(--e5);font-size:var(--t-legenda)}
+.faixa b{font-variation-settings:"wdth" 72,"wght" 700;font-size:var(--t-4);line-height:1}
+.faixa .cp{margin-top:var(--e3);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.faixa button:focus-visible{outline:var(--traco) solid var(--sol);outline-offset:-6px}
+/* fonte */
+.aa{font-variation-settings:"wdth" 72,"wght" 700;font-size:clamp(140px,22vw,320px);line-height:.8;color:var(--ultramar);margin:0 0 var(--e6)}
+.aa span{font-variation-settings:"wdth" 100,"wght" 400;color:var(--noite)}
+@media (max-width:767px){
+  .logo-2{grid-template-columns:1fr}
+  .faixa{grid-template-columns:1fr 1fr;min-height:0}.faixa li{min-height:132px}.faixa li:first-child{grid-column:1/-1}
+}
+</style>
+</head>
+<body data-pg="marca" data-raiz="../">
+<main>
+  <section class="ab" aria-labelledby="h-marca"><div class="w">
+    <h1 id="h-marca">Marca</h1>
+    <div class="acoes">
+      <a class="bt" href="../manual-eloi/eloi.svg" download="eloi-studio-logo.svg" data-ic="baixa">Baixar a logo</a>
+      <a class="bt bt-contorno" href="../manual-eloi/" data-ic="seta">Ver o manual</a>
+    </div>
+  </div></section>
+
+  <section class="s branco" aria-labelledby="h-logo"><div class="w">
+    <div class="cab"><h2 id="h-logo">Logo</h2></div>
+    <div class="logo-2">
+      <figure><div class="f claro"><span class="assina"><span class="eloi"></span><span class="studio">studio</span></span></div><figcaption class="leg">Em fundo claro: eloi em Ultramar.</figcaption></figure>
+      <figure><div class="f escuro"><span class="assina"><span class="eloi"></span><span class="studio">studio</span></span></div><figcaption class="leg">Em fundo Ultramar: eloi em Areia. O sol fica sempre laranja.</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="s" aria-labelledby="h-cores"><div class="w">
+    <div class="cab"><h2 id="h-cores">Cores</h2><span class="leg">Toque para copiar</span></div>
+  </div>
+  <ul class="faixa" id="faixa"></ul></section>
+
+  <section class="s branco" aria-labelledby="h-fonte"><div class="w">
+    <div class="cab"><h2 id="h-fonte">Fonte</h2></div>
+    <p class="aa" aria-hidden="true">Aa<span>Aa</span></p>
+    <p>Archivo, uma família só: título estreito e forte, texto na largura normal.</p>
+    <a class="bt-lk" href="https://fonts.google.com/specimen/Archivo" target="_blank" rel="noopener"><span>Baixar no Google Fonts</span></a>
+  </div></section>
+
+  <section class="s azul" aria-labelledby="h-apr"><div class="w">
+    <div class="cab"><h2 id="h-apr">Apresentação</h2></div>
+    <p>Quem sou, o que faço e como trabalho, em PDF.</p>
+    <div class="acoes" style="margin-top:var(--e5)"><a class="bt" href="../manual-eloi/eloi-studio-apresentacao.pdf" download data-ic="baixa">Baixar o PDF</a><span class="leg">1,4 MB</span></div>
+  </div></section>
+</main>
+<script src="../site.js"></script>
+<script>
+const C=[['Ultramar','#2213E8','areia'],['Areia','#F3EFE6','noite'],['Noite','#060727','areia'],['Céu','#CBD5FF','noite'],['Sol','#FF5A1F','noite']];
+document.getElementById('faixa').innerHTML=C.map(([n,h,t])=>`<li style="background:${h};color:var(--${t})"><button type="button" data-copia="${h}" aria-label="Copiar ${n}, ${h}"><b>${n}</b><span class="num">${h}</span><span class="cp">Copiar</span></button></li>`).join('');
+document.querySelectorAll('[data-copia]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copia).then(()=>aviso(b.dataset.copia+' copiado'),()=>aviso('Não deu para copiar. Selecione o código e copie.')));
+</script>
+<script src="../manual-eloi/marca.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+/* Tokens da marca ELOI Studio: fonte única de valor.
+   Manual de marca, apresentação, site e manual do painel leem daqui (via marca.css).
+   O app da gestão (eloi/gestao/app/src/ui/tema.css) espelha estes valores: mudou aqui, muda lá.
+   Regra = obrigatório. Ponto de partida = pode ser superado numa peça aprovada. */
+:root{
+  /* cor · Regra: só estas cinco; o resto sai delas em transparência */
+  --ultramar:#2213E8;--sol:#FF5A1F;--areia:#F3EFE6;--noite:#060727;--ceu:#CBD5FF;
+  --indigo:#14164A; /* só tema escuro: painel, folha, topo */
+  /* frentes · Exceção aprovada (Wilker, 2026-12-10): uma cor por frente, só para identificar a frente */
+  --f-site:#00988A;--f-sistemas:#16994A;--f-ativacao:#0088C7;--f-marca:#E0257C;
+  --f-apresentacao:#9C1C5C;--f-motion:#D99A00;--f-conteudo:#8A3FE0;--f-evento:#D7263D;
+
+  /* papéis · Regra: elevação é tom (Areia, branco, Céu), nunca sombra */
+  --fundo:var(--areia);--superficie:#fff;--selecao:var(--ceu);--acao:var(--ultramar);
+  --texto:var(--noite);--texto-2:#060727a3;--linha:#0607271f;--linha-forte:#06072733;
+
+  /* espaço · Regra: 4·8·12·16·24·32·48·64; margem lateral da página = --m */
+  --e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:24px;--e6:32px;--e7:48px;--e8:64px;
+  --m:clamp(20px,6vw,96px);
+
+  /* canto · Regra: status 8, controle 12, painel/cartão/moldura 20; pílula = metade da altura */
+  --c-chip:8px;--c-controle:12px;--c-painel:20px;
+
+  /* traço e altura · Regra: contorno de controle 3 px; controles 56/44, mesma altura lado a lado */
+  --traco:3px;--h-controle:56px;--h-controle-p:44px;
+
+  /* tipo · Archivo. Título largura 72/700; texto largura 100/400.
+     Escala da marca (17 · 28 · 48 · 82 · 140, passo ~1,7). Regra: todo tamanho é um destes */
+  --t-1:clamp(56px,9.7vw,140px);  /* capa: uma por página */
+  --t-2:clamp(40px,5.7vw,82px);   /* título de seção */
+  --t-3:clamp(32px,3.4vw,48px);   /* título de bloco, número de destaque */
+  --t-4:clamp(22px,2vw,28px);     /* subtítulo, item de lista grande */
+  --t-texto:17px;                 /* texto corrido */
+  --t-legenda:15px;               /* legenda, rótulo, nota (piso) */
+
+  /* página · Regra: 12 colunas, conteúdo até 1248, seção com respiro vertical --secao */
+  --largura:1248px;--colunas:12;--calha:clamp(16px,2vw,24px);
+  --secao:clamp(64px,10vw,160px);
+  /* celular · Regra: funciona como app */
+  --topo-cel:56px;--barra-cel:64px;
+
+  /* movimento · Regra: a mola da marca; "menos movimento" = só fade */
+  --mola:cubic-bezier(.34,1.56,.64,1);
+}

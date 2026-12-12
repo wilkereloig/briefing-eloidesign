@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Briefing · eloi studio</title>
+<meta name="description" content="Conte sobre o seu negócio e o que você precisa. Leva uns 5 minutos.">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="eloi studio"><meta property="og:title" content="Briefing · eloi studio"><meta property="og:image" content="https://www.eloidesign.com.br/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../manual-eloi/marca.css">
+<link rel="stylesheet" href="../site.css">
+<style>
+.ab{padding:var(--e8) var(--m) var(--e7)}
+
+.parte{margin-top:var(--e8)}
+.parte>h2{font-size:var(--t-3);margin-bottom:var(--e6)}
+.envia{margin-top:var(--e8)}
+.envia .erro-geral{font-weight:600;margin:var(--e4) 0 0;min-height:1.6em}
+.feito{padding:var(--secao) var(--m);min-height:60svh}
+.feito h1{margin-bottom:var(--e5)}
+.feito p{margin-bottom:var(--e6)}
+@media (max-width:767px){.envia{padding-bottom:calc(var(--h-controle) + var(--e5))}}
+</style>
+</head>
+<body data-pg="briefing" data-raiz="../" data-sem-contato>
+<main>
+  <section class="ab" aria-labelledby="h-br"><div class="w">
+    <h1 id="h-br">Briefing</h1>
+  </div></section>
+
+  <section class="s cola" id="corpo"><div class="w">
+    <form id="form" class="form" novalidate>
+      <div class="parte"><h2>Você</h2><div class="form">
+        <div class="campo"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" enterkeyhint="next" required><p class="erro" id="e-nome">Escreva o seu nome.</p></div>
+        <div class="campo"><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="(84) 99999-9999" required><p class="erro">Escreva o WhatsApp com DDD.</p></div>
+        <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" enterkeyhint="next"><p class="ajuda">Opcional.</p><p class="erro">Confira o e-mail: falta o @ ou o domínio.</p></div>
+      </div></div>
+
+      <div class="parte"><h2>O negócio</h2><div class="form">
+        <div class="campo"><label for="q1">Nome da empresa</label><input id="q1" name="q1" autocomplete="organization" enterkeyhint="next" required><p class="erro">Escreva o nome da empresa.</p></div>
+        <div class="campo"><label for="q2">O que a empresa faz</label><textarea id="q2" name="q2" required></textarea><p class="ajuda">Do jeito que você explicaria para um cliente novo.</p><p class="erro">Conte em uma frase o que a empresa faz.</p></div>
+        <div class="campo"><label for="q4">Para quem você vende</label><textarea id="q4" name="q4"></textarea><p class="ajuda">Quem é o seu cliente, de onde ele vem.</p></div>
+        <div class="campo"><label for="q7">O que você faz melhor que os concorrentes</label><textarea id="q7" name="q7"></textarea></div>
+      </div></div>
+
+      <div class="parte"><h2>O projeto</h2><div class="form">
+        <fieldset class="campo"><legend>O que você precisa</legend><p class="ajuda">Marque quantos quiser.</p><div class="opcoes" id="opcoes"></div><p class="erro">Marque pelo menos uma opção.</p></fieldset>
+        <div class="campo"><label for="q16">Tem site hoje?</label><input id="q16" name="q16" type="url" inputmode="url" autocomplete="url" enterkeyhint="next" placeholder="https://"><p class="ajuda">Cole o link. Sem site, deixe em branco.</p></div>
+        <div class="campo"><label for="q10_link">Um site ou marca que você gosta</label><input id="q10_link" name="q10_link" inputmode="url" enterkeyhint="next" placeholder="https://"><p class="ajuda">Pode ser de qualquer ramo.</p></div>
+        <div class="campo"><label for="prazo">Para quando você precisa</label><input id="prazo" name="prazo" enterkeyhint="done" placeholder="Ex.: março, antes do evento de junho"></div>
+      </div></div>
+
+      <div class="envia">
+        <div class="preso"><button class="bt" type="submit" id="enviar"><span>Enviar briefing</span></button></div>
+        <p class="erro-geral" id="erro" role="alert"></p>
+      </div>
+    </form>
+  </div></section>
+</main>
+<script src="../frentes.js"></script>
+<script src="../site.js"></script>
+<script>
+const FN='https://hisechdcsmekbjctiijl.supabase.co/functions/v1/briefing-submit',FORMSPREE='https://formspree.io/f/xpqeraow';
+const token=new URLSearchParams(location.search).get('t'),$=id=>document.getElementById(id),form=$('form'),bt=$('enviar');
+bt.insertAdjacentHTML('beforeend',ELOI.BT.seta);
+$('opcoes').innerHTML=FRENTES.map(([k,n])=>`<label><input type="checkbox" name="q18" value="${k}">${n}</label>`).join('');
+const tem=s=>s.trim().length>0;
+const REGRAS={nome:tem,whatsapp:s=>s.replace(/\D/g,'').length>=10,email:s=>!s||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s),q1:tem,q2:tem};
+const marca=(el,ok)=>{const c=el.closest('.campo');c.classList.toggle('mal',!ok);el.setAttribute('aria-invalid',!ok);const e=c.querySelector('.erro');if(e){e.id=e.id||'e-'+el.name;el.setAttribute('aria-describedby',e.id)}return ok};
+form.addEventListener('input',e=>{const el=e.target;if(el.closest('.campo.mal')&&REGRAS[el.name])marca(el,REGRAS[el.name](el.value));if(el.name==='q18')$('opcoes').closest('.campo').classList.remove('mal')});
+function confere(){let primeiro=null;
+  for(const[k,f]of Object.entries(REGRAS)){const el=form.elements[k];if(!marca(el,f(el.value))&&!primeiro)primeiro=el}
+  const fs=$('opcoes').closest('.campo'),algum=!!form.querySelector('[name=q18]:checked');fs.classList.toggle('mal',!algum);if(!algum&&!primeiro)primeiro=form.querySelector('[name=q18]');
+  if(primeiro){primeiro.focus();primeiro.scrollIntoView({block:'center',behavior:'smooth'})}return !primeiro}
+form.onsubmit=async e=>{e.preventDefault();if(bt.disabled||!confere())return;
+  const raw={};for(const el of form.elements)if(el.name&&el.name!=='q18'&&el.value.trim())raw[el.name]=el.value.trim();
+  raw.q18=[...form.querySelectorAll('[name=q18]:checked')].map(x=>x.value).join(',');raw.origem=token?'link do painel':'site';
+  bt.disabled=true;bt.querySelector('span').textContent='Enviando…';$('erro').textContent='';
+  const edge=fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(token?{token,raw}:{formulario:'briefing',raw})}).then(async r=>({ok:r.ok,st:r.status,d:await r.json().catch(()=>({}))})).catch(()=>({ok:false,st:0}));
+  const copia=fetch(FORMSPREE,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Briefing · '+raw.q1,...raw})}).then(r=>r.ok).catch(()=>false);
+  const [a,b]=await Promise.all([edge,copia]);
+  if(a.st===409){feito('Este briefing já foi respondido','Se quiser mudar alguma resposta, me fale no WhatsApp.');return}
+  if(a.ok||b){feito('Briefing enviado','Recebi as suas respostas. Volto pelo WhatsApp com o próximo passo.');return}
+  bt.disabled=false;bt.querySelector('span').textContent='Enviar briefing';
+  $('erro').textContent=a.st===429?'Muitos envios seguidos. Espere 15 minutos e tente de novo.':'Não enviou. Confira a internet e tente de novo.'};
+function feito(t,l){document.querySelector('main').innerHTML=`<section class="feito"><div class="w"><h1>${t}</h1><p>${l}</p><div class="acoes"><a class="bt" href="${ELOI.zap('Oi, Wilker! Acabei de enviar o briefing.')}" target="_blank" rel="noopener">${ELOI.BT.zap}Falar no WhatsApp</a><a class="bt bt-contorno" href="../index.html">Ver o site</a></div></div></section>`;scrollTo(0,0)}
+</script>
+<script src="../manual-eloi/marca.js"></script>
+</body>
+</html>

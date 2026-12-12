@@ -2,39 +2,155 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Projeto — eloi studio</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="eloi studio"><meta property="og:title" content="Projeto · eloi studio"><meta property="og:description" content="Projeto do eloi studio."><meta property="og:url" content="https://www.eloidesign.com.br/projeto.html"><meta property="og:image" content="https://www.eloidesign.com.br/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="eloi studio, logo eloi com o sol laranja no ponto do i"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.eloidesign.com.br/og.png">
-<meta name="description" content="Projeto do eloi studio.">
-<link rel="canonical" href="https://www.eloidesign.com.br/projeto.html">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Projeto · eloi studio</title>
+<meta name="description" content="Um projeto do eloi studio por dentro: o pedido, como foi feito, os números e o que o site faz.">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="eloi studio"><meta property="og:title" content="Projeto · eloi studio"><meta property="og:image" content="https://www.eloidesign.com.br/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="manual-eloi/marca.css">
 <link rel="stylesheet" href="site.css">
+<style>
+.ab{padding:var(--e8) var(--m) var(--e7)}
+.ab h1{margin-bottom:var(--e6)}
+.cap{padding:0 var(--m) var(--secao)}
+.cap .par{max-width:1100px;margin:0 auto}
+.frase{font-size:var(--t-3);line-height:1.05;max-width:24ch;margin:0 0 var(--e8)}
+.pedido p{font-size:var(--t-4);line-height:1.35;max-width:36ch;margin:0}
+.leitura{grid-column:1/8}
+.funcoes{list-style:none;margin:0;padding:0;display:grid;gap:var(--secao)}
+.funcoes>li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--e6) var(--calha);align-items:start}
+.funcoes .tx{grid-column:1/5;position:sticky;top:calc(72px + var(--e7))}
+.funcoes .tx h3{font-size:var(--t-3);margin-bottom:var(--e4)}
+.funcoes .par{grid-column:5/13}
+.mais{margin-top:var(--secao)}
+.mais h3{margin-bottom:var(--e5)}
+.edicoes{list-style:none;margin:0 calc(var(--m)*-1);padding:0 var(--m) var(--e4);display:grid;grid-auto-flow:column;grid-auto-columns:clamp(180px,22vw,260px);gap:var(--calha);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--m);overscroll-behavior-x:contain}
+.edicoes li{scroll-snap-align:start}
+.edicoes img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--c-painel);margin-bottom:var(--e3)}
+.edicoes b{display:block}
+.prox a{display:grid;gap:var(--e3);color:inherit;text-decoration:none}
+.prox h2{display:inline-flex;align-items:center;gap:var(--e4)}
+.prox h2 svg{width:.7em;height:.7em;stroke-width:2.8;transition:transform .5s var(--mola)}
+.prox a:hover h2 svg{transform:translateX(12px)}
+.vazio{padding:var(--secao) var(--m);min-height:60svh}
+.vazio h1{margin-bottom:var(--e5)}
+@media (max-width:767px){
+  .funcoes>li{grid-template-columns:minmax(0,1fr)}.funcoes .tx,.funcoes .par{grid-column:1}.funcoes .tx{position:static}
+  .leitura{grid-column:1}
+}
+
+/* capítulos: cada função com texto, exemplo e telas */
+.indice{list-style:none;margin:var(--e7) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--e3)}
+.indice a{display:inline-flex;align-items:center;height:var(--h-controle-p);padding:0 var(--e4);border:var(--traco) solid var(--linha-forte);border-radius:var(--c-controle);color:var(--noite);text-decoration:none;font-weight:600;font-size:var(--t-legenda)}
+.indice a:hover{border-color:var(--ultramar);color:var(--ultramar)}
+.capit{scroll-margin-top:72px}
+.capit .intro{font-size:var(--t-4);line-height:1.35;max-width:38ch;margin:0 0 var(--secao)}
+.capit .nota{margin:calc(var(--secao)*-1 + var(--e4)) 0 var(--secao)}
+.fns{list-style:none;margin:0;padding:0;display:grid;gap:var(--secao)}
+.fn{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--e7) var(--calha);align-items:start}
+.fn .tx{grid-column:1/5}
+.fn.tem-par .tx{position:sticky;top:calc(72px + var(--e7))}
+.fn .tx h3{font-size:var(--t-3);margin-bottom:var(--e4)}
+.fn .tx p{margin:0;max-width:44ch}
+.fn .ex{margin-top:var(--e5)!important;padding-left:var(--e4);position:relative;color:var(--noite)}
+.fn .ex::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:var(--traco);border-radius:var(--traco);background:var(--ultramar)}
+.fn .ex b{display:block;font-size:var(--t-legenda);color:var(--ultramar)}
+.fn>.par{grid-column:5/13;padding-bottom:5%}
+.fn:not(.tem-par) .tx{grid-column:1/8}
+.fn .duo,.fn .cels,.fn .cores{grid-column:1/-1}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--e6) var(--calha);margin:0}
+.duo figure,.cels figure{margin:0}
+.duo figcaption,.cels figcaption{margin-top:var(--e3);font-size:var(--t-legenda);color:var(--tinta-2,inherit);opacity:.8}
+.cels{display:grid;grid-template-columns:repeat(3,minmax(0,260px));gap:var(--calha);justify-content:start}
+.cores{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:5fr 3fr 2fr 1.4fr 1.4fr;min-height:200px;border-radius:var(--c-painel);overflow:hidden}
+.cores li{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:var(--e4);font-size:var(--t-legenda)}
+.cores b{font-variation-settings:"wdth" 72,"wght" 700;font-size:var(--t-4);line-height:1}
+@media (max-width:767px){
+  .fn{grid-template-columns:minmax(0,1fr);gap:var(--e6)}
+  .fn .tx,.fn>.par,.fn:not(.tem-par) .tx{grid-column:1}.fn.tem-par .tx{position:static}
+  .duo{grid-template-columns:1fr}
+  .cels{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--m)*-1);padding:0 var(--m) var(--e2);scroll-padding-inline:var(--m)}
+  .cels figure{scroll-snap-align:start}
+  .cores{grid-template-columns:1fr 1fr;min-height:0}.cores li{min-height:96px}.cores li:first-child{grid-column:1/-1}
+  .indice{flex-wrap:nowrap;overflow-x:auto;margin:var(--e6) calc(var(--m)*-1) 0;padding:0 var(--m) var(--e2)}.indice li{flex:none}
+}
+</style>
 </head>
-<body>
-<div class="abertura" aria-hidden="true"></div>
-
-<header class="topo">
-  <a class="assina" href="index.html" data-abrir aria-label="eloi studio, início"><span class="eloi"></span><span class="studio">studio</span></a>
-  <nav aria-label="Principal"><a href="projetos.html" data-abrir>Projetos</a><a class="nav-faco" href="index.html#faco" data-abrir>O que faço</a><a href="#contato">Contato</a><a href="portal/"><span class="nav-l">Área do cliente</span><span class="nav-c">Cliente</span></a></nav>
-</header>
-
-<main class="pagina-proj"></main>
-
-<section class="fim" id="contato">
-  <div>
-    <p class="t">Tem um projeto? Me chama.</p>
-    <p class="fim-acao"><a class="bt" href="https://wa.me/5584991150600?text=Oi%2C%20Wilker!%20Tenho%20um%20projeto." target="_blank" rel="noopener">Começar um projeto<svg class="bt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12H14M9.6 6.6 15 12 9.6 17.4"/><circle cx="20.2" cy="12" r="3" fill="var(--sol-ic,var(--sol))" stroke="none"/></svg></a></p>
-    <p class="fim-zap">ou no WhatsApp <a class="zap" href="https://wa.me/5584991150600?text=Oi%2C%20Wilker!%20Tenho%20um%20projeto." target="_blank" rel="noopener">(84) 99115-0600</a></p>
-  </div>
-  <div class="assina" style="--w:220px"><span class="eloi"></span><span class="studio">studio</span></div>
-</section>
-
+<body data-pg="projetos" data-contato="Quer um projeto assim?">
+<main id="pg"><div class="carrega" style="margin:var(--e8) var(--m)"></div></main>
 <script src="projetos.js"></script>
+<script src="projetos-cap.js"></script>
 <script src="site.js"></script>
+<script>
+const id=new URLSearchParams(location.search).get('c'),i=PROJETOS.findIndex(p=>p.id===id),p=PROJETOS[i],pg=document.getElementById('pg');
+const ap=(c,m,alt,lazy=1)=>{const l=lazy?' loading="lazy"':'';return `<span class="par"><span class="ap ap-note"><img src="img/aparelhos/navegador.webp" alt="" width="1912" height="1293"${l}><img class="sc" src="img/casos/${c}-d.webp" alt="${alt}"${l}></span>`+
+  `<span class="ap ap-cel"><img class="sc" src="img/casos/${m}-m.webp" alt=""${l}><img src="img/aparelhos/celular.webp" alt="" width="782" height="1600"${l}></span></span>`};
+const L=' loading="lazy"';
+const note=(c,alt)=>`<span class="ap ap-note"><img src="img/aparelhos/navegador.webp" alt="" width="1912" height="1293"${L}><img class="sc" src="img/casos/${c}-d.webp" alt="${alt}"${L}></span>`;
+const cel=(c,alt)=>`<span class="ap ap-cel"><img class="sc" src="img/casos/${c}-m.webp" alt="${alt}"${L}><img src="img/aparelhos/celular.webp" alt="" width="782" height="1600"${L}></span>`;
+const claro=h=>{const n=parseInt(h.slice(1),16);return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>150};
+const item=(f,nome)=>`<li class="fn${f.par?' tem-par':''}"><div class="tx"><h3>${f.t}</h3><p>${f.p}</p>${f.ex?`<p class="ex"><b>Exemplo</b>${f.ex}</p>`:''}</div>`+
+  (f.par?ap(f.par[0],f.par[1]||f.par[0],f.t+', '+nome):'')+
+  (f.cores?`<ul class="cores">${f.cores.map(c=>`<li style="background:${c[1]};color:${claro(c[1])?'#060727':'#F3EFE6'}"><b>${c[0]}</b><span class="num">${c[1]}</span></li>`).join('')}</ul>`:'')+
+  (f.duo?`<div class="duo">${f.duo.map(d=>`<figure class="entra">${note(d[0],d[1])}<figcaption>${d[1]}</figcaption></figure>`).join('')}</div>`:'')+
+  (f.cels?`<div class="cels">${f.cels.map(d=>`<figure>${cel(d[0],d[1]+', no celular')}<figcaption>${d[1]}</figcaption></figure>`).join('')}</div>`:'')+`</li>`;
+if(!p){document.title='Projeto não encontrado · eloi studio';
+  pg.innerHTML=`<section class="vazio"><div class="w"><h1>Projeto não encontrado</h1><p>O link pode ter mudado. Os projetos estão todos na lista.</p><div class="acoes" style="margin-top:var(--e6)"><a class="bt" href="projetos.html" data-ic="seta">Ver projetos</a></div></div></section>`;
+  document.querySelectorAll('#pg [data-ic]').forEach(a=>a.insertAdjacentHTML('beforeend',ELOI.BT.seta))}
+else{
+  document.title=p.nome+' · eloi studio';
+  document.querySelector('meta[name=description]').content=p.resumo.slice(0,155);
+  const prox=PROJETOS[(i+1)%PROJETOS.length];
+  const funcoes=p.funcoes.filter(f=>f[2]!==p.capa),caps=(window.CAPITULOS||{})[p.id];
+  pg.innerHTML=`
+  <section class="ab" aria-labelledby="h-nome"><div class="w">
+    <h1 id="h-nome">${p.nome}</h1>
+    ${p.vivo?`<div class="acoes"><a class="bt" href="${p.link}" target="_blank" rel="noopener">Ver o site no ar${ELOI.BT.fora}</a><span class="leg">${p.linkTxt}</span></div>`:''}
+    ${caps?`<ul class="indice" aria-label="Partes do projeto">${caps.map(c=>`<li><a href="#${c.id}">${c.t}</a></li>`).join('')}</ul>`:''}
+  </div></section>
+  <section class="cap">${ap(p.capa,p.capaM||p.capa,'Tela inicial do site '+p.nome,0)}</section>
+
+  <section class="s branco" aria-label="O resultado"><div class="w">
+    <p class="frase t">${p.frase}</p>
+    <ul class="numeros g">${p.numeros.map(n=>`<li class="entra"><b>${n[0]}</b><span>${n[1]}</span></li>`).join('')}</ul>
+  </div></section>
+
+  <section class="s pedido" aria-labelledby="h-pedido"><div class="w">
+    <div class="cab"><h2 id="h-pedido">O pedido</h2></div>
+    <div class="g"><p class="leitura entra">${p.pedido}</p></div>
+  </div></section>
+
+  ${caps?caps.map((c,k)=>`<section class="s capit${k%2?'':' branco'}" id="${c.id}" aria-labelledby="h-${c.id}"><div class="w">
+    <div class="cab"><h2 id="h-${c.id}">${c.t}</h2></div>
+    <p class="intro">${c.intro}</p>${c.nota?`<p class="leg nota">${c.nota}</p>`:''}
+    <ul class="fns">${c.itens.map(f=>item(f,p.nome)).join('')}</ul>
+  </div></section>`).join('')+`<section class="s" aria-labelledby="h-mais"><div class="w"><div class="cab"><h2 id="h-mais">E também</h2></div><ul class="lista">${p.extras.map(x=>`<li>${x}</li>`).join('')}</ul></div></section>`:`
+  <section class="s azul" aria-labelledby="h-como"><div class="w">
+    <div class="cab"><h2 id="h-como">Como foi feito</h2></div>
+    <ol class="etapas">${p.etapas.map(e=>`<li class="entra"><b>${e[0]}</b><p>${e[1]}</p></li>`).join('')}</ol>
+  </div></section>
+
+  <section class="s" aria-labelledby="h-faz"><div class="w">
+    <div class="cab"><h2 id="h-faz">O que o site faz</h2></div>
+    <ul class="funcoes">${funcoes.map(f=>`<li><div class="tx"><h3>${f[0]}</h3><p>${f[1]}</p></div>${ap(f[2],f[2],f[0]+', no site '+p.nome)}</li>`).join('')}</ul>
+    <div class="mais"><h3>E também</h3><ul class="lista">${p.extras.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  </div></section>`}
+
+  ${p.edicoes?`<section class="s branco" aria-labelledby="h-ed"><div class="w">
+    <div class="cab"><h2 id="h-ed">Todas as edições</h2><span class="leg">Arraste para o lado</span></div>
+    <ul class="edicoes">${p.edicoes.map(e=>`<li><img src="img/scw/${e[2]}.webp" alt="Arte da edição ${e[1]}" loading="lazy" width="800" height="800"><b>${e[1]}</b><span class="leg num">${e[0]}</span></li>`).join('')}</ul>
+  </div></section>`:''}
+
+  <section class="s prox" aria-label="Próximo projeto"><div class="w">
+    <a href="projeto.html?c=${prox.id}" data-abrir><span class="leg">Próximo projeto</span><h2>${prox.nome}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12H19M13.6 5.6 20 12l-6.4 6.4"/></svg></h2></a>
+  </div></section>`;
+  entrar();
+}
+</script>
 <script src="manual-eloi/marca.js"></script>
 </body>
 </html>

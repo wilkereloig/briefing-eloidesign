@@ -2,37 +2,43 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Área do cliente — eloi studio</title>
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="eloi studio"><meta property="og:title" content="Área do cliente · eloi studio"><meta property="og:description" content="Entre com o seu login e senha para ver e baixar os arquivos do seu projeto."><meta property="og:url" content="https://www.eloidesign.com.br/portal/"><meta property="og:image" content="https://www.eloidesign.com.br/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="eloi studio, logo eloi com o sol laranja no ponto do i"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.eloidesign.com.br/og.png">
+<title>Área do cliente · eloi studio</title>
+<meta name="description" content="Entre com o seu login e senha para ver e baixar os arquivos do seu projeto.">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="eloi studio"><meta property="og:title" content="Área do cliente · eloi studio"><meta property="og:description" content="Entre com o seu login e senha para ver e baixar os arquivos do seu projeto."><meta property="og:url" content="https://www.eloidesign.com.br/portal/"><meta property="og:image" content="https://www.eloidesign.com.br/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../manual-eloi/marca.css">
 <link rel="stylesheet" href="../site.css">
 <style>
-[hidden]{display:none!important}
-/* login */
-.campo{display:grid;gap:20px;max-width:480px}.campo .bt{justify-self:start}
-.campo label{display:grid;gap:10px;font-weight:600;font-size:16px}
-.campo input{height:56px;padding:0 20px;border:3px solid var(--noite);border-radius:12px;background:#fff;color:var(--noite);font:inherit;font-size:19px;letter-spacing:.04em;text-transform:uppercase}
-#login{text-transform:none;letter-spacing:0}
-.campo input:focus{outline:3px solid var(--sol);outline-offset:3px}
-button.bt-lk{background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer}
-.erro{color:#B3261E;font-weight:600;min-height:1.6em;margin:16px 0 0}
-.ajuda{margin:64px 0 0;font-size:16px}
+/* entrar: o formulário e, ao lado, o que tem lá dentro */
+.entrar{padding:var(--e8) var(--m) var(--secao)}
+.entrar .g{align-items:start}
+.entrar .f{grid-column:1/7}
+.entrar h1{margin-bottom:var(--e7)}
+.entrar .form{gap:var(--e6);max-width:480px}
+#senha{text-transform:uppercase;letter-spacing:.04em}
+.entrar .erro-geral{font-weight:600;min-height:1.6em;margin:0}
+.entrar .ajuda-zap{margin:var(--e7) 0 0}
+.entrar .lado{grid-column:8/13;padding-top:var(--e4)}
+.entrar .lado h2{font-size:var(--t-3);margin-bottom:var(--e5)}
+.entrar .lado .lista>li{justify-content:flex-start;font-weight:600}
+#carrega{margin:var(--e8) var(--m);max-width:var(--largura)}
+@media (max-width:767px){.entrar .f,.entrar .lado{grid-column:1}.entrar .form .bt{width:100%;justify-content:center}}
 /* página de marca: vestida com a marca do cliente (cores e fontes vêm do manifest) */
 body.tema{--m:clamp(20px,5vw,72px);background:var(--t-fundo);color:var(--t-texto);font-family:var(--t-corpo)}
 body.tema .topo{background:var(--t-fundo)}
-body.tema .topo .assina,body.tema #sair{color:var(--t-texto)}
-body.tema #painel{max-width:1240px;padding:0 var(--m) 56px}
+body.tema .topo .assina{color:var(--t-texto)}
+body.tema #painel{max-width:1240px;margin:0 auto;padding:0 var(--m) 56px}
 .tm{--lin:1px solid color-mix(in srgb,var(--t-texto) 18%,transparent)}
 .tm h1,.tm h2{font-family:var(--t-titulo);font-weight:400;text-transform:uppercase;letter-spacing:.01em;color:var(--t-texto);font-variation-settings:normal;margin:0}
 .tm .rot{font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin:0 0 14px;color:var(--t-apoio)}
 .tm-abre{display:grid;grid-template-columns:1fr auto;gap:24px 40px;align-items:end;padding:clamp(32px,6vh,64px) 0 40px;border-bottom:var(--lin)}
-.tm h1{font-size:clamp(44px,6.4vw,88px);line-height:.92;margin:0 0 16px}
+.tm h1{font-size:var(--t-2);line-height:.92;margin:0 0 16px}
 .tm-abre p{font-size:17px;line-height:1.5;max-width:44ch;margin:0}
 .tm .acoes{display:flex;flex-wrap:wrap;gap:10px}
 .tm .bt-t{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;border:1.5px solid var(--t-texto);border-radius:999px;font:600 12px/1 var(--t-corpo);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--t-texto);background:none;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
@@ -41,7 +47,7 @@ body.tema #painel{max-width:1240px;padding:0 var(--m) 56px}
 .tm .bt-t svg{width:18px;height:18px;flex:none}
 .tm a:focus-visible,.tm button:focus-visible{outline:2px solid var(--t-acento);outline-offset:3px}
 .tm-sec{padding:44px 0 0}
-.tm h2{font-size:clamp(28px,3vw,40px);line-height:1;margin:0 0 20px}
+.tm h2{font-size:var(--t-4);line-height:1;margin:0 0 20px}
 /* logo: escolhe versão e cor, vê, baixa */
 .logo{display:grid;grid-template-columns:minmax(0,7fr) minmax(260px,5fr);gap:0;border:var(--lin)}
 .logo .prev{aspect-ratio:4/3;display:grid;place-items:center;padding:10%;transition:background-color .3s}
@@ -75,87 +81,68 @@ body.tema #painel{max-width:1240px;padding:0 var(--m) 56px}
 /* fontes */
 .fx{list-style:none;padding:0;margin:0;border-top:var(--lin)}
 .fx li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:center;padding:20px 0;border-bottom:var(--lin)}
-.fx b{display:block;font-size:clamp(26px,2.6vw,34px);line-height:1.05;font-weight:400}
+.fx b{display:block;font-size:var(--t-4);line-height:1.05;font-weight:400}
 .fx span{font-size:14px;color:var(--t-apoio)}
 .tm-pe{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:48px 0 0;font-size:14px;color:var(--t-apoio)}
 .tm-pe a{color:var(--t-texto)}
-.carregando{font-size:17px;padding:64px 0}
-.aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--noite);color:var(--areia);padding:14px 22px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
-.aviso.on{opacity:1}
 @media (max-width:760px){
   .tm-abre{grid-template-columns:1fr}
   .man{grid-template-columns:1fr}.man .ctl{border-left:0;border-top:var(--lin);padding:20px}
   .logo{grid-template-columns:1fr}.logo .ctl{border-left:0;border-top:var(--lin);padding:20px}
   .paleta{grid-template-columns:1fr 1fr}.paleta li{min-height:108px}
   .fx li{grid-template-columns:1fr}}
-/* entrar: formulário à esquerda; à direita, em Ultramar, o que o cliente encontra lá dentro (e o Wilker saindo pela base) */
-#entrar{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:stretch;padding-bottom:0}
-#entrar .entrar-f{padding-bottom:120px}
-.entrar-lado{position:relative;overflow:hidden;background:var(--ultramar);color:var(--areia);border-radius:20px 20px 0 0;padding:clamp(32px,4vw,56px);min-height:560px}
-.entrar-lado h2{color:var(--areia)}
-.entrar-lado ul{list-style:none;margin:0;padding:0;max-width:30ch;position:relative;z-index:1}
-.entrar-lado li{padding:14px 0;border-top:3px solid #f3efe640;font-size:clamp(17px,1.4vw,20px);font-weight:600}
-.entrar-lado img{position:absolute;right:-4%;bottom:-6%;width:48%;max-height:72%;object-fit:contain;object-position:bottom;pointer-events:none}
-@media (max-width:860px){#entrar{grid-template-columns:1fr}#entrar .entrar-f{padding-bottom:0}.entrar-lado{min-height:0;padding-bottom:0;margin:0 calc(var(--m)*-1);border-radius:0}.entrar-lado img{position:static;display:block;width:72%;max-height:none;margin:40px 0 0 auto}}
 </style>
 </head>
-<body>
-<div class="abertura" aria-hidden="true"></div>
-<header class="topo">
-  <a class="assina" href="../" aria-label="eloi studio, voltar ao site"><span class="eloi"></span><span class="studio">studio</span></a>
-  <nav><button class="bt-lk" id="sair" type="button" hidden><span>Sair</span></button></nav>
-</header>
-
-<main class="pt" id="entrar">
-  <div class="entrar-f">
-  <h1>Área do cliente</h1>
-  <form id="form" class="campo" method="post" action="#" novalidate>
-    <label>Login<input id="login" name="login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
-    <label>Senha<input id="senha" name="senha" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required></label>
-    <button class="bt" type="submit">Entrar<svg class="bt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12H14M9.6 6.6 15 12 9.6 17.4"/><circle cx="20.2" cy="12" r="3" fill="var(--sol)" stroke="none"/></svg></button>
-  </form>
-  <p class="erro" id="erro" role="alert"></p>
-  <p class="ajuda">Sem login ou senha? <a href="https://wa.me/5584991150600" target="_blank" rel="noopener">fale comigo no WhatsApp, (84) 99115-0600</a>.</p>
-  </div>
-  <aside class="entrar-lado" aria-label="O que tem na área do cliente">
-    <h2>Aqui dentro</h2>
-    <ul>
-      <li>O andamento e os links do seu projeto</li>
-      <li>A logo em todas as versões, para baixar</li>
-      <li>As cores e as fontes da marca, prontas para copiar</li>
-      <li>O manual da marca</li>
-    </ul>
-    <img src="../img/wilker.svg" alt="" aria-hidden="true">
-  </aside>
+<body data-pg="portal" data-raiz="../" data-sem-contato>
+<main>
+  <section class="entrar" id="entrar" aria-labelledby="h-entrar"><div class="w g">
+    <div class="f">
+      <h1 id="h-entrar">Área do cliente</h1>
+      <form id="form" class="form" method="post" action="#" novalidate>
+        <div class="campo"><label for="login">Login</label><input id="login" name="login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" enterkeyhint="next" required></div>
+        <div class="campo"><label for="senha">Senha</label><input id="senha" name="senha" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" enterkeyhint="go" required></div>
+        <button class="bt" type="submit"><span>Entrar</span></button>
+        <p class="erro-geral" id="erro" role="alert"></p>
+      </form>
+      <p class="ajuda-zap">Sem login ou senha? <a data-zap="Oi, Wilker! Preciso do meu acesso à área do cliente.">Me chame no WhatsApp</a>.</p>
+    </div>
+    <aside class="lado" aria-labelledby="h-dentro">
+      <h2 id="h-dentro">Aqui dentro</h2>
+      <ul class="lista">
+        <li>O andamento e os links do seu projeto</li>
+        <li>A logo em todas as versões, para baixar</li>
+        <li>As cores e as fontes da marca, prontas para copiar</li>
+        <li>O manual da marca</li>
+      </ul>
+    </aside>
+  </div></section>
+  <div class="carrega" id="carrega" hidden></div>
+  <section class="cli" id="painel" aria-live="polite" hidden></section>
 </main>
-
-<main class="pt" id="painel" hidden></main>
-<p class="aviso" id="aviso" role="status"></p>
-
 <script src="../projetos-cliente.js"></script>
+<script src="../site.js"></script>
 <script>
+document.querySelector('#form .bt').insertAdjacentHTML('beforeend',ELOI.BT.seta);
 const FN='https://hisechdcsmekbjctiijl.supabase.co/functions/v1/portal-cliente',CHAVE='eloi-portal';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const SETA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12H19M14.6 6.6 20 12l-5.4 5.4"/></svg>';
 const BAIXA='<svg class="bt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.6 9.6 12 15l5.4-5.4M4 20.5h16"/></svg>';
 async function chama(action,extra={}){
   const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,token:sessionStorage.getItem(CHAVE),...extra})});
   const d=await r.json().catch(()=>({}));
   if(r.status===401&&action!=='login'){sair();throw new Error('sessão')}
   if(!r.ok)throw new Error(d.error||'erro');return d}
-function aviso(t){const a=$('aviso');a.textContent=t;a.classList.add('on');clearTimeout(a._t);a._t=setTimeout(()=>a.classList.remove('on'),2200)}
 function sair(){const t=sessionStorage.getItem(CHAVE);sessionStorage.removeItem(CHAVE);if(t)fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout',token:t})}).catch(()=>{});
   document.body.classList.remove('tema');document.body.removeAttribute('style');M=null;
-  $('painel').hidden=true;$('painel').innerHTML='';$('sair').hidden=true;$('entrar').hidden=false;$('senha').value='';$('login').value=''}
-$('sair').onclick=sair;
+  $('painel').hidden=true;$('painel').innerHTML='';$('entrar').hidden=false;$('senha').value='';$('login').value=''}
+document.addEventListener('click',e=>{if(e.target.closest('[data-sair]'))sair()});
 
 $('form').onsubmit=async e=>{e.preventDefault();const l=$('login').value.trim(),s=$('senha').value.trim(),b=e.submitter||e.target.querySelector('button');
-  if(!l||!s){$('erro').textContent=!l?'Digite o seu login.':'Digite a sua senha.';return}
-  $('erro').textContent='';b.disabled=true;
+  if(!l||!s){$('erro').textContent=!l?'Digite o seu login.':'Digite a sua senha.';$(!l?'login':'senha').focus();return}
+  $('erro').textContent='';b.disabled=true;b.querySelector('span').textContent='Entrando…';
   try{const d=await chama('login',{login:l,senha:s});sessionStorage.setItem(CHAVE,d.token);await abrePainel()}
   catch(err){$('erro').textContent=/invalida/.test(err.message)?'Login ou senha não confere. Confira e tente de novo.':/tentativas/.test(err.message)?'Muitas tentativas. Espere 15 minutos e tente de novo.':'Não deu para entrar agora. Tente de novo em instantes.'}
-  finally{b.disabled=false}};
+  finally{b.disabled=false;b.querySelector('span').textContent='Entrar'}};
 
 async function abrePainel(){
   // me e manifest em paralelo: antes iam em fila (~4 s depois do login).
@@ -166,16 +153,16 @@ async function abrePainel(){
   M=c.marca_slug&&c.marca_publicada?man.manifest:null;U=man.urls||{};
   if(M){aplicaTema(M);$('painel').innerHTML=paginaMarca(c.nome)}
   else{
-    const corpo=proj?blocoProjeto(proj):'<p class="intro">Quando o seu projeto tiver material para ver ou baixar, ele aparece aqui.</p>';
-    $('painel').innerHTML=`<h1>Olá, ${esc(nome.split(" ").slice(0,-1).join(" "))} <span style="white-space:nowrap">${esc(nome.split(" ").pop())}<span class="ponto"></span></span></h1>${corpo}
-    <p class="rodape">Dúvidas ou ajustes: <a href="https://wa.me/5584991150600" target="_blank" rel="noopener">fale comigo no WhatsApp, (84) 99115-0600</a></p>`}
+    const pn=nome;
+    $('painel').innerHTML=`<div class="w"><h1>Olá, ${esc(pn)}</h1>${proj?blocoProjeto(proj):'<p class="abre-tx">Quando o seu projeto tiver material para ver ou baixar, ele aparece aqui.</p>'}
+    <div class="acoes fala"><a class="bt" href="${ELOI.zap('Oi, Wilker! Estou na área do cliente.')}" target="_blank" rel="noopener">${ELOI.BT.zap}Falar no WhatsApp</a><button class="bt bt-contorno" type="button" data-sair>Sair</button></div></div>`}
   ligaMarca();
-  $('entrar').hidden=true;$('painel').hidden=false;$('sair').hidden=false;scrollTo(0,0)}
+  $('entrar').hidden=true;$('painel').hidden=false;scrollTo(0,0)}
 
 function blocoProjeto(p){
-  return `<p class="intro">${esc(p.abre)}</p>
-  <h2>O que fiz</h2><ul class="fez">${p.fez.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-  <h2>Veja o projeto</h2><ul class="links">${p.links.map(l=>`<li><a href="${esc(l[2])}" target="_blank" rel="noopener"><b>${esc(l[0])}</b><span>${esc(l[1])}</span>${SETA}</a></li>`).join('')}</ul>`}
+  return `<p class="abre-tx">${esc(p.abre)}</p>
+  <h2>O que fiz</h2><ul class="lista">${p.fez.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <h2>Veja o projeto</h2><ul class="links">${p.links.map(l=>`<li><a href="${esc(l[2])}" target="_blank" rel="noopener"><b>${esc(l[0])}</b><span class="leg">${esc(l[1])}</span>${ELOI.BT.fora}</a></li>`).join('')}</ul>`}
 
 // Para que serve cada versão (texto curto ao lado da prévia). Versão sem texto aqui fica só com o nome.
 const USO={completa:'Para a maioria dos usos: fachada, papelaria, documentos.',
@@ -207,7 +194,7 @@ function paginaMarca(nome){
     <h1>Olá, ${esc(nome.split(' ')[0])}</h1>
     <p>Os arquivos da sua marca, prontos para usar.</p></div>
     <div class="acoes">${zip?`<a class="bt-t cheio" href="${esc(zip)}&download=">Baixar tudo${BAIXA}</a>`:''}
-      ${pdf?`<a class="bt-t" href="#manual">Ver manual</a>`:''}</div>
+      ${pdf?`<a class="bt-t" href="#manual">Ver manual</a>`:''}<button type="button" class="bt-t" data-sair>Sair</button></div>
   </section>
   <section class="tm-sec" aria-labelledby="h-logo"><h2 id="h-logo">Logo</h2>
   <div class="logo"><div class="prev"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
@@ -226,7 +213,7 @@ function paginaMarca(nome){
   ${(M.tipografia||[]).length?`<section class="tm-sec" aria-labelledby="h-fon"><h2 id="h-fon">Fontes</h2><ul class="fx">
   ${M.tipografia.map(t=>`<li><div><b style="font-family:${esc(t.cssFamily)}">${esc(t.nome)}</b><span>${esc(t.papel)}. ${esc(t.licenca)}</span></div>
     ${t.link?`<a class="bt-t" href="${esc(t.link)}" target="_blank" rel="noopener">${esc(t.acao||'Ver a fonte')}</a>`:''}</li>`).join('')}</ul></section>`:''}
-  <footer class="tm-pe"><span>Marca criada pelo ELOI Studio</span><span>Dúvidas ou ajustes: <a href="https://wa.me/5584991150600" target="_blank" rel="noopener">fale comigo no WhatsApp, (84) 99115-0600</a></span></footer>
+  <footer class="tm-pe"><span>Marca criada pelo ELOI Studio</span><span>Dúvidas ou ajustes: <a href="${ELOI.zap('Oi, Wilker! Estou na área do cliente.')}" target="_blank" rel="noopener">fale comigo no WhatsApp, ${ELOI.ZAP_TXT}</a></span></footer>
   </div>`}
 
 function ligaMarca(){
@@ -257,7 +244,7 @@ function ligaMarca(){
   versao(0);
   document.querySelectorAll('[data-copia]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copia).then(()=>aviso(b.dataset.copia+' copiado'),()=>aviso('Não deu para copiar')))}
 
-if(sessionStorage.getItem(CHAVE))abrePainel().catch(()=>{});
+if(sessionStorage.getItem(CHAVE)){$('entrar').hidden=true;$('carrega').hidden=false;abrePainel().catch(()=>{}).finally(()=>{$('carrega').hidden=true;if($('painel').hidden)$('entrar').hidden=false})}
 </script>
 <script src="../manual-eloi/marca.js"></script>
 </body>
