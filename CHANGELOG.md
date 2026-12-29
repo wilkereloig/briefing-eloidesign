@@ -2,6 +2,16 @@
 
 Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente primeiro.
 
+## 2026-12-29 — Site novo, do zero
+
+- Todas as páginas refeitas com o desenho em marcador e o tema da praia; navegação guiada no computador e no celular.
+- Projetos: uma seção no Início e uma página para cada (`/sweet-coffee-week.html`, `/cazzabela.html`, `/guia-viver-bem.html`). `projetos.html` e `projeto.html` redirecionam.
+- Serviços: uma cena animada por serviço.
+- `/marca/`: a marca do ELOI com logo, cores, letra e arquivos para baixar. O manual segue em `/manual-eloi/`.
+- `/briefing/`: 8 perguntas, uma por vez; guarda no aparelho até enviar.
+- `/portal/`: andamento do projeto, logo, cores, letra e arquivos em telas. `?ver=minha` abre um exemplo com a marca do ELOI.
+- Saíram as páginas, os scripts e as imagens do site anterior que nenhuma página usa.
+
 ## 2026-12-10 — Site refeito: cases com telas reais
 
 - Início, Projetos e página de case refeitos: cada case mostra o pedido do cliente, as etapas e telas reais das funções do site no ar (`img/casos/`), com aparelhos recortados (`img/aparelhos/`) e movimento ao rolar.

@@ -1,8 +1,6 @@
 # ELOI Studio — o site é a vitrine; o resto é ferramenta de trabalho.
 User-agent: *
 Allow: /$
-Allow: /projetos.html
-Allow: /projeto.html
 
 # Painéis internos, portal do cliente e entregas nominais não são vitrine:
 # indexar isso põe material de cliente no resultado de busca.

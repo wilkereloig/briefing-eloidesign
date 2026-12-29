@@ -6,6 +6,52 @@
   "outputDirectory": ".",
   "redirects": [
     {
+      "source": "/projeto.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "sweet-coffee-week"
+        }
+      ],
+      "destination": "/sweet-coffee-week.html",
+      "permanent": false
+    },
+    {
+      "source": "/projeto.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "cazzabela"
+        }
+      ],
+      "destination": "/cazzabela.html",
+      "permanent": false
+    },
+    {
+      "source": "/projeto.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "viver-bem"
+        }
+      ],
+      "destination": "/guia-viver-bem.html",
+      "permanent": false
+    },
+    {
+      "source": "/projeto.html",
+      "destination": "/index.html#projetos",
+      "permanent": false
+    },
+    {
+      "source": "/projetos.html",
+      "destination": "/index.html#projetos",
+      "permanent": false
+    },
+    {
       "source": "/manual",
       "destination": "/manual-eloi/",
       "permanent": false

@@ -1,6 +1,6 @@
 // Sem internet, abre a última versão do que já foi visto. Tudo pela rede primeiro (versão nova aparece na hora); cache só sem rede.
 // ponytail: cache só cresce com o que a pessoa visitou; trocar o nome do cache se um dia precisar limpar.
-const C='eloi-v2';
+const C='eloi-v3';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

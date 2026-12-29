@@ -1,25 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Página não encontrada · eloi studio</title>
-<meta name="theme-color" content="#F3EFE6">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-<!-- caminhos absolutos: o 404 abre em qualquer endereço. No local, a raiz é /; ao publicar, vira / -->
-<link rel="stylesheet" href="/manual-eloi/marca.css">
-<link rel="stylesheet" href="/site.css">
-<style>.aviso-pg{padding:var(--secao) var(--m);min-height:60svh}.aviso-pg h1{margin-bottom:var(--e5)}.aviso-pg p{margin-bottom:var(--e6)}</style>
+<meta name="description" content="O endereço mudou ou não existe."><meta name="theme-color" content="#F3EFE6">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="eloi studio"><meta property="og:title" content="Página não encontrada · eloi studio"><meta property="og:description" content="O endereço mudou ou não existe."><meta property="og:url" content="https://www.eloidesign.com.br/404.html"><meta property="og:image" content="https://www.eloidesign.com.br/og-praia.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="/manual-eloi/tokens.css">
+<link rel="stylesheet" href="/praia.css">
+<style>
+/* o guarda-sol sai do furo, rola e para na beira do mar; a sombra é um desenho à parte, para não girar junto com a luz */
+.vento{position:relative;min-height:100svh;display:grid;align-items:center;padding:120px var(--m) 64px}
+.vento .tx{width:min(41vw,600px);position:relative;z-index:2}.vento h1{font-size:clamp(56px,7.4vw,118px)}.vento p{font-size:clamp(20px,1.9vw,28px);line-height:1.32;margin:22px 0 30px}
+.pista{position:absolute;left:44vw;top:50%;width:46vw;aspect-ratio:960/620;transform:translateY(-52%)}
+.pista .rastro{position:absolute;left:0;top:20%;width:74%;opacity:.17;animation:marca 1.9s .25s cubic-bezier(.3,.5,.3,1) both}@keyframes marca{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.voa{position:absolute;right:-9%;top:4%;width:74%;aspect-ratio:540/520;animation:rola 1.9s .25s cubic-bezier(.3,.5,.3,1) both}@keyframes rola{0%{transform:translate(-92%,6%)}30%{transform:translate(-70%,-16%)}62%{transform:translate(-28%,10%)}100%{transform:none}}
+.voa img{position:absolute;inset:0;width:100%;height:100%;animation:gira 1.9s .25s cubic-bezier(.3,.5,.3,1) both,balanca 3.4s 2.2s ease-in-out infinite alternate;transform-origin:52% 52%}@keyframes gira{from{rotate:-560deg}to{rotate:0deg}}@keyframes balanca{from{transform:rotate(0)}to{transform:rotate(5deg)}}
+.voa .sb{opacity:.15;translate:-5% 6%}
+@media (max-width:767px){.vento{align-content:start;padding:92px 20px 0}.vento .tx{width:auto}.vento h1{font-size:clamp(46px,8.6svh,60px)}.vento p{font-size:18px;margin:12px 0 18px}.pista{position:relative;left:-8px;top:auto;width:min(92vw,54svh);transform:none;margin-top:14px}}
+@media (prefers-reduced-motion:reduce){.pista *{animation:none!important}}
+</style>
 </head>
-<body data-pg="404" data-raiz="/" data-sem-contato>
-<main class="aviso-pg"><div class="w">
-  <h1>Página não encontrada</h1>
-  <p>O endereço mudou ou não existe.</p>
-  <div class="acoes"><a class="bt" href="/index.html" data-ic="seta">Voltar ao início</a><a class="bt bt-contorno" href="/projetos.html">Ver projetos</a></div>
-</div></main>
-<script src="/site.js"></script>
-<script src="/manual-eloi/marca.js"></script>
+<body>
+<header class="topo"><a href="/index.html"><img src="/img/eloi-giz-parado.svg" alt="eloi studio" width="890" height="720"></a><nav aria-label="Principal"><a href="/index.html#projetos">Projetos</a><a href="/servicos.html">Serviços</a><a class="cl" href="/portal/">Área do cliente</a></nav></header>
+<main class="praia orla vento">
+ <div class="tx"><h1>O vento levou essa página</h1><p>O endereço mudou ou não existe.</p><div class="acoes"><a class="bt on" href="/index.html">Voltar ao início</a><a class="bt" href="/index.html#projetos">Ver projetos</a></div></div>
+ <div class="pista" aria-hidden="true"><img class="rastro" src="/img/rastro.svg" alt="" width="960" height="420"><div class="voa"><img class="sb" src="/img/gs-tombado-sombra.svg" alt="" width="540" height="520"><img src="/img/gs-tombado.svg" alt="" width="540" height="520"></div></div>
+</main>
+<nav class="barra" aria-label="Principal, no celular"><a href="/index.html"><img src="/img/nav-inicio.svg" alt="" width="200" height="200">Início</a><a href="/index.html#projetos"><img src="/img/nav-projetos.svg" alt="" width="200" height="200">Projetos</a><a href="/servicos.html"><img src="/img/nav-servicos.svg" alt="" width="200" height="200">Serviços</a><a href="/index.html#contato"><img src="/img/nav-contato.svg" alt="" width="200" height="200">Contato</a></nav>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})</script>
 </body>
 </html>

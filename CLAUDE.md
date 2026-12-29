@@ -8,9 +8,10 @@ GitHub `wilkereloig/briefing-eloidesign` (**público**) · Vercel publica no pus
 
 ## Fonte e publicação
 
-- Fonte das páginas: `eloi/identidade-2026/site/` (preview `identidade-2026`, porta 5225,
-  `http://localhost:5225/site/`). Esta pasta é a **cópia publicada**: editar lá, copiar
-  para cá só com autorização do Wilker a cada vez.
+- Fonte das páginas: `eloi/identidade-2026/site-novo/` (preview `identidade-2026`, porta 5225,
+  `http://localhost:5225/site-novo/`). Este repositório é a **cópia publicada**: editar lá.
+- Publicar, só com autorização do Wilker a cada vez: `node publicar.mjs` na fonte monta tudo num
+  clone limpo e para antes do commit. As regras das páginas estão no manual da fonte (`manual/`).
 - Marca: kit `manual-eloi/` (`marca.css` + `marca.js`). Aperfeiçoar na fonte
   (`eloi/identidade-2026/manual-eloi/`), nunca copiar e divergir.
 - HTML estático, sem build, sem instalação.
@@ -19,12 +20,18 @@ GitHub `wilkereloig/briefing-eloidesign` (**público**) · Vercel publica no pus
 
 | Rota | Arquivo | O quê |
 |---|---|---|
-| `/` | `index.html` (+ `inicio.*`, `site.*`) | Home |
-| `/projetos.html` · `/projeto.html?p=` | `projetos.*`, `projeto.html` | Portfólio |
-| `/ver.html?p=<id>` | `ver.*` (dados em `ver.js`, arquivos em `ver/`) | Apresentação de projeto para o cliente |
-| `/portal/` | `portal/index.html` | Área do cliente: senha por cliente, edge `portal-cliente` |
-| `/briefing-hop/` | `briefing-hop/index.html` | Briefing direcionado HOP: edge `briefing-submit` + Formspree |
+| `/` | `index.html` | Início: apresentação, serviços, projetos, como funciona e contato |
+| `/servicos.html` | `servicos.html` | Os oito serviços, um por vez, cada um com a sua cena (`img/sv-*.svg`) |
+| `/sweet-coffee-week.html` · `/cazzabela.html` · `/guia-viver-bem.html` | `projeto.css`, `projeto.js` | Projetos |
+| `/marca/` | `marca/`, `blocos.js` | A marca do ELOI e os arquivos para baixar |
+| `/briefing/` | `briefing/` | Briefing em 8 perguntas: edge `briefing-submit` + Formspree |
+| `/portal/` | `portal/`, `blocos.js`, `clientes.js` | Área do cliente: senha por cliente, edge `portal-cliente` |
+| `/ver.html?p=<id>` | `ver.*`, `site.*`, `projetos-cliente.js`, arquivos em `ver/` | Apresentação de projeto para o cliente |
+| `/manual-eloi/` | `manual-eloi/` | Manual da marca |
+| `/projetos.html`, `/projeto.html` | `vercel.json` | Endereços antigos: levam às páginas novas |
 | `/admin*`, `/painel*`, `/gestao` | `vercel.json` | 301 para gestao.eloidesign.com.br |
+
+A navegação guiada (um gesto, uma tela) está em `guia.js`; a altura das telas e as ondas, em `telas.css`.
 
 ## Dados
 

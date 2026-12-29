@@ -1,87 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Marca · eloi studio</title>
-<meta name="description" content="A marca do eloi studio: logo para baixar, cores, fonte e a apresentação em PDF.">
-<meta name="theme-color" content="#F3EFE6">
-<link rel="manifest" href="../manifest.webmanifest">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="eloi studio"><meta property="og:title" content="Marca · eloi studio"><meta property="og:url" content="https://www.eloidesign.com.br/marca/"><meta property="og:image" content="https://www.eloidesign.com.br/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../manual-eloi/marca.css">
-<link rel="stylesheet" href="../site.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A marca · eloi studio</title>
+<meta name="description" content="Logo, cores, letra e manual do eloi studio para baixar."><meta name="theme-color" content="#F3EFE6"><link rel="canonical" href="https://www.eloidesign.com.br/marca/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="eloi studio"><meta property="og:title" content="A marca · eloi studio"><meta property="og:description" content="Logo, cores, letra e manual do eloi studio para baixar."><meta property="og:url" content="https://www.eloidesign.com.br/marca/"><meta property="og:image" content="https://www.eloidesign.com.br/og-praia.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../manual-eloi/tokens.css">
+<link rel="stylesheet" href="../praia.css"><link rel="stylesheet" href="../telas.css"><link rel="stylesheet" href="../projeto.css"><link rel="stylesheet" href="../conta.css">
 <style>
-.ab{padding:var(--e8) var(--m) var(--e7)}
-.ab h1{margin-bottom:var(--e6)}
-/* a logo nos dois fundos da marca */
-.logo-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--calha)}
-.logo-2 figure{margin:0}
-.logo-2 .f{aspect-ratio:4/3;border-radius:var(--c-painel);display:flex;align-items:center;padding:0 12%}
-.logo-2 .f .assina{--w:min(100%,360px)}
-.logo-2 .claro{background:var(--areia);--tinta:var(--ultramar)}
-.logo-2 .escuro{background:var(--ultramar);--tinta:var(--areia);--cor-studio:var(--areia)}
-.logo-2 figcaption{margin-top:var(--e3)}
-/* cores: faixa na proporção do uso */
-.faixa{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:5fr 3fr 2fr 1.4fr 1.2fr;min-height:360px}
-.faixa li{display:flex}
-.faixa button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--e1);padding:var(--e5);font-size:var(--t-legenda)}
-.faixa b{font-variation-settings:"wdth" 72,"wght" 700;font-size:var(--t-4);line-height:1}
-.faixa .cp{margin-top:var(--e3);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.faixa button:focus-visible{outline:var(--traco) solid var(--sol);outline-offset:-6px}
-/* fonte */
-.aa{font-variation-settings:"wdth" 72,"wght" 700;font-size:clamp(140px,22vw,320px);line-height:.8;color:var(--ultramar);margin:0 0 var(--e6)}
-.aa span{font-variation-settings:"wdth" 100,"wght" 400;color:var(--noite)}
+/* abertura: a logo grande, com as duas coisas que ela é apontadas à mão */
+.mostra .risca{--w:min(44vw,56svh,640px);position:relative;width:var(--w);margin:clamp(8px,2svh,24px) 0 0}.mostra h1{font-size:clamp(56px,min(7vw,13svh),112px)}.risca>img{width:100%;height:auto}
+.risca p{position:absolute;left:104%;width:clamp(200px,21vw,330px);font-size:clamp(18px,1.6vw,24px);line-height:1.35;text-wrap:balance;padding-left:clamp(60px,7vw,108px)}.risca p img{position:absolute;left:clamp(-34px,-1.8vw,-18px);width:clamp(70px,7.4vw,116px)}
+.risca .n1{top:45%}.risca .n1 img{top:-26px}.risca .n2{top:76%}.risca .n2 img{top:-22px}.mostra .acoes{margin-top:clamp(16px,3svh,32px)}
+/* o desenho: as peças soltas, cada uma com o que ela faz no site */
+.pecas{display:grid;grid-template-columns:1.25fr .8fr 1.35fr 1.35fr;gap:clamp(24px,3.4vw,60px);margin-top:clamp(20px,4svh,48px);padding:0 clamp(0px,3vw,44px) 0 0;list-style:none;align-items:end}
+.pecas .im{display:block;width:100%;height:auto;max-height:42svh;object-fit:contain;object-position:0 100%}.pecas b{display:block;font-stretch:72%;font-size:clamp(28px,2.7vw,40px);line-height:1.1;color:var(--ultramar);margin-top:18px}.pecas span{font-size:clamp(17px,1.35vw,20px);line-height:1.4;display:block;max-width:15em;text-wrap:pretty;min-height:2.8em}
+.oito{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1vw,16px)}.oito img{width:100%;height:auto}
 @media (max-width:767px){
-  .logo-2{grid-template-columns:1fr}
-  .faixa{grid-template-columns:1fr 1fr;min-height:0}.faixa li{min-height:132px}.faixa li:first-child{grid-column:1/-1}
+ .tela.mostra{padding-top:92px}.mostra h1{font-size:54px}.mostra .risca{--w:min(74vw,36svh);margin:10px 0 0}.risca p{position:static;width:auto;padding:0;font-size:17px;margin-top:10px}.risca .n2{margin-top:2px}.risca p img{display:none}
+ .pecas{grid-template-columns:1fr;gap:clamp(12px,2.6svh,22px);padding:0}.pecas li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 18px;align-items:center}.pecas li>:first-child{grid-row:1/3;max-height:104px}.pecas b{margin:0;align-self:end}.pecas span{align-self:start;min-height:0;font-size:16px;line-height:1.35}.oito{gap:3px}
 }
 </style>
 </head>
-<body data-pg="marca" data-raiz="../">
-<main>
-  <section class="ab" aria-labelledby="h-marca"><div class="w">
-    <h1 id="h-marca">Marca</h1>
-    <div class="acoes">
-      <a class="bt" href="../manual-eloi/eloi.svg" download="eloi-studio-logo.svg" data-ic="baixa">Baixar a logo</a>
-      <a class="bt bt-contorno" href="../manual-eloi/" data-ic="seta">Ver o manual</a>
-    </div>
-  </div></section>
-
-  <section class="s branco" aria-labelledby="h-logo"><div class="w">
-    <div class="cab"><h2 id="h-logo">Logo</h2></div>
-    <div class="logo-2">
-      <figure><div class="f claro"><span class="assina"><span class="eloi"></span><span class="studio">studio</span></span></div><figcaption class="leg">Em fundo claro: eloi em Ultramar.</figcaption></figure>
-      <figure><div class="f escuro"><span class="assina"><span class="eloi"></span><span class="studio">studio</span></span></div><figcaption class="leg">Em fundo Ultramar: eloi em Areia. O sol fica sempre laranja.</figcaption></figure>
-    </div>
-  </div></section>
-
-  <section class="s" aria-labelledby="h-cores"><div class="w">
-    <div class="cab"><h2 id="h-cores">Cores</h2><span class="leg">Toque para copiar</span></div>
-  </div>
-  <ul class="faixa" id="faixa"></ul></section>
-
-  <section class="s branco" aria-labelledby="h-fonte"><div class="w">
-    <div class="cab"><h2 id="h-fonte">Fonte</h2></div>
-    <p class="aa" aria-hidden="true">Aa<span>Aa</span></p>
-    <p>Archivo, uma família só: título estreito e forte, texto na largura normal.</p>
-    <a class="bt-lk" href="https://fonts.google.com/specimen/Archivo" target="_blank" rel="noopener"><span>Baixar no Google Fonts</span></a>
-  </div></section>
-
-  <section class="s azul" aria-labelledby="h-apr"><div class="w">
-    <div class="cab"><h2 id="h-apr">Apresentação</h2></div>
-    <p>Quem sou, o que faço e como trabalho, em PDF.</p>
-    <div class="acoes" style="margin-top:var(--e5)"><a class="bt" href="../manual-eloi/eloi-studio-apresentacao.pdf" download data-ic="baixa">Baixar o PDF</a><span class="leg">1,4 MB</span></div>
-  </div></section>
+<body>
+<header class="topo"><a href="../index.html"><img src="../img/eloi-giz-parado.svg" alt="eloi studio" width="890" height="720"></a><nav aria-label="Principal"><a href="../index.html#projetos">Projetos</a><a href="../servicos.html">Serviços</a><a class="cl" href="../portal/">Área do cliente</a></nav></header>
+<main class="praia">
+ <section class="tela mostra" data-nome="A marca">
+  <h1>A marca</h1>
+  <div class="risca"><img src="../img/eloi-giz.svg" alt="Logo do eloi studio: a palavra eloi escrita à mão, com um sol laranja no ponto do i" width="890" height="720">
+   <p class="n1"><img src="../img/seta.svg" alt="" width="220" height="130">O ponto do i é o sol.</p>
+   <p class="n2"><img src="../img/seta.svg" alt="" width="220" height="130">O nome é escrito à mão, num traço só.</p></div>
+  <div class="acoes"><a class="bt on" href="#logo">Baixar a logo</a><a class="bt" href="#arquivos">Ver os arquivos</a></div>
+ </section>
+ <div id="blocos"></div>
+ <section class="tela" id="desenho"><h2>O desenho</h2><p class="lin">Marcador grosso e giz, em vetor. Tudo no site se mexe um pouco.</p>
+  <ul class="pecas">
+   <li><img class="im" src="../img/gs-todos.svg" alt="" loading="lazy" width="480" height="480"><b>Guarda-sol</b><span>Gira até o serviço que você escolhe.</span></li>
+   <li><img class="im" src="../img/marcador.svg" alt="" loading="lazy" width="236" height="236"><b>Marcador</b><span>Risca o caminho do projeto.</span></li>
+   <li><img class="im" src="../img/ch-morro.svg" alt="" loading="lazy" width="936" height="500"><b>Morro do Careca</b><span>O cartão-postal de Natal, onde fica o estúdio.</span></li>
+   <li><div class="oito" id="oito"></div><b>Ícones</b><span>Um objeto para cada serviço.</span></li>
+  </ul></section>
+ <div id="fim"></div>
 </main>
-<script src="../site.js"></script>
+<footer class="fim dois" data-nome="Contato"><div class="pg2"><div><h2>Quer uma marca para a sua empresa?</h2><div class="acoes"><a class="bt on" href="../index.html#contato">Falar comigo</a><a href="https://wa.me/5584991150600">(84) 99115-0600</a></div></div><img class="eb" src="../img/boia.svg" alt="" loading="lazy" width="260" height="260"></div></footer>
+<nav class="barra" aria-label="Principal, no celular"><a href="../index.html"><img src="../img/nav-inicio.svg" alt="" width="200" height="200">Início</a><a href="../index.html#projetos"><img src="../img/nav-projetos.svg" alt="" width="200" height="200">Projetos</a><a href="../servicos.html"><img src="../img/nav-servicos.svg" alt="" width="200" height="200">Serviços</a><a href="../index.html#contato"><img src="../img/nav-contato.svg" alt="" width="200" height="200">Contato</a></nav>
+<div class="so" id="fala" role="status"></div>
+<script src="../frentes.js"></script>
+<script src="../clientes.js"></script>
+<script src="../blocos.js"></script>
 <script>
-const C=[['Ultramar','#2213E8','areia'],['Areia','#F3EFE6','noite'],['Noite','#060727','areia'],['Céu','#CBD5FF','noite'],['Sol','#FF5A1F','noite']];
-document.getElementById('faixa').innerHTML=C.map(([n,h,t])=>`<li style="background:${h};color:var(--${t})"><button type="button" data-copia="${h}" aria-label="Copiar ${n}, ${h}"><b>${n}</b><span class="num">${h}</span><span class="cp">Copiar</span></button></li>`).join('');
-document.querySelectorAll('[data-copia]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copia).then(()=>aviso(b.dataset.copia+' copiado'),()=>aviso('Não deu para copiar. Selecione o código e copie.')));
+const MINHA=true;M=EXEMPLO.manifest;
+$('blocos').outerHTML=secLogo()+secCores()+secLetras();$('fim').outerHTML=secArquivos(EXEMPLO.arquivos);liga();
+$('oito').innerHTML=FRENTES.map(f=>`<img src="../img/ic-${f[0]}.svg" alt="${esc(f[1])}" loading="lazy" width="200" height="200">`).join('');
+document.querySelectorAll('[data-arq]').forEach(b=>b.onclick=()=>baixa(b));
+if(location.hash)document.querySelector(location.hash)?.scrollIntoView({behavior:'instant'});
 </script>
-<script src="../manual-eloi/marca.js"></script>
+<script src="../guia.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})</script>
 </body>
 </html>

@@ -1,148 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>eloi studio · site e sistema para empresas</title>
-<meta name="description" content="Wilker Eloi, eloi studio: faço site, sistema e marca para empresas. Veja os projetos e me chame no WhatsApp.">
-<meta name="theme-color" content="#F3EFE6">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="eloi studio"><meta property="og:title" content="eloi studio · site e sistema para empresas"><meta property="og:description" content="Faço site, sistema e marca para empresas."><meta property="og:url" content="https://www.eloidesign.com.br/"><meta property="og:image" content="https://www.eloidesign.com.br/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="manual-eloi/marca.css">
-<link rel="stylesheet" href="site.css">
-<style>
-/* abertura: o sol nasce atrás do Wilker; o eloi grande é a logo da página */
-.nasce{position:relative;height:min(100svh,58vw);min-height:520px;margin-top:-72px;background:var(--ultramar);overflow:hidden;isolation:isolate}
-.nasce .sol-g{position:absolute;left:86%;top:103%;height:166%;aspect-ratio:1;border-radius:50%;background:var(--sol);translate:-50% -50%;animation:sol-sobe 1.8s cubic-bezier(.22,.8,.3,1) both}
-.nasce .wk{position:absolute;left:70%;top:6%;height:157%;width:auto;translate:-50% 0;pointer-events:none;animation:wk-sobe 1.4s .25s var(--mola) both}
-.nasce .eloi{position:absolute;left:var(--m);bottom:10%;width:min(28%,560px);--tinta:var(--areia);animation:wk-sobe 1.2s .45s var(--mola) both}
-@keyframes sol-sobe{from{translate:-50% -10%}}
-@keyframes wk-sobe{from{opacity:0;transform:translateY(40px)}}
-/* topo transparente enquanto a abertura está embaixo dele */
-body.sob-azul .topo{background:transparent;justify-content:flex-end}
-body.sob-azul .topo .assina{display:none} /* o eloi grande é a logo; o sol de Chegar pousa nele */
-body.sob-azul .topo .menu a,body.sob-azul .topo .cel-so{color:var(--areia)}
-body.sob-azul .topo .menu a:hover{color:var(--ceu)}
-.topo{transition:transform .3s ease,background-color .25s ease}
-.abre{padding:var(--e9,120px) var(--m) var(--e8);max-width:calc(var(--largura) + 2*var(--m));margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--e6) var(--calha);align-items:end}
-.abre h1{grid-column:1/8;margin:0}
-.abre .acoes{grid-column:8/13;justify-content:flex-end}
-@media (max-width:767px){
-  .nasce{height:78svh;min-height:520px;margin-top:calc(-1*(var(--topo-cel) + env(safe-area-inset-top)))}
-  .nasce .sol-g{left:78%;top:94%;height:112%}
-  .nasce .wk{left:70%;top:15%;height:94%}
-  .nasce .eloi{width:36%;bottom:auto;top:24%}
-  .abre{grid-template-columns:1fr;padding:var(--e7) var(--m) var(--e6)}
-  .abre h1,.abre .acoes{grid-column:1}
-  .abre .acoes .bt{flex:1 1 100%;justify-content:center}
-}
-@media (prefers-reduced-motion:reduce){.nasce *{animation:none!important}}
-
-/* projetos: o primeiro grande, os outros dois lado a lado */
-.casos{list-style:none;margin:0;padding:0}
-.caso a{display:grid;gap:var(--e5);color:inherit;text-decoration:none}
-.caso:first-child{grid-column:1/-1}
-.caso:first-child a{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--e5) var(--calha);align-items:center}
-.caso:first-child .par{grid-column:1/9}.caso:first-child .tx{grid-column:9/13}
-.caso:not(:first-child){grid-column:span 6}
-.caso .par{padding-bottom:5%}
-.caso .ap-note{transition:transform .6s var(--mola)}
-.caso a:hover .ap-note,.caso.vivo .ap-note{transform:translateY(-6px) rotate(-.6deg)}
-.caso h3{font-size:var(--t-3);margin-bottom:var(--e2)}
-.caso .tx p{margin:var(--e4) 0 0}
-.caso .dado{display:block;margin-top:var(--e4)}
-.caso .dado b{font-variation-settings:"wdth" 72,"wght" 700;font-size:var(--t-4);color:var(--ultramar)}
-.caso a:hover h3 span{background:linear-gradient(currentColor,currentColor) 0 100%/100% 3px no-repeat}
-@media (max-width:767px){.caso:first-child a{grid-template-columns:1fr}.caso:first-child .par,.caso:first-child .tx{grid-column:1}}
-
-/* o que faço: as duas frentes de venda grandes, as outras seis em lista */
-.frentes-2{list-style:none;margin:0;padding:0}
-.frentes-2>li{grid-column:span 6}
-.frentes-2 h3{font-size:var(--t-3);margin-bottom:var(--e4)}
-.frentes-2 p{margin:0 0 var(--e5)}
-.itens{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--e4) var(--e5)}
-.itens li{display:flex;align-items:center;gap:var(--e3);font-weight:600}
-.outras{margin-top:var(--e8)}
-.outras h3{margin-bottom:var(--e4)}
-.outras .lista li b{font-variation-settings:"wdth" 72,"wght" 700;font-size:var(--t-4);font-weight:700}
-.outras .lista li span{text-align:right}
-@media (max-width:767px){.outras .lista li{flex-direction:column;gap:var(--e1)}.outras .lista li span{text-align:left}}
-
-/* para quem já fiz: as logos direto no fundo */
-.logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--e7) var(--e8)}
-.logos img{height:var(--h,48px);width:auto}
-@media (max-width:767px){.logos{gap:var(--e6) var(--e7)}.logos img{height:calc(var(--h,48px)*.75)}}
-</style>
+<meta name="description" content="Oi, eu sou o Wilker, designer em Natal. Faço site, sistema e marca para empresas. Veja os projetos e me chame no WhatsApp."><meta name="theme-color" content="#F3EFE6"><link rel="canonical" href="https://www.eloidesign.com.br/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="eloi studio"><meta property="og:title" content="eloi studio · site e sistema para empresas"><meta property="og:description" content="Oi, eu sou o Wilker, designer em Natal. Faço site, sistema e marca para empresas. Veja os projetos e me chame no WhatsApp."><meta property="og:url" content="https://www.eloidesign.com.br/"><meta property="og:image" content="https://www.eloidesign.com.br/og-praia.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="manual-eloi/tokens.css">
+<link rel="stylesheet" href="praia.css"><link rel="stylesheet" href="telas.css">
 </head>
-<body data-pg="inicio">
-<main>
-  <section class="nasce" aria-label="eloi studio">
-    <i class="sol-g" aria-hidden="true"></i>
-    <img class="wk" src="img/wilker.svg" alt="Ilustração do Wilker Eloi, de camisa azul" width="665" height="1080" fetchpriority="high">
-    <span class="eloi"></span>
-  </section>
-  <section class="abre" aria-labelledby="h-abre">
-    <h1 id="h-abre">Faço site e sistema para empresas.</h1>
-    <div class="acoes">
-      <a class="bt bt-sol" data-zap data-ic="seta">Começar um projeto</a>
-      <a class="bt bt-contorno" href="projetos.html" data-abrir>Ver projetos</a>
-    </div>
-  </section>
+<body>
+<header class="topo"><a href="#"><img src="img/eloi-giz-parado.svg" alt="eloi studio" width="890" height="720"></a><nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="servicos.html">Serviços</a><a class="cl" href="portal/">Área do cliente</a></nav></header>
+<main class="praia frente inicio">
+ <section class="chega tela" data-nome="Oi, eu sou o Wilker">
+  <div class="cena"><img class="sol" src="img/ch-sol.svg" alt="" width="1080" height="640" style="--x:-332;--y:-17;--w:1080"><img class="mo" src="img/ch-morro.svg" alt="" width="1040" height="226" style="--x:-978;--y:325;--w:936"><img class="gv g1" src="img/ch-gaivota.svg" alt="" width="160" height="90" style="--x:-395;--y:60;--w:112"><img class="gv g2" src="img/ch-gaivota.svg" alt="" width="160" height="90" style="--x:345;--y:24;--w:96"><img class="gv g3" src="img/ch-gaivota.svg" alt="" width="160" height="90" style="--x:560;--y:176;--w:72"><img class="mr" src="img/ch-mar.svg" alt="" width="4400" height="230" style="--x:-2200;--y:505;--w:4400"><img class="gd" src="img/ch-guarda.svg" alt="" width="430" height="620" style="--x:153;--y:165;--w:495"><img class="ele" src="img/ele-chegada.svg" alt="Ilustração do Wilker de camiseta branca na praia de Ponta Negra, com o sol nascendo no mar e o Morro do Careca ao fundo" width="650" height="960" style="--x:-325;--y:0;--w:650"><img class="ar" src="img/ch-areia.svg" alt="" width="1000" height="300" style="--x:-480;--y:700;--w:1000"><img class="gr" src="img/ch-graos.svg" alt="" width="1200" height="90" style="--x:-480;--y:880;--w:1200"></div>
+  <div class="tx"><h1>Oi, eu sou o Wilker.</h1><p><span>Sou designer em Natal.</span> <span>Faço site, sistema e marca.</span></p></div>
+  <div class="acoes"><a class="bt on" href="#contato">Começar um projeto</a><a class="bt" href="#projetos">Ver projetos</a></div>
+ </section>
 
-  <section class="s branco" aria-labelledby="h-projetos"><div class="w">
-    <div class="cab"><h2 id="h-projetos">Projetos</h2><a class="bt-lk" href="projetos.html" data-abrir><span>Ver todos</span></a></div>
-    <ul class="casos g" id="casos"></ul>
-  </div></section>
+ <section class="tela digo" id="faco" data-nome="O que eu faço">
+  <h2><a href="servicos.html#site"><img src="img/ic-site.svg" alt="" width="200" height="200">Site</a> e <a href="servicos.html#sistemas"><img src="img/ic-sistemas.svg" alt="" width="200" height="200">sistema</a> são o que eu mais faço. Também faço <a href="servicos.html#marca"><img src="img/ic-marca.svg" alt="" width="200" height="200">marca</a>, <a href="servicos.html#apresentacao"><img src="img/ic-apresentacao.svg" alt="" width="200" height="200">apresentação</a>, <a href="servicos.html#motion"><img src="img/ic-motion.svg" alt="" width="200" height="200">motion</a>, <a href="servicos.html#conteudo"><img src="img/ic-conteudo.svg" alt="" width="200" height="200">conteúdo</a>, <a href="servicos.html#ativacao"><img src="img/ic-ativacao.svg" alt="" width="200" height="200">ativação</a> e <a href="servicos.html#evento"><img src="img/ic-evento.svg" alt="" width="200" height="200">evento</a>.</h2>
+  <p class="lin">Você fala direto comigo, do primeiro desenho até depois que entra no ar.</p>
+ </section>
 
-  <section class="s azul" aria-labelledby="h-faco"><div class="w">
-    <div class="cab"><h2 id="h-faco">O que faço</h2><a class="bt-lk" href="servicos.html" data-abrir><span>Ver serviços</span></a></div>
-    <ul class="frentes-2 g" id="frentes-2"></ul>
-    <div class="outras"><h3>Também faço</h3><ul class="lista" id="outras"></ul></div>
-  </div></section>
+ <section class="tela mar presa" id="projetos" data-nome="Projetos">
+  <i data-passo="Sweet &amp; Coffee Week" style="top:0"></i><i data-passo="Cazzabela" style="top:var(--tela)"></i><i data-passo="Guia Viver Bem" style="top:calc(var(--tela)*2)"></i>
+  <div class="fixo"><h2>Projetos</h2>
+   <ol class="nomes">
+   <li class="pj" data-cena><h3><a href="sweet-coffee-week.html">Sweet &amp; Coffee Week</a></h3><div class="tx"><div><p>Festival de doces e cafés de Natal. Cada edição tem um tema, e a marca, o site e as peças mudam com ele.</p><p class="fez">Marca, site, conteúdo, motion e evento</p><a class="bt on" href="sweet-coffee-week.html">Ver o projeto<span class="so">: Sweet &amp; Coffee Week</span></a></div></div><div class="vis"><div class="pc sb"><img src="img/scw/inicio-d.webp" alt="Site do Sweet &amp; Coffee Week no computador" loading="lazy" width="1440" height="900"></div><div class="fone sb"><img src="img/scw/inicio-m.webp" alt="Site do Sweet &amp; Coffee Week no celular" loading="lazy" width="780" height="1688"></div></div></li>
+   <li class="pj" data-cena data-parada><h3><a href="cazzabela.html">Cazzabela</a></h3><div class="tx"><div><p>Loca móveis para eventos. O cliente monta a festa no site, e a equipe acompanha no painel até a devolução.</p><p class="fez">Marca, site e sistema</p><a class="bt on" href="cazzabela.html">Ver o projeto<span class="so">: Cazzabela</span></a></div></div><div class="vis"><div class="pc sb"><img src="img/casos/cazzabela/inicio-d.webp" alt="Site da Cazzabela no computador" loading="lazy" width="1440" height="900"></div><div class="fone sb"><img src="img/casos/cazzabela/inicio-m.webp" alt="Site da Cazzabela no celular" loading="lazy" width="780" height="1688"></div></div></li>
+   <li class="pj" data-cena data-parada><h3><a href="guia-viver-bem.html">Guia Viver Bem</a></h3><div class="tx"><div><p>Portal de saúde do Rio Grande do Norte desde 2002. Ganhou marca nova e uma busca que acha médico pelo sintoma.</p><p class="fez">Marca, site, sistema, apresentação e conteúdo</p><a class="bt on" href="guia-viver-bem.html">Ver o projeto<span class="so">: Guia Viver Bem</span></a></div></div><div class="vis"><div class="pc sb"><img src="img/casos/viverbem/guia-d.webp" alt="Site do Guia Viver Bem no computador" loading="lazy" width="1440" height="900"></div><div class="fone sb"><img src="img/casos/viverbem/guia-m.webp" alt="Site do Guia Viver Bem no celular" loading="lazy" width="780" height="1688"></div></div></li>
+   </ol>
+   <p class="tb">Também já fiz para <img src="img/clientes/f2.svg" alt="F2 Experience" width="694" height="89"></p>
+  </div>
+ </section>
 
-  <section class="s" aria-labelledby="h-como"><div class="w">
-    <div class="cab"><h2 id="h-como">Como trabalho</h2></div>
-    <ol class="etapas">
-      <li class="entra"><b>Estudo</b><p>Olho o seu negócio, o que você tem hoje e quem faz parecido.</p></li>
-      <li class="entra"><b>Plano</b><p>Digo o que fazer primeiro e o que pode esperar.</p></li>
-      <li class="entra"><b>Briefing</b><p>Um formulário feito para o seu projeto, para nada ficar de fora.</p></li>
-      <li class="entra"><b>Orçamento</b><p>Preço e prazo por escrito, antes de começar.</p></li>
-    </ol>
-  </div></section>
+ <section class="tela" id="como">
+  <h2>Como funciona</h2><p class="lin">Cada etapa aparece na <a href="portal/">Área do cliente</a>.</p>
+  <div class="linha" aria-hidden="true"><div class="r"></div><img class="m" src="img/marcador.svg" alt="" loading="lazy" width="236" height="236"></div>
+  <ol class="etapas"><li><img src="img/ic-estudo.svg" alt="" loading="lazy" width="200" height="200"><b>Estudo</b><span>Olho o seu negócio e quem faz parecido.</span></li><li><img src="img/ic-plano.svg" alt="" loading="lazy" width="200" height="200"><b>Plano</b><span>Digo o que vem primeiro e o que pode esperar.</span></li><li><img src="img/ic-briefing.svg" alt="" loading="lazy" width="200" height="200"><b>Briefing</b><span>São 8 perguntas. <a href="briefing/">Responder agora</a></span></li><li><img src="img/ic-orcamento.svg" alt="" loading="lazy" width="200" height="200"><b>Orçamento</b><span>Preço e prazo por escrito, antes de eu começar.</span></li><li><img src="img/ic-depois.svg" alt="" loading="lazy" width="200" height="200"><b>No ar</b><span>Publico e continuo cuidando.</span></li></ol>
+ </section>
 
-  <section class="s branco" aria-labelledby="h-quem"><div class="w">
-    <div class="cab"><h2 id="h-quem">Para quem já fiz</h2></div>
-    <ul class="logos">
-      <li><img src="img/clientes/scw-cor.svg" alt="Sweet & Coffee Week" style="--h:64px" loading="lazy"></li>
-      <li><img src="img/clientes/cazzabela-cor.svg" alt="Cazzabela" style="--h:30px" loading="lazy"></li>
-      <li><img src="img/clientes/viver-bem-cor.svg" alt="Guia Viver Bem" style="--h:52px" loading="lazy"></li>
-      <li><img src="img/clientes/f2-cor.svg" alt="F2 Experience" style="--h:52px" loading="lazy"></li>
-    </ul>
-  </div></section>
+ <section class="tela mar" id="contato">
+  <div class="papo">
+   <div class="vc"><h2>Me conta o que você precisa</h2><ul class="opc" id="opc"></ul>
+    <div class="minha"><p id="msg" aria-live="polite"></p><a class="bt on" id="zap" href="https://wa.me/5584991150600">Mandar no WhatsApp</a><a class="tel" href="https://wa.me/5584991150600">(84) 99115-0600</a><a class="tel" href="marca/">Ver a marca</a></div></div>
+   <div class="dele"><p class="fala" id="fala" aria-live="polite"></p><img class="eb" src="img/ele-boia.svg" alt="Ilustração do Wilker sorrindo, dentro de uma boia colorida, no mar" loading="lazy" width="696" height="700"></div>
+  </div>
+ </section>
 </main>
-<script src="projetos.js"></script>
-<script src="frentes.js"></script>
-<script src="site.js"></script>
+<nav class="barra" aria-label="Principal, no celular"><a href="index.html"><img src="img/nav-inicio.svg" alt="" width="200" height="200">Início</a><a href="index.html#projetos"><img src="img/nav-projetos.svg" alt="" width="200" height="200">Projetos</a><a href="servicos.html"><img src="img/nav-servicos.svg" alt="" width="200" height="200">Serviços</a><a href="index.html#contato"><img src="img/nav-contato.svg" alt="" width="200" height="200">Contato</a></nav>
+<script src="guia.js"></script>
 <script>
-const ap=(c,m,alt)=>`<span class="par"><span class="ap ap-note"><img src="img/aparelhos/navegador.webp" alt="" width="1912" height="1293" loading="lazy"><img class="sc" src="img/casos/${c}-d.webp" alt="${alt}" loading="lazy"></span>`+
-  `<span class="ap ap-cel"><img class="sc" src="img/casos/${m}-m.webp" alt="" loading="lazy"><img src="img/aparelhos/celular.webp" alt="" width="782" height="1600" loading="lazy"></span></span>`;
-document.getElementById('casos').innerHTML=PROJETOS.map(p=>`<li class="caso entra vive"><a href="projeto.html?c=${p.id}" data-abrir>
-  ${ap(p.capa,p.capaM||p.capa,'Tela do site '+p.nome)}
-  <span class="tx"><h3><span>${p.nome}</span></h3><span class="leg">${p.tipo}</span>
-  <p>${p.frase}</p><span class="dado"><b class="num">${p.numeros[0][0]}</b> ${p.numeros[0][1]}</span></span></a></li>`).join('');
-const it=k=>FRENTES_ITENS[k].map(i=>`<li>${iconeFrente(i)}${i[0]}</li>`).join('');
-document.getElementById('frentes-2').innerHTML=FRENTES.slice(0,2).map(([k,n,f])=>`<li class="entra" style="--fc:var(--f-${k})"><h3>${n}</h3><p>${f}</p><ul class="itens">${it(k)}</ul></li>`).join('');
-document.getElementById('outras').innerHTML=FRENTES.slice(2).map(([k,n])=>`<li><b>${n}</b><span>${FRENTES_ITENS[k].map(i=>i[0]).join(', ')}</span></li>`).join('');
-// topo transparente sobre a abertura; ao rolar, o sol desce e o Wilker fica (paralaxe leve)
-const nasce=document.querySelector('.nasce'),solG=nasce.querySelector('.sol-g'),wk=nasce.querySelector('.wk');
-const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,topoH=()=>document.getElementById('topo').offsetHeight;
-const rola=()=>{const r=nasce.getBoundingClientRect();document.body.classList.toggle('sob-azul',r.bottom>topoH());if(quieto||r.bottom<0)return;const y=-r.top;solG.style.transform=`translateY(${y*.35}px)`;wk.style.transform=`translateY(${y*.12}px)`};
-addEventListener('scroll',rola,{passive:true});rola();
-entrar();
+// o que a pessoa precisa, a mensagem que ela manda e o que eu já respondo; o último pode levar a outra página
+const OPC=[['Quero um site novo','Quero um site novo para a minha empresa.','Faço do zero e trago o que já funciona no de hoje. O Viver Bem trocou o site inteiro e ficou no mesmo endereço.'],
+['Quero organizar os pedidos','Quero organizar os pedidos da minha empresa.','Monto um sistema com pedido, agenda e estoque no mesmo lugar. Fiz um assim para a Cazzabela.'],
+['Estou abrindo uma empresa','Estou abrindo uma empresa e preciso da marca e do site.','Começo pela logo e pelas cores. O site vem depois, já com a cara certa.'],
+['Tenho um evento chegando','Tenho um evento chegando.','Faço a marca, o convite e um jogo para o público. No Sweet &amp; Coffee Week, quem visitava as casas carimbava um mapa no celular.'],
+['Preciso de post e vídeo','Preciso de posts e vídeos para as redes.','Faço as peças com a sua marca, no tamanho de cada rede, e o vídeo junto.'],
+['Ainda não sei','Ainda não sei bem do que preciso. Pode me ajudar?','Sem problema. Me conta o que está incomodando hoje e eu digo por onde começar.']];
+const $=i=>document.getElementById(i);$('opc').innerHTML=OPC.map((o,i)=>`<li><button type="button" aria-pressed="false" data-i="${i}">${o[0]}</button></li>`).join('');
+function diz(i){const o=OPC[i];document.querySelectorAll('#opc button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));const t=o?'Oi, Wilker! '+o[1]:'Oi, Wilker! Vim pelo site.';
+ $('fala').innerHTML='<span>'+(o?o[2]:'Escolhe uma opção que eu já te respondo.')+'</span>';$('msg').textContent=o?'Sua mensagem: “'+t+'”':'';$('zap').href='https://wa.me/5584991150600?text='+encodeURIComponent(t)}
+$('opc').onclick=e=>{const b=e.target.closest('button');if(b)diz(b.getAttribute('aria-pressed')==='true'?-1:+b.dataset.i)};diz(-1);
 </script>
-<script src="manual-eloi/marca.js"></script>
-</body>
-</html>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})</script>
+</body></html>
