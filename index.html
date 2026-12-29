@@ -14,7 +14,19 @@
 <header class="topo"><a href="#"><img src="img/eloi-giz-parado.svg" alt="eloi studio" width="890" height="720"></a><nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="servicos.html">Serviços</a><a class="cl" href="portal/">Área do cliente</a></nav></header>
 <main class="praia frente inicio">
  <section class="chega tela" data-nome="Oi, eu sou o Wilker">
-  <div class="cena"><img class="sol" src="img/ch-sol.svg" alt="" width="1080" height="640" style="--x:-332;--y:-17;--w:1080"><img class="mo" src="img/ch-morro.svg" alt="" width="1040" height="226" style="--x:-978;--y:325;--w:936"><img class="gv g1" src="img/ch-gaivota.svg" alt="" width="160" height="90" style="--x:-395;--y:60;--w:112"><img class="gv g2" src="img/ch-gaivota.svg" alt="" width="160" height="90" style="--x:345;--y:24;--w:96"><img class="gv g3" src="img/ch-gaivota.svg" alt="" width="160" height="90" style="--x:560;--y:176;--w:72"><img class="mr" src="img/ch-mar.svg" alt="" width="4400" height="230" style="--x:-2200;--y:505;--w:4400"><img class="gd" src="img/ch-guarda.svg" alt="" width="430" height="620" style="--x:153;--y:165;--w:495"><img class="ele" src="img/ele-chegada.svg" alt="Ilustração do Wilker de camiseta branca na praia de Ponta Negra, com o sol nascendo no mar e o Morro do Careca ao fundo" width="650" height="960" style="--x:-325;--y:0;--w:650"><img class="ar" src="img/ch-areia.svg" alt="" width="1000" height="300" style="--x:-480;--y:700;--w:1000"><img class="gr" src="img/ch-graos.svg" alt="" width="1200" height="90" style="--x:-480;--y:880;--w:1200"></div>
+  <div class="cena" data-lugar="morro" id="cena">
+   <div class="ceu"><div class="eixo">
+    <div class="dia"><img class="sol" src="img/ch-sol.svg" alt="" width="1080" height="640" style="--x:-332;--y:-17;--w:1080"></div>
+    <img class="lg on" src="img/ch-morro.svg" alt="" width="1040" height="226" style="--x:-978;--y:325;--w:936" data-l="morro">
+    <img class="lg" data-src="img/ch-forte.svg" alt="" width="1040" height="286" style="--x:-978;--y:271;--w:936" data-l="forte">
+    <img class="lg" data-src="img/ch-ponte.svg" alt="" width="1040" height="286" style="--x:-978;--y:271;--w:936" data-l="ponte">
+    <img class="lg" data-src="img/ch-pipa.svg" alt="" width="1040" height="286" style="--x:-978;--y:271;--w:936" data-l="pipa">
+   </div></div>
+   <img class="gv g1" src="img/ch-gaivota.svg" alt="" width="160" height="110" style="--x:-395;--y:60;--w:112"><img class="gv g2" src="img/ch-gaivota.svg" alt="" width="160" height="110" style="--x:345;--y:24;--w:96"><img class="gv g3" src="img/ch-gaivota.svg" alt="" width="160" height="110" style="--x:560;--y:176;--w:72">
+   <img class="mr" src="img/ch-mar.svg" alt="" width="4400" height="240" style="--x:-2200;--y:505;--w:4400"><div class="luz"><img class="br" src="img/ch-brilho.svg" alt="" width="840" height="170" style="--x:-212;--y:530;--w:840"></div><img class="c1" src="img/ch-cristas-1.svg" alt="" width="4400" height="240" style="--x:-2200;--y:505;--w:4400"><img class="c2" src="img/ch-cristas-2.svg" alt="" width="4400" height="240" style="--x:-2200;--y:505;--w:4400">
+   <img class="jg" src="img/ch-jangada.svg" alt="" width="190" height="190" style="--x:-95;--y:450;--w:120"><img class="gf" src="img/ch-golfinho.svg" alt="" width="320" height="200" style="--x:-960;--y:496;--w:270"><img class="ml" src="img/ch-molhado.svg" alt="" width="4400" height="240" style="--x:-2200;--y:505;--w:4400"><img class="ep" src="img/ch-espuma.svg" alt="" width="4400" height="240" style="--x:-2200;--y:505;--w:4400">
+   <img class="gd" src="img/ch-guarda.svg" alt="" width="430" height="620" style="--x:153;--y:165;--w:495"><img class="ele" src="img/ele-chegada.svg" alt="Ilustração do Wilker de camiseta branca na praia, com o sol nascendo no mar atrás dele" width="650" height="960" style="--x:-325;--y:0;--w:650"><img class="ar" src="img/ch-areia.svg" alt="" width="1000" height="300" style="--x:-480;--y:700;--w:1000">
+  </div>
   <div class="tx"><h1>Oi, eu sou o Wilker.</h1><p><span>Sou designer em Natal.</span> <span>Faço site, sistema e marca.</span></p></div>
   <div class="acoes"><a class="bt on" href="#contato">Começar um projeto</a><a class="bt" href="#projetos">Ver projetos</a></div>
  </section>
@@ -53,6 +65,11 @@
 <nav class="barra" aria-label="Principal, no celular"><a href="index.html"><img src="img/nav-inicio.svg" alt="" width="200" height="200">Início</a><a href="index.html#projetos"><img src="img/nav-projetos.svg" alt="" width="200" height="200">Projetos</a><a href="servicos.html"><img src="img/nav-servicos.svg" alt="" width="200" height="200">Serviços</a><a href="index.html#contato"><img src="img/nav-contato.svg" alt="" width="200" height="200">Contato</a></nav>
 <script src="guia.js"></script>
 <script>
+// abertura: a cada volta do sol, outro lugar (o sol está embaixo da água na hora da troca)
+{const c=document.getElementById('cena'),L=[...c.querySelectorAll('.lg')],leva=f=>L.forEach(x=>{if(x.dataset.src){x.src=x.dataset.src;delete x.dataset.src}});let i=0;
+addEventListener('load',()=>setTimeout(leva,500));
+c.querySelector('.dia').addEventListener('animationiteration',()=>{const n=(i+1)%L.length;if(!L[n].naturalWidth)return;L[i].classList.remove('on');L[i=n].classList.add('on');c.dataset.lugar=L[n].dataset.l;c.classList.add('ja')});
+new IntersectionObserver(e=>c.parentNode.classList.toggle('fora',!e[0].isIntersecting)).observe(c.parentNode)}
 // o que a pessoa precisa, a mensagem que ela manda e o que eu já respondo; o último pode levar a outra página
 const OPC=[['Quero um site novo','Quero um site novo para a minha empresa.','Faço do zero e trago o que já funciona no de hoje. O Viver Bem trocou o site inteiro e ficou no mesmo endereço.'],
 ['Quero organizar os pedidos','Quero organizar os pedidos da minha empresa.','Monto um sistema com pedido, agenda e estoque no mesmo lugar. Fiz um assim para a Cazzabela.'],

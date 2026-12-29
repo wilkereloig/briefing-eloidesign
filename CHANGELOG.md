@@ -2,6 +2,12 @@
 
 Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente primeiro.
 
+## 2026-12-29 — Abertura: quatro lugares do RN
+
+- O cenário desceu até a base da tela.
+- O sol nasce, atravessa o céu e se põe; a cada volta o lugar troca: Morro do Careca, Forte dos Reis Magos, Ponte Newton Navarro e Pipa.
+- Mar em camadas, jangada, gaivotas batendo asa e o golfinho em Pipa.
+
 ## 2026-12-29 — Site novo, do zero
 
 - Todas as páginas refeitas com o desenho em marcador e o tema da praia; navegação guiada no computador e no celular.
