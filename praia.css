@@ -36,12 +36,13 @@ a{color:inherit}img,svg{display:block;max-width:100%;height:auto}
 .gv{animation:plana 7s ease-in-out infinite alternate}.g2{animation-duration:8.4s;animation-delay:-2s}.g3{animation-duration:6.4s;animation-delay:-3s}@keyframes plana{from{transform:translate(calc(-44*var(--k)),calc(14*var(--k))) rotate(-4deg)}50%{transform:translate(0,calc(-16*var(--k))) rotate(2deg)}to{transform:translate(calc(48*var(--k)),calc(6*var(--k))) rotate(5deg)}}
 .chega.fora .cena *{animation-play-state:paused}
 .gd{transform-origin:50% 98%;animation:vento 7s ease-in-out infinite alternate}
-.chega .tx{position:absolute;left:var(--m);top:max(calc(var(--h)*.158),128px)}
-.chega h1{font-size:clamp(56px,min(7.4vw,11.6svh),112px);max-width:5.4em}.chega p{font-size:clamp(20px,1.7vw,26px);line-height:1.32;margin-top:16px;max-width:19em;text-wrap:balance}
+.chega .tx{position:absolute;left:var(--m);top:max(calc(var(--h)*.115),100px)}
+.chega h1{--f:clamp(48px,min(5.4vw,8.8svh),88px);font-size:var(--f);line-height:1}.chega .nome{display:block;height:calc(var(--f)*2.8);width:auto;margin:calc(var(--f)*.1) 0 0 calc(var(--f)*-.08)}.chega p{font-size:clamp(20px,1.7vw,26px);line-height:1.32;margin-top:16px;max-width:19em;text-wrap:balance}
 .acoes{display:flex;gap:12px;flex-wrap:wrap}.chega .acoes{position:absolute;left:var(--m);top:calc((var(--h) + var(--ln) - 127*var(--k) - 56px)/2)}
-@media (min-width:768px) and (max-height:760px){.chega h1{font-size:min(7vw,10.4svh)}.chega p{margin-top:10px}}
+@media (min-width:768px) and (max-height:760px){.chega h1{--f:min(5.6vw,8.4svh)}.chega p{margin-top:8px}}
+@media (min-width:768px) and (max-aspect-ratio:163/100) and (min-aspect-ratio:1/1){.chega .tx{top:max(calc(var(--h)*.1),92px)}.chega h1{--f:min(4.3vw,8svh)}.chega p{margin-top:12px}}
 @media (min-width:768px) and (max-width:1160px){.frente{--cx:71%}.chega .g1{display:none}}
-@media (min-width:768px) and (max-aspect-ratio:1/1){.frente{--cx:66%}.chega .acoes{top:calc(var(--h)*.158 + 2*min(7.4vw,11.6svh) + 108px)}}
+@media (min-width:768px) and (max-aspect-ratio:1/1){.frente{--cx:66%}.chega .acoes{top:calc(var(--h)*.115 + 4*clamp(48px,min(5.4vw,8.8svh),88px) + 124px)}}
 /* parada 2 */
 .sec{position:relative;padding:clamp(56px,8vw,120px) 29vw clamp(56px,8vw,120px) var(--m)}
 .sec h2{font-size:clamp(44px,6vw,86px)}.sec .ab{font-size:clamp(18px,1.5vw,22px);max-width:30em;margin-top:16px;text-wrap:pretty}
@@ -77,8 +78,8 @@ a{color:inherit}img,svg{display:block;max-width:100%;height:auto}
 .barra{display:none}
 @media (max-width:767px){
  .orla{padding-bottom:132px!important}.orla::after{height:52px;bottom:66px;background:url(img/onda-mar.svg) 50% 0/936px 52px repeat-x}.topo{padding:14px 20px}.topo{gap:18px}.topo nav a{display:none}.topo nav .cl{display:inline-flex;align-items:center;min-height:48px;font-size:16px}.topo nav [aria-current]{display:none}.topo img{width:84px}
- .frente{--f:clamp(46px,8.9svh,62px);--h:clamp(500px,100svh - 66px,860px);--k:calc((var(--h) - 246px - 2*var(--f))/815);--hz:calc(var(--h) - 78px - 327*var(--k));--cx:57%;--km:calc(var(--k)*.9 + .2px);--fundo:calc(300*var(--km))}
- .chega .tx{left:20px;right:20px;top:88px}.chega h1{font-size:var(--f)}.chega p{font-size:18px;margin-top:10px;max-width:none}
+ .frente{--f:clamp(40px,7.2svh,54px);--lh:clamp(100px,17.8svh,152px);--h:clamp(500px,100svh - 66px,860px);--k:calc((var(--h) - 206px - var(--f) - var(--lh))/815);--hz:calc(var(--h) - 78px - 327*var(--k));--cx:57%;--km:calc(var(--k)*.9 + .2px);--fundo:calc(300*var(--km))}
+ .chega .tx{left:20px;right:20px;top:56px}.chega .nome{height:var(--lh);margin:4px 0 0 -4px}.chega p{font-size:18px;margin-top:8px;max-width:none}
  .chega .acoes{left:20px;top:auto;bottom:14px;flex-wrap:nowrap}
  .frente{--ln:calc(var(--h) - 78px)}.cena .sol{--x:-278!important;--y:37!important;--w:972!important}.cena .gd{--x:98!important}
  .cena .lg{left:calc(-1*var(--cxp) + 62px - var(--foco,565)*var(--km));top:calc(523*var(--k) - 280*var(--km));width:calc(1040*var(--km))}.cena .lg[data-l=morro]{top:calc(523*var(--k) - 220*var(--km))}.lg[data-l=forte]{--foco:470}.lg[data-l=ponte]{--foco:350}.lg[data-l=pipa]{--foco:390}.cena .gf{left:calc(-1*var(--cxp) + 20px);width:calc(250*var(--k))}.frente{--cxp:57vw}

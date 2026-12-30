@@ -3,7 +3,7 @@
 // Roda antes do marca.js (que desenha as logos e dá mola aos botões).
 const B=document.body,RAIZ=B.dataset.raiz||'',PG=B.dataset.pg||'';
 const ZAP_N='5584991150600',ZAP_TXT='(84) 99115-0600';
-const zap=(t='Oi, Wilker! Vim pelo site e quero começar um projeto.')=>`https://wa.me/${ZAP_N}?text=${encodeURIComponent(t)}`;
+const zap=(t='Oi, Eloi! Vim pelo site e quero começar um projeto.')=>`https://wa.me/${ZAP_N}?text=${encodeURIComponent(t)}`;
 
 // Ícones: grade 24, traço único 2,8, pontas cortadas, sol r 3 no ponto do sentido. Um desenho por uso.
 const svg=(d,c,cls='ic')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/>${c?`<circle cx="${c[0]}" cy="${c[1]}" r="3"/>`:''}</svg>`;

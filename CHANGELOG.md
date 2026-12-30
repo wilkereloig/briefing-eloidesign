@@ -2,6 +2,14 @@
 
 Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente primeiro.
 
+## 2026-12-29 — Marca na abertura, placa de praia e contato em conversa
+
+- Abertura: "Oi, eu sou o" com a logo no lugar do nome; ela sai do topo e volta para lá ao rolar. No Início do celular o topo acompanha a página.
+- O nome no site é Eloi, também nas mensagens prontas do WhatsApp.
+- "O que eu faço": placa de praia, uma tábua por serviço (`img/placas.svg`).
+- Contato: a pessoa escolhe, a resposta aparece no balão e a mensagem já fica escrita no botão. Os finais de página usam o mesmo botão.
+- Corrigido: "Os dois lados" da Cazzabela saía espremido no celular (regra `.cenas` de Serviços valia para todas as páginas).
+
 ## 2026-12-29 — Abertura: quatro lugares do RN
 
 - O cenário desceu até a base da tela.

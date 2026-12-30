@@ -49,8 +49,8 @@ async function envia(){const b=$('vai'),raw={};for(const k of ['q18','q18_outro'
  acabou=1;b.disabled=$('volta').disabled=true;b.textContent='Enviando…';$('erro').textContent='';
  const js=(u,d)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).catch(()=>({ok:false,status:0}));
  const [a,c]=await Promise.all([js(FN,token?{token,raw}:{formulario:'briefing',raw}),js(COPIA,{_subject:(casa?'':'TESTE · ')+'Briefing · '+raw.q1,...raw})]);
- if(a.status===409){fecha('Este briefing já foi respondido','Se quiser mudar alguma resposta, me chama no WhatsApp.','Oi, Wilker! Quero mudar uma resposta do meu briefing.');return}
- if(a.ok||c.ok){fecha(`Recebi, ${esc(raw.nome.split(/\s+/)[0])}`,'Volto pelo WhatsApp com o próximo passo.','Oi, Wilker! Acabei de enviar o briefing.');return}
+ if(a.status===409){fecha('Este briefing já foi respondido','Se quiser mudar alguma resposta, me chama no WhatsApp.','Oi, Eloi! Quero mudar uma resposta do meu briefing.');return}
+ if(a.ok||c.ok){fecha(`Recebi, ${esc(raw.nome.split(/\s+/)[0])}`,'Volto pelo WhatsApp com o próximo passo.','Oi, Eloi! Acabei de enviar o briefing.');return}
  acabou=false;b.disabled=$('volta').disabled=false;pinta();$('erro').textContent=a.status===429?'Foram muitos envios seguidos. Espere 15 minutos e tente de novo.':'Não enviou. As respostas estão guardadas: confira a internet e tente de novo.'}
 function fecha(t,l,z){acabou=2;try{localStorage.removeItem(GUARDA)}catch(_){}$('form').hidden=true;document.querySelector('.brf').classList.add('pronto');const f=$('feito');f.hidden=false;f.innerHTML=`<h1 tabindex="-1">${t}</h1><p class="s">${l}</p><div class="acoes"><a class="bt on" href="${ZAP+encodeURIComponent(z)}">Falar no WhatsApp</a><a class="bt" href="../index.html#projetos">Ver os projetos</a></div>`;
  pinta();r+=360;$('gs').firstElementChild?.style.setProperty('--r',r+'deg');document.title='Briefing enviado · eloi studio';scrollTo(0,0);f.firstElementChild.focus({preventScroll:true})}

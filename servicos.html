@@ -24,12 +24,13 @@
   </div>
  </section>
 </main>
-<footer class="fim dois" data-nome="Contato"><div class="pg2"><div><h2>Precisa de um desses?</h2><div class="acoes"><a class="bt on" href="index.html#contato">Falar comigo</a><a href="https://wa.me/5584991150600">(84) 99115-0600</a><a href="marca/">Ver a marca</a></div></div><img class="eb" src="img/boia.svg" alt="" loading="lazy" width="260" height="260"></div></footer>
-<nav class="barra" aria-label="Principal, no celular"><a href="index.html"><img src="img/nav-inicio.svg" alt="" width="200" height="200">Início</a><a href="index.html#projetos"><img src="img/nav-projetos.svg" alt="" width="200" height="200">Projetos</a><a href="servicos.html"><img src="img/nav-servicos.svg" alt="" width="200" height="200">Serviços</a><a href="index.html#contato"><img src="img/nav-contato.svg" alt="" width="200" height="200">Contato</a></nav>
+<footer class="fim dois" data-nome="Contato"><div class="pg2"><div><h2>Precisa de um desses?</h2><div class="acoes"><a class="manda" id="zap" href="https://wa.me/5584991150600?text=Oi%2C%20Eloi%21%20Quero%20um%20site."><span><b>Mandar no WhatsApp</b><span>Oi, Eloi! Quero um site.</span></span><img src="img/manda.svg" alt="" width="120" height="120"></a><a href="https://wa.me/5584991150600">(84) 99115-0600</a><a href="marca/">Ver a marca</a></div></div><div class="ele-mar"><img class="eb" src="img/boia.svg" alt="" loading="lazy" width="260" height="260"></div></div></footer>
+<nav class="barra" aria-label="Principal, no celular"><a href="index.html"><img src="img/nav-inicio.svg" alt="" width="200" height="200">Início</a><a href="index.html#projetos"><img src="img/nav-projetos.svg" alt="" width="200" height="200">Projetos</a><a href="servicos.html" aria-current="page"><img src="img/nav-servicos.svg" alt="" width="200" height="200">Serviços</a><a href="index.html#contato"><img src="img/nav-contato.svg" alt="" width="200" height="200">Contato</a></nav>
 <script src="frentes.js"></script>
 <script>
 // para quem já fiz cada serviço
 const CLI=[['scw','Sweet & Coffee Week',['marca','site','conteudo','motion','evento']],['cazzabela','Cazzabela',['marca','site','sistemas']],['viverbem','Guia Viver Bem',['marca','site','sistemas','apresentacao','conteudo']]];
+const QUER={site:'um site',sistemas:'um sistema',ativacao:'uma ativação',marca:'uma marca',apresentacao:'uma apresentação',motion:'um motion',conteudo:'conteúdo para as redes',evento:'a identidade de um evento'};
 const $=i=>document.getElementById(i),K=FRENTES.map(f=>f[0]),feita={};let agora='';
 $('menu').innerHTML=FRENTES.map(f=>`<li><button type="button" data-k="${f[0]}"><img src="img/ic-${f[0]}.svg" alt="" width="68" height="68">${f[1]}</button></li>`).join('');
 // a cena de cada serviço entra no HTML para começar sempre do primeiro quadro
@@ -37,6 +38,7 @@ const cena=k=>feita[k]??=fetch('img/sv-'+k+'.svg').then(x=>x.ok?x.text():'').cat
 function abre(k){const f=FRENTES[K.indexOf(k)];agora=k;cena(k).then(t=>{if(agora===k)$('cena').innerHTML=t});
  document.querySelectorAll('#menu button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
  $('quero').href='briefing/?quero='+k;$('quero').innerHTML='Pedir orçamento<span class="so-pc"> de '+f[1].toLowerCase()+'</span>';
+ const t='Oi, Eloi! Quero '+QUER[k]+'.';$('zap').href='https://wa.me/5584991150600?text='+encodeURIComponent(t);$('zap').querySelector('span span').textContent=t;
  const c=CLI.filter(x=>x[2].includes(k));
  $('fz').innerHTML=`<h2>${f[1]}</h2><p class="lin">${f[2]}</p><ul>${FRENTES_ITENS[k].map(x=>`<li>${x[0]}</li>`).join('')}</ul>`+(c.length?`<p class="quem">Já fiz para ${c.map(x=>`<a href="${{scw:'sweet-coffee-week',cazzabela:'cazzabela',viverbem:'guia-viver-bem'}[x[0]]+'.html'}">${x[1].replace('&','&amp;')}</a>`).join(' ')}</p>`:'')}
 $('menu').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k&&k!==agora){history.replaceState(null,'','#'+k);abre(k)}};

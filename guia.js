@@ -59,17 +59,25 @@ const campo=e=>e.target.matches?.('input,textarea,select')&&solta(true);addEvent
 /* ---- guia à vista: seta na abertura, régua no computador, cabeçalho na cor do fundo e a barra do celular ---- */
 const seta=document.createElement('button');seta.type='button';seta.className='desce';seta.innerHTML='<span aria-hidden="true"><i></i><i></i></span>';seta.onclick=()=>{const p=lugares()[1];p&&vaiPara(p.e)};document.body.append(seta);
 const regua=document.createElement('nav');regua.className='regua';regua.setAttribute('aria-label','Telas desta página');document.body.append(regua);let nomes='',pede=0;
+// a marca da abertura: parada no texto ("Oi, eu sou o eloi"), voa até o topo com a rolagem e volta com ela
+const nomeMarca=document.querySelector('.chega .nome'),noTopo=topo?.querySelector('a>img'),menu=topo?.querySelector('nav'),voa=nomeMarca&&noTopo?Object.assign(new Image(),{className:'voa',alt:'',src:noTopo.getAttribute('src')}):null;if(voa){voa.setAttribute('aria-hidden','true');document.body.append(voa)}
+let voando=0;function voo(){voando=0;if(!voa)return;const y=scrollY,a=nomeMarca.getBoundingClientRect(),b=noTopo.getBoundingClientRect(),fim=Math.max(40,a.top+y-b.top),k=calmo.matches?+(y>fim/2):Math.min(1,Math.max(0,y/fim)),i=(u,v)=>u+(v-u)*k;
+ R.classList.toggle('voo',k>0&&k<1);R.classList.toggle('saiu',k>0);R.classList.toggle('pouso',k<1);voa.style.width=a.width+'px';voa.style.transform=`translate(${i(a.left,b.left)}px,${i(a.top+y,b.top)}px) scale(${i(a.width,b.width)/a.width})`;
+ // o menu ocupa o lugar da marca enquanto ela não chega; no celular ele só existe na abertura
+ const cel=estreita.matches;menu.style.transform=k<1?`translateX(${-Math.max(0,1-k*1.7)*(menu.offsetLeft-noTopo.parentElement.offsetLeft)}px)`:'';menu.style.opacity=cel?Math.max(0,1-k*2.4):'';menu.style.visibility=cel&&k>.4?'hidden':''}
+const pedeVoo=()=>voando||=requestAnimationFrame(voo);if(voa){addEventListener('scroll',pedeVoo,{passive:true});addEventListener('resize',pedeVoo);nomeMarca.addEventListener('load',pedeVoo);noTopo.addEventListener('transitionend',pedeVoo);document.fonts?.ready.then(pedeVoo)}
 function ve(){pede=0;const L=lugares();if(!L.length)return;const y=scrollY,meio=y+innerHeight/2;let n=Math.max(0,L.findLastIndex(c=>c.topo<=meio));if(y>=max()-2)n=L.length-1;const at=L[n],t=L.map(c=>c.nome).join('|');
  if(t!==nomes){nomes=t;regua.innerHTML='';L.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<i></i><span>${c.nome.replace(/&/g,'&amp;')}</span>`;b.onclick=()=>{const x=lugares()[i];x&&vaiPara(x.e)};regua.append(b)});seta.setAttribute('aria-label','Descer para '+(L[1]?.nome||''));L.forEach(c=>olho.observe(c.s))}
  [...regua.children].forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));regua.classList.toggle('esc',ehMar(at.s)||dois(at.s));regua.hidden=L.length<3||!n;
  seta.toggleAttribute('data-fora',y>40||L.length<2);seta.inert=y>40;
  // o cabeçalho pega a cor da tela que está atrás dele
- const atras=L.findLast(c=>c.topo<=y+50)||L[0],m=!estreita.matches,escuro=ehMar(m?atras.s:L[0].s);topo?.classList.toggle('esc',escuro);topo?.classList.toggle('nu',m&&dois(atras.s));topo?.classList.toggle('rola',m&&y>40);const lg=topo?.querySelector('img');if(lg){lg.dataset.a??=lg.getAttribute('src');const u=escuro?lg.dataset.a.replace(/[^/]+$/,'eloi-giz-branca.svg'):lg.dataset.a;if(lg.getAttribute('src')!==u)lg.src=u}
+ const atras=L.findLast(c=>c.topo<=y+50)||L[0],m=!estreita.matches||!!nomeMarca,escuro=ehMar(m?atras.s:L[0].s);topo?.classList.toggle('esc',escuro);topo?.classList.toggle('nu',m&&dois(atras.s));topo?.classList.toggle('rola',m&&y>40);const lg=topo?.querySelector('img');if(lg){lg.dataset.a??=lg.getAttribute('src');const u=escuro?lg.dataset.a.replace(/[^/]+$/,'eloi-giz-branca.svg'):lg.dataset.a;if(lg.getAttribute('src')!==u)lg.src=u}
+ barra?.classList.toggle('noazul',ehMar(at.s));
  // a barra do celular mostra em que parte do Início a pessoa está
  if(barra&&document.querySelector('main.inicio')){const k=at.s.id==='projetos'?1:at.s.id==='contato'?3:0;[...barra.children].forEach((a,i)=>i===k?a.setAttribute('aria-current',k?'true':'page'):a.removeAttribute('aria-current'))}
  q('.presa').forEach(s=>{const p=q('[data-passo]',s),it=q('[data-cena]',s),preso=p[0]?.offsetParent!=null,k=Math.max(0,p.findLastIndex(e=>topoDe(e)<=y+innerHeight*.5));it.forEach((e,i)=>{e.classList.toggle('on',!preso||i===k);e.classList.toggle('antes',preso&&i<k)})})}
 const pedeVer=()=>pede||=requestAnimationFrame(ve);addEventListener('scroll',pedeVer,{passive:true});addEventListener('resize',pedeVer);
 // cada tela acorda uma vez, quando chega
 const acorda=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vista');acorda.unobserve(e.target)}}),{threshold:.35});q('.tela,.fim').forEach(e=>acorda.observe(e));
-mede();ve();addEventListener('load',()=>{mede();ve()});
+mede();ve();voo();addEventListener('load',()=>{mede();ve();voo()});
 })();
