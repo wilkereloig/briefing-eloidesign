@@ -9,6 +9,7 @@ Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente 
 - Imagem de compartilhamento nova (`og-espera.png`).
 - Área do cliente, WhatsApp e Instagram numa barra fixa no pé da tela, no celular e no computador (saíram os botões da cena e o menu do topo).
 - Praia refeita em camadas: mar, areia e ele em pé na areia, com a onda que vem do horizonte, corre pela areia e volta, sempre atrás dele. Corrige a caixa de areia que aparecia por cima da espuma.
+- Seta de descer do computador: não some mais no meio do ciclo (a onda e a seta usavam animações de mesmo nome). A praia passou para `mare.css`.
 
 ## 2026-12-29 — Marca na abertura, placa de praia e contato em conversa
 

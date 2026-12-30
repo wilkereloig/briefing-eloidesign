@@ -1,22 +1,7 @@
-/* Tela de espera (Wilker, 2026-12-29): a abertura do site com a maré enchendo. De trás para a frente: mar, areia, a onda que corre pela areia, ele em pé na areia. Água nenhuma passa na frente dele.
-   Dois trens de onda iguais em meio período de diferença (--onda-t): a vaga vem do horizonte (vem), quebra e vira lençol (corre), que volta e deixa a areia molhada (seca-a). A maré (enche) leva tudo mais para perto aos poucos. */
-.espera{--onda-t:10s;--mare:50s}
+/* Tela de espera (Wilker, 2026-12-29): a abertura do site com a maré enchendo. A praia e a onda moram em mare.css. */
 /* a onda azul da tela seguinte fica atrás da barra e só aparece quando a pessoa desce */
 .espera .chega{height:calc(var(--h) + var(--onda));background:var(--areia);isolation:isolate}.espera .mar::before{z-index:1}
 .espera.frente{--hz:calc(var(--h) - 380*var(--k))}
-.espera .quebra{position:absolute;left:calc(-2200*var(--k));top:calc(596*var(--k));width:calc(4400*var(--k));height:calc(420*var(--k));overflow:hidden}
-.espera .mare,.espera .la,.espera .lb,.espera .vem{position:absolute;inset:0;will-change:transform}
-.espera .mare{animation:enche var(--mare) cubic-bezier(.4,0,.5,1) infinite}@keyframes enche{0%,6%{transform:none}62%,72%{transform:translateY(calc(84*var(--k)))}100%{transform:none}}
-.espera .vem{inset:auto;left:0;top:0;animation:vem-mare var(--mare) cubic-bezier(.4,0,.5,1) infinite}@keyframes vem-mare{0%,6%{transform:none}62%,72%{transform:translateY(calc(50*var(--k)))}100%{transform:none}}
-/* corre depressa e vai parando; volta devagar e pega embalo */
-.espera .la,.espera .lb{transform-origin:50% calc(54*var(--k));animation:corre var(--onda-t) infinite}.espera .lb{--vai:80;--lado:22;animation-delay:calc(var(--onda-t)*-.5)}.espera .la{--vai:115;--lado:-24}
-@keyframes corre{0%,33%{transform:translate(0,0) scaleY(.72);animation-timing-function:cubic-bezier(.24,.5,.32,1)}60%{transform:translate(calc(var(--lado)*var(--k)),calc(var(--vai)*var(--k))) scaleY(1.12);animation-timing-function:cubic-bezier(.5,0,.5,1)}95%{transform:translate(0,calc(-6*var(--k))) scaleY(.7);animation-timing-function:ease-in-out}100%{transform:translate(0,0) scaleY(.72)}}
-.espera .ma,.espera .mb{opacity:0;transform-origin:50% 70.5%;transform:scaleY(1.12);animation:seca-a var(--onda-t) linear infinite}.espera .mb{animation-delay:calc(var(--onda-t)*-.5)}
-@keyframes seca-a{0%{opacity:.55}30%,59%{opacity:0}60%,80%{opacity:1}100%{opacity:.55}}
-.espera .va,.espera .vb{transform-origin:50% 30%;animation:vem var(--onda-t) infinite}.espera .vb{animation-delay:calc(var(--onda-t)*-.5)}
-@keyframes vem{0%{opacity:1;transform:translateY(calc(536*var(--k))) scale(.36,.02);animation-timing-function:cubic-bezier(.4,.1,.8,.7)}8%{transform:translateY(calc(541*var(--k))) scale(.42,.4);animation-timing-function:cubic-bezier(.3,.2,.75,.75)}33%{transform:translateY(calc(624*var(--k))) scale(1);animation-timing-function:ease-out}42%{opacity:1;transform:translateY(calc(662*var(--k))) scale(1.04,.04)}42.1%,100%{opacity:0;transform:translateY(calc(662*var(--k))) scale(1.04,.04)}}
-/* o ponto de vetor puxa a curva: as alças giram quando a água corre */
-.espera .al{animation:alca var(--onda-t) ease-in-out infinite}@keyframes alca{0%,33%{transform:rotate(5deg)}54%{transform:rotate(-9deg)}74%{transform:rotate(-3deg)}100%{transform:rotate(5deg)}}
 .espera .tx{max-width:min(46vw,680px);top:max(calc(var(--h)*.12),116px)}
 /* a barra do pé: as três ações sempre à mão; no computador, deitada e com a seta na ponta */
 html:has(.espera){--pe-h:84px;--tela:calc(100svh - var(--pe-h));scroll-padding-bottom:var(--pe-h)}body:has(.espera),.espera.frente{--h:calc(100svh - var(--pe-h))}.espera{padding-bottom:var(--pe-h);background:var(--ultramar)}
@@ -36,7 +21,6 @@ body:has(.espera) .desce{position:fixed;z-index:10;color:#fff;left:auto;right:cl
  .barra.doca{gap:6px;padding:0 10px;font-size:15px}.doca a,.doca a:first-child{flex:1 1 0;flex-direction:column;justify-content:center;gap:4px;min-height:60px;padding:0 4px;margin:0}.doca img{flex:none;width:28px;height:28px}.doca a:first-child{flex-grow:1.12;white-space:nowrap}
  .oque{padding-top:28px!important;padding-bottom:14px!important}.oque h2+p{font-size:16px;margin-top:4px}.oque ul{display:flex;flex-direction:column;gap:0;margin-top:12px}.oque li a{gap:14px;min-height:clamp(50px,7.7svh,64px)}.oque li img{width:46px}.oque li b{font-size:25px}.oque li span{font-size:15.5px;line-height:1.25}
 }
-@media (prefers-reduced-motion:reduce){.espera .mare,.espera .vem,.espera .quebra *,.espera .vem *{animation:none!important}.espera .va{opacity:1;transform:translateY(calc(610*var(--k))) scale(.7)}.espera .vb{display:none}}
 @media (max-width:385px){.oque li a{gap:10px}.oque li span{font-size:15px;font-stretch:92%}}
 @media (min-width:768px) and (max-height:800px){.espera .chega p{margin-top:10px}.oque{padding-top:76px!important;padding-bottom:8px!important}.oque h2+p{margin-top:4px}.oque ul{margin-top:12px;row-gap:0}}
 @media (min-width:768px) and (max-aspect-ratio:1/1){.espera.frente{--k:min(var(--h)*.00094,100vw*.001);--cx:56%}}

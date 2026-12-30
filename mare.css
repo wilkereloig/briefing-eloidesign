@@ -1,0 +1,27 @@
+/* A praia da abertura e da tela de espera (Wilker, 2026-12-29: "faz areia, depois faz um mar, me coloca (…) em cima da areia, e melhora o movimento da onda"). De trás para a frente: mar, areia, a onda que corre pela areia, ele em pé na areia. Água nenhuma passa na frente dele.
+   Dois trens de onda iguais em meio período de diferença (--onda-t): a vaga vem do horizonte (vaga), quebra e vira lençol (corre), que volta e deixa a areia molhada (seca-a). A maré (enche) leva tudo mais para perto aos poucos.
+   O bloco .cena é o mesmo em index.html e espera.html; montar.mjs e publicar-espera.mjs param se eles ficarem diferentes. */
+.frente{--onda-t:10s;--mare:50s}
+.frente .quebra{position:absolute;left:calc(-2200*var(--k));top:calc(596*var(--k));width:calc(4400*var(--k));height:calc(420*var(--k));overflow:hidden}
+.frente .mare,.frente .la,.frente .lb,.frente .vem{position:absolute;inset:0;will-change:transform}
+.frente .mare{animation:enche var(--mare) cubic-bezier(.4,0,.5,1) infinite}@keyframes enche{0%,6%{transform:none}62%,72%{transform:translateY(calc(84*var(--k)))}100%{transform:none}}
+.frente .vem{inset:auto;left:0;top:0;animation:vem-mare var(--mare) cubic-bezier(.4,0,.5,1) infinite}@keyframes vem-mare{0%,6%{transform:none}62%,72%{transform:translateY(calc(50*var(--k)))}100%{transform:none}}
+/* corre depressa e vai parando; volta devagar e pega embalo */
+.frente .la,.frente .lb{transform-origin:50% calc(54*var(--k));animation:corre var(--onda-t) infinite}.frente .lb{--vai:80;--lado:22;animation-delay:calc(var(--onda-t)*-.5)}.frente .la{--vai:115;--lado:-24}
+@keyframes corre{0%,33%{transform:translate(0,0) scaleY(.72);animation-timing-function:cubic-bezier(.24,.5,.32,1)}60%{transform:translate(calc(var(--lado)*var(--k)),calc(var(--vai)*var(--k))) scaleY(1.12);animation-timing-function:cubic-bezier(.5,0,.5,1)}95%{transform:translate(0,calc(-6*var(--k))) scaleY(.7);animation-timing-function:ease-in-out}100%{transform:translate(0,0) scaleY(.72)}}
+.frente .ma,.frente .mb{opacity:0;transform-origin:50% 70.5%;transform:scaleY(1.12);animation:seca-a var(--onda-t) linear infinite}.frente .mb{animation-delay:calc(var(--onda-t)*-.5)}
+@keyframes seca-a{0%{opacity:.55}30%,59%{opacity:0}60%,80%{opacity:1}100%{opacity:.55}}
+.frente .va,.frente .vb{transform-origin:50% 30%;animation:vaga var(--onda-t) infinite}.frente .vb{animation-delay:calc(var(--onda-t)*-.5)}
+@keyframes vaga{0%{opacity:1;transform:translateY(calc(536*var(--k))) scale(.36,.02);animation-timing-function:cubic-bezier(.4,.1,.8,.7)}8%{transform:translateY(calc(541*var(--k))) scale(.42,.4);animation-timing-function:cubic-bezier(.3,.2,.75,.75)}33%{transform:translateY(calc(624*var(--k))) scale(1);animation-timing-function:ease-out}42%{opacity:1;transform:translateY(calc(662*var(--k))) scale(1.04,.04)}42.1%,100%{opacity:0;transform:translateY(calc(662*var(--k))) scale(1.04,.04)}}
+/* o ponto de vetor puxa a curva: as alças giram quando a água corre */
+.frente .al{animation:alca var(--onda-t) ease-in-out infinite}@keyframes alca{0%,33%{transform:rotate(5deg)}54%{transform:rotate(-9deg)}74%{transform:rotate(-3deg)}100%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.frente .mare,.frente .vem,.frente .quebra *,.frente .vem *{animation:none!important}.frente .va{opacity:1;transform:translateY(calc(610*var(--k))) scale(.7)}.frente .vb{display:none}}
+/* a abertura do site: a tela corta o desenho (no celular, a barra); os botões ficam no céu, longe da onda */
+.inicio .chega{background:var(--areia);isolation:isolate;overflow:visible;clip-path:inset(0 0 calc(-1*var(--onda)) 0);margin-bottom:var(--onda)}
+/* na descida, a crista da tela seguinte cobre o fim do desenho; parada, ela fica fora da tela (no celular, atrás da barra) */
+.praia.inicio .chega.tela+.sv.tela::before{display:block;z-index:1}
+@media (min-width:768px){.inicio.frente{--k:min(var(--h)*.0009,100vw*.00085);--hz:calc(var(--h) - 335*var(--k))}
+ .inicio .lg{--x:-809!important;--w:767!important;--y:317!important}.inicio .lg[data-l=morro]{--y:361!important}}
+@media (min-width:768px) and (min-aspect-ratio:1/1){.inicio .chega .tx{top:max(calc(var(--h)*.1),92px)}.inicio .chega h1{--f:min(4.3vw,7.2svh,100px)}.inicio .nome{height:calc(var(--f)*2.3)}.inicio .chega .tx p{max-width:none;margin-top:12px}.inicio .chega .tx p span{display:inline}.inicio .g1{--y:-24!important}}
+@media (min-width:768px) and (max-height:760px){.inicio .g1{display:none}.inicio .chega .acoes{margin-top:14px}.inicio .chega .bt{min-height:48px}}
+@media (max-width:345px){.chega .acoes .desce{display:none}}
