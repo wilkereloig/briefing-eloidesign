@@ -7,6 +7,7 @@ Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente 
 - Cena nova: ele sentado à mesa na praia, embaixo do guarda-sol, no notebook, com mouse e água de coco. A tela do notebook fica virada para ele; os quatro lugares continuam trocando atrás.
 - Movimento por código (`ele.js` e `ele-corpo.js`, desenho em `img/ele-mesa.svg`): digita, usa o mouse, olha e pisca. Quem pede menos movimento no aparelho vê a cena parada.
 - Imagem de compartilhamento com a cena nova (`og-espera.png`).
+- Desenho aprimorado: mãos refeitas, notebook girado com o teclado à vista, coco com o corte a facão, sombra sob os objetos e mais espaço entre a logo e o título.
 
 ## 2026-12-29 — Tela de espera
 

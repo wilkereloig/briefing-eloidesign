@@ -2,7 +2,7 @@
 /* a onda azul da tela seguinte fica atrás da barra e só aparece quando a pessoa desce */
 .espera .chega{height:calc(var(--h) + var(--onda));background:var(--areia);isolation:isolate}.espera .mar::before{z-index:1}
 .espera.frente{--hz:calc(var(--h) - 293*var(--k));--cx:min(66%,100% - 610*var(--k))}
-.espera .tx{max-width:min(46vw,680px);top:max(calc(var(--h)*.12),116px)}
+.espera .tx{max-width:min(46vw,680px);top:clamp(130px,calc(var(--h)*.17),210px)}
 /* a barra do pé: as três ações sempre à mão; no computador, deitada e com a seta na ponta */
 html:has(.espera){--pe-h:84px;--tela:calc(100svh - var(--pe-h));scroll-padding-bottom:var(--pe-h)}body:has(.espera),.espera.frente{--h:calc(100svh - var(--pe-h))}.espera{padding-bottom:var(--pe-h);background:var(--ultramar)}
 .barra.doca{display:flex;align-items:center;gap:14px;position:fixed;inset:auto 0 0;height:var(--pe-h);padding:0 clamp(24px,6vw,96px);background:var(--ultramar);color:#fff;z-index:9;font-weight:600;font-size:19px;line-height:1}
@@ -17,11 +17,12 @@ body:has(.espera) .desce{position:fixed;z-index:10;color:#fff;left:auto;right:cl
 .oque li span{font-size:clamp(17px,1.4vw,22px);line-height:1.35;text-wrap:pretty}.oque li b{display:block;font-stretch:72%;font-weight:700;font-size:clamp(32px,min(3.4vw,6svh),54px);line-height:1.05;text-decoration:underline transparent;text-decoration-thickness:3px;text-underline-offset:6px;transition:text-decoration-color .2s}
 @media (hover:hover){.oque li a:hover img{rotate:-7deg}.oque li a:hover b{text-decoration-color:currentColor}}.oque li a:focus-visible b{text-decoration-color:currentColor}
 @media (max-width:767px){
- html:has(.espera){--pe-h:74px}.espera .g1{--x:-430!important}body:has(.espera) .desce{display:none}.espera .tx{max-width:none;top:var(--tt)}.espera h1{--f:clamp(48px,min(15.4vw,9.4svh),66px)}.espera .chega p{margin-top:10px;font-size:18px}.espera.frente{--tt:clamp(84px,13svh,104px);--k:min((var(--h) - var(--tt) - 1.88*clamp(48px,min(15.4vw,9.4svh),66px) - 74px)/985,100vw/1060);--cx:45%;--cxp:45vw}
+ html:has(.espera){--pe-h:74px}body:has(.espera) .topo{padding-top:8px}.espera .g1{--x:-430!important}body:has(.espera) .desce{display:none}.espera .tx{max-width:none;top:var(--tt)}.espera h1{--f:clamp(48px,min(15.4vw,9.4svh),66px)}.espera .chega p{margin-top:10px;font-size:18px}.espera.frente{--tt:clamp(88px,13.6svh,112px);--k:min((var(--h) - var(--tt) - 1.88*clamp(48px,min(15.4vw,9.4svh),66px) - 74px)/985,100vw/1060);--cx:45%;--cxp:45vw}
  .barra.doca{gap:6px;padding:0 10px;font-size:15px}.doca a,.doca a:first-child{flex:1 1 0;flex-direction:column;justify-content:center;gap:4px;min-height:60px;padding:0 4px;margin:0}.doca img{flex:none;width:28px;height:28px}.doca a:first-child{flex-grow:1.12;white-space:nowrap}
  .oque{padding-top:28px!important;padding-bottom:14px!important}.oque h2+p{font-size:16px;margin-top:4px}.oque ul{display:flex;flex-direction:column;gap:0;margin-top:12px}.oque li a{gap:14px;min-height:clamp(50px,7.7svh,64px)}.oque li img{width:46px}.oque li b{font-size:25px}.oque li span{font-size:15.5px;line-height:1.25}
 }
+@media (max-width:345px){.espera .chega p{font-size:15.5px}}
 @media (max-width:385px){.oque li a{gap:10px}.oque li span{font-size:15px;font-stretch:92%}}
 @media (min-width:768px) and (max-height:800px){.espera .chega p{margin-top:10px}.oque{padding-top:76px!important;padding-bottom:8px!important}.oque h2+p{margin-top:4px}.oque ul{margin-top:12px;row-gap:0}}
-@media (min-width:768px) and (max-aspect-ratio:1/1){.espera.frente{--k:min(var(--h)*.00097,100vw*.00082);--cx:48%}}
+@media (min-width:768px) and (max-aspect-ratio:1/1){.espera.frente{--k:min(var(--h)*.00097,100vw*.00082);--cx:48%}.espera .tx{top:130px}}
 @media (min-width:768px) and (max-height:760px){.espera .g1{display:none}}
