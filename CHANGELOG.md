@@ -8,6 +8,7 @@ Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente 
 - Projetos, serviços e páginas de clientes levam para ela por desvio temporário (`vercel.json`); área do cliente, briefing e manual de marca seguem no ar, sem os links para o que saiu.
 - Imagem de compartilhamento nova (`og-espera.png`).
 - Área do cliente, WhatsApp e Instagram numa barra fixa no pé da tela, no celular e no computador (saíram os botões da cena e o menu do topo).
+- Praia refeita em camadas: mar, areia e ele em pé na areia, com a onda que vem do horizonte, corre pela areia e volta, sempre atrás dele. Corrige a caixa de areia que aparecia por cima da espuma.
 
 ## 2026-12-29 — Marca na abertura, placa de praia e contato em conversa
 
