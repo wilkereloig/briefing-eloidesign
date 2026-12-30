@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="praia.css"><link rel="stylesheet" href="telas.css"><link rel="stylesheet" href="espera.css">
 </head>
 <body>
-<header class="topo"><a href="/"><img src="img/eloi-giz-parado.svg" alt="eloi studio" width="890" height="720"></a><nav aria-label="Principal"><a class="cl" href="portal/">Área do cliente</a></nav></header>
-<main class="praia frente espera">
+<header class="topo"><a href="/"><img src="img/eloi-giz-parado.svg" alt="eloi studio" width="890" height="720"></a></header>
+<main class="praia frente espera"><span id="contato"></span>
  <section class="chega tela" data-nome="A maré está enchendo">
   <div class="cena" data-lugar="morro" id="cena">
    <div class="ceu"><div class="eixo">
@@ -25,10 +25,9 @@
    <img class="gv g1" src="img/ch-gaivota.svg" alt="" width="160" height="110" style="--x:-395;--y:60;--w:112"><img class="gv g2" src="img/ch-gaivota.svg" alt="" width="160" height="110" style="--x:345;--y:24;--w:96"><img class="gv g3" src="img/ch-gaivota.svg" alt="" width="160" height="110" style="--x:560;--y:176;--w:72">
    <img class="mr" src="img/ch-mar.svg" alt="" width="4400" height="240" style="--x:-2200;--y:505;--w:4400"><div class="enche"><div class="agua"><i></i><img src="img/es-beira.svg" alt="" width="4400" height="200"></div></div><div class="luz"><img class="br" src="img/ch-brilho.svg" alt="" width="840" height="170" style="--x:-212;--y:530;--w:840"></div><img class="c1" src="img/ch-cristas-1.svg" alt="" width="4400" height="240" style="--x:-2200;--y:505;--w:4400"><img class="c2" src="img/ch-cristas-2.svg" alt="" width="4400" height="240" style="--x:-2200;--y:505;--w:4400">
    <img class="jg" src="img/ch-jangada.svg" alt="" width="190" height="190" style="--x:-95;--y:450;--w:120"><img class="gf" src="img/ch-golfinho.svg" alt="" width="320" height="200" style="--x:-960;--y:496;--w:270">
-   <img class="gd" src="img/ch-guarda.svg" alt="" width="430" height="620" style="--x:153;--y:165;--w:495"><img class="ele" src="img/ele-chegada.svg" alt="Ilustração do Eloi de camiseta branca na praia, com o sol nascendo no mar atrás dele" width="650" height="960" style="--x:-325;--y:0;--w:650"><img class="ar" src="img/ch-areia.svg" alt="" width="1000" height="300" style="--x:-480;--y:700;--w:1000"><img class="sobe" src="img/es-frente.svg" alt="" width="4400" height="260" style="--x:-2200;--y:728;--w:4400">
+   <img class="gd" src="img/ch-guarda.svg" alt="" width="430" height="620" style="--x:153;--y:165;--w:495"><img class="ele" src="img/ele-chegada.svg" alt="Ilustração do Eloi de camiseta branca na praia, com o sol nascendo no mar atrás dele" width="650" height="960" style="--x:-325;--y:0;--w:650"><img class="ar" src="img/ch-areia.svg" alt="" width="1000" height="300" style="--x:-480;--y:700;--w:1000"><img class="sobe" src="img/es-frente.svg" alt="" width="4400" height="380" style="--x:-2200;--y:728;--w:4400">
   </div>
   <div class="tx"><h1>A maré está enchendo</h1><p><span>Oi, eu sou o Eloi, designer em Natal.</span> <span>Estou preparando meu site novo.</span></p></div>
-  <div class="acoes" id="contato"><a class="bt on" href="https://wa.me/5584991150600?text=Oi%2C%20Eloi%21">Chamar no WhatsApp</a><a class="bt" href="https://www.instagram.com/eloidesignstudio/">Instagram</a></div>
  </section>
  <section class="tela mar oque" id="servicos" data-nome="O que eu faço">
   <h2>O que eu faço</h2><p>Escolha o que você precisa e me chame no WhatsApp.</p>
@@ -44,6 +43,7 @@
   </ul>
  </section>
 </main>
+<nav class="barra doca" aria-label="Falar comigo"><a href="portal/"><img src="img/nav-cliente.svg" alt="" width="200" height="200">Área do cliente</a><a class="zap" href="https://wa.me/5584991150600?text=Oi%2C%20Eloi%21"><img src="img/nav-zap.svg" alt="" width="200" height="200">WhatsApp</a><a href="https://www.instagram.com/eloidesignstudio/"><img src="img/nav-insta.svg" alt="" width="200" height="200">Instagram</a></nav>
 <script src="guia.js"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})</script>
 </body>
