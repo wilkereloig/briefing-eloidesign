@@ -2,6 +2,12 @@
 
 Só o que muda comportamento, dado ou interface do produto. Ordem: mais recente primeiro.
 
+## 2026-12-29 — Tela de espera
+
+- A página inicial virou tela de espera ("A maré está enchendo"): a abertura com os quatro lugares, a maré que sobe e desce, WhatsApp, Instagram e os oito serviços em uma linha cada.
+- Projetos, serviços e páginas de clientes levam para ela por desvio temporário (`vercel.json`); área do cliente, briefing e manual de marca seguem no ar, sem os links para o que saiu.
+- Imagem de compartilhamento nova (`og-espera.png`).
+
 ## 2026-12-29 — Marca na abertura, placa de praia e contato em conversa
 
 - Abertura: "Oi, eu sou o" com a logo no lugar do nome; ela sai do topo e volta para lá ao rolar. No Início do celular o topo acompanha a página.

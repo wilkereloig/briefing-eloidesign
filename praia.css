@@ -96,3 +96,6 @@ a{color:inherit}img,svg{display:block;max-width:100%;height:auto}
 }
 @media (max-width:385px){.chega .acoes{gap:6px}.chega .bt{padding:0 9px;font-stretch:94%}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+/* tela de espera: enquanto durar, sem caminho para projetos e serviços */
+a[href*="servicos.html"],a[href*="projetos"]{display:none!important}@media (max-width:767px){.barra{grid-template-columns:1fr 1fr!important}}

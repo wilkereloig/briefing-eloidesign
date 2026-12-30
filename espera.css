@@ -1,0 +1,38 @@
+/* Tela de espera (Wilker, 2026-12-29): a abertura do site, com a maré enchendo. A espuma avança pela areia, passa pelos botões (que trocam de cor na hora) e a água sobe até a cintura dele; depois desce e recomeça.
+   Um relógio só (--mare) move tudo: mexeu num tempo daqui, conferir mareB, mareF, molha e molha2. */
+.espera{--mare:30s;--ondinha:46px}
+.espera .enche{position:absolute;left:calc(-2200*var(--k));top:calc(534*var(--k));width:calc(4400*var(--k));height:calc(1400*var(--k));overflow:hidden}
+.espera .agua{position:absolute;inset:0;animation:mareB var(--mare) infinite}
+.espera .agua i{position:absolute;left:0;right:0;bottom:calc(1400*var(--k) - 106*var(--k));height:calc(900*var(--k));background:var(--ultramar) url(img/passa-corpo.svg) 50% calc(100% - 190*var(--k))/calc(1440*var(--k)) calc(520*var(--k)) repeat-x}
+.espera .agua img{left:0;top:calc(88*var(--k));width:100%}
+@keyframes mareB{0%{transform:none}5%{transform:translateY(calc(34*var(--k)))}10%{transform:translateY(calc(12*var(--k)))}18%{transform:translateY(calc(92*var(--k)))}24%{transform:translateY(calc(62*var(--k)))}38%{transform:translateY(calc(212*var(--k)))}43%{transform:translateY(calc(188*var(--k)))}54%,85%{transform:translateY(calc(470*var(--k)))}97%,100%{transform:none}}
+.espera .sobe{animation:mareF var(--mare) infinite}
+@keyframes mareF{0%,40%{transform:translate(0,calc(300*var(--k)))}56%{transform:translate(calc(-40*var(--k)),calc(-6*var(--k)))}63%{transform:translate(calc(-10*var(--k)),calc(16*var(--k)))}70%{transform:translate(calc(-50*var(--k)),calc(-8*var(--k)))}77%{transform:translate(calc(-14*var(--k)),calc(14*var(--k)))}80%{transform:translate(calc(-30*var(--k)),0)}91%,100%{transform:translate(0,calc(300*var(--k)))}}
+.espera .agua,.espera .sobe{animation-timing-function:cubic-bezier(.45,0,.45,1)}
+/* os botões viram junto com a água */
+.espera .bt{transition:none}.espera .bt.on{animation:molha var(--mare) infinite}.espera .bt:not(.on){animation:molha2 var(--mare) infinite}
+@keyframes molha{0%,31%,91.5%,100%{background:var(--ultramar);color:#fff;border-color:var(--ultramar)}33.5%,89.5%{background:#fff;color:var(--ultramar);border-color:#fff}}
+@keyframes molha2{0%,31%,91.5%,100%{background:var(--areia);color:var(--ultramar);border-color:var(--ultramar)}33.5%,89.5%{background:var(--ultramar);color:#fff;border-color:#fff}}
+.espera .tx{max-width:min(46vw,680px);top:max(calc(var(--h)*.135),116px)}
+body:has(.espera) .desce{animation:molha3 var(--mare) infinite}body:has(.espera){--mare:30s;--ondinha:46px}@keyframes molha3{0%,31%,91.5%,100%{color:var(--ultramar)}33.5%,89.5%{color:#fff}}
+@media (min-width:768px){body:has(.espera) .desce{left:calc(var(--m,clamp(24px,6vw,96px)) + 382px);right:auto;top:calc((var(--h) + var(--ln) - 127*var(--k) - 48px)/2)}body:has(.espera){--ln:calc(100svh*.957 - var(--ondinha))}}
+.espera h1{--f:clamp(56px,min(7.2vw,12.4svh),124px);font-size:var(--f);line-height:.94}.espera .chega p{margin-top:18px;max-width:none}
+@media (min-width:768px){.espera{--ln:calc(100svh*.957 - var(--ondinha))}}
+/* os serviços: nome e uma linha, cada um já abre a conversa */
+.oque{justify-content:center}.oque h2+p{font-size:clamp(18px,1.5vw,24px);margin-top:10px;text-wrap:balance}
+.oque ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:clamp(6px,1.6svh,20px) clamp(28px,5vw,88px);margin-top:clamp(20px,4.4svh,48px);max-width:1400px}
+.oque li a{display:flex;align-items:center;gap:clamp(16px,1.7vw,28px);text-decoration:none;min-height:clamp(72px,13svh,140px)}.oque li img{flex:none;width:clamp(64px,min(7.4vw,12svh),124px);height:auto;transition:rotate .35s cubic-bezier(.3,1.6,.5,1)}
+.oque li span{font-size:clamp(17px,1.4vw,22px);line-height:1.35;text-wrap:pretty}.oque li b{display:block;font-stretch:72%;font-weight:700;font-size:clamp(32px,min(3.4vw,6svh),54px);line-height:1.05;text-decoration:underline transparent;text-decoration-thickness:3px;text-underline-offset:6px;transition:text-decoration-color .2s}
+@media (hover:hover){.oque li a:hover img{rotate:-7deg}.oque li a:hover b{text-decoration-color:currentColor}}.oque li a:focus-visible b{text-decoration-color:currentColor}
+@media (max-width:767px){
+ html:has(.espera){--tela:100svh}body:has(.espera),.espera.frente{--h:100svh;--ondinha:34px}body:has(.espera) .desce{display:none}.espera .tx{max-width:none;top:clamp(84px,14svh,104px)}.espera h1{--f:clamp(48px,min(15.4vw,9.4svh),66px)}.espera .chega p{margin-top:10px;font-size:18px}
+ .espera .chega .acoes{bottom:calc(var(--ondinha) + 14px);right:20px}.espera .chega .bt{flex:1 1 auto}.espera.frente{--ln:calc(var(--h) - 80px - var(--ondinha))}
+ .oque{padding-top:34px!important;padding-bottom:20px!important}.oque h2+p{font-size:16px;margin-top:4px}.oque ul{display:flex;flex-direction:column;gap:0;margin-top:12px}.oque li a{gap:14px;min-height:max(58px,8.3svh)}.oque li img{width:46px}.oque li b{font-size:25px}.oque li span{font-size:15.5px;line-height:1.25}
+ @keyframes molha3{0%,46%,89%,100%{color:var(--ultramar)}49%,86.5%{color:#fff}}
+ @keyframes molha{0%,46%,89%,100%{background:var(--ultramar);color:#fff;border-color:var(--ultramar)}49%,86.5%{background:#fff;color:var(--ultramar);border-color:#fff}}
+ @keyframes molha2{0%,46%,89%,100%{background:var(--areia);color:var(--ultramar);border-color:var(--ultramar)}49%,86.5%{background:var(--ultramar);color:#fff;border-color:#fff}}
+}
+@media (prefers-reduced-motion:reduce){.espera .agua,.espera .sobe,.espera .bt,.desce{animation:none!important}.espera .sobe{transform:translateY(calc(300*var(--k)))}}
+/* tablet em pé: os botões ficam no céu, onde a água não chega */
+@media (min-width:768px) and (max-aspect-ratio:1/1){.espera .bt{animation:none!important}body:has(.espera) .desce{display:none}}
+@media (max-width:385px){.oque li a{gap:10px}.oque li span{font-size:15px}}

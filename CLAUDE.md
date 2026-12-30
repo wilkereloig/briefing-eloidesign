@@ -20,7 +20,7 @@ GitHub `wilkereloig/briefing-eloidesign` (**público**) · Vercel publica no pus
 
 | Rota | Arquivo | O quê |
 |---|---|---|
-| `/` | `index.html` | Início: apresentação, serviços, projetos, como funciona e contato |
+| `/` | `index.html` | Desde 29/12: tela de espera ("A maré está enchendo", `espera.css`), com WhatsApp, Instagram e serviços. Projetos, serviços e páginas de clientes desviam para cá (`vercel.json`) até o site novo entrar |
 | `/servicos.html` | `servicos.html` | Os oito serviços, um por vez, cada um com a sua cena (`img/sv-*.svg`) |
 | `/sweet-coffee-week.html` · `/cazzabela.html` · `/guia-viver-bem.html` | `projeto.css`, `projeto.js` | Projetos |
 | `/marca/` | `marca/`, `blocos.js` | A marca do ELOI e os arquivos para baixar |
